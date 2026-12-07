@@ -1,0 +1,61 @@
+<h2>Declaring a task</h2>
+<p>A task shares its key with a reducer. The reducer runs first; the task then starts with the <em>new</em> state, does its work through <code>io</code>, and reports back by emitting events.</p>
+<code-block file="components/search-list.js">
+export const on = {
+  'input@query': (s, e) => ({ ...s, query: e.value, loading: true }),
+  results: (s, e) => ({ ...s, items: e.detail, loading: false }),
+};
+
+export const tasks = {
+  'input@query': {
+    mode: 'latest', // a new keystroke aborts the previous search
+    run: async (s, e, io) => {
+      await io.timer.delay(250);
+      const all = await (await io.fetch('data/fruits.json')).json();
+      io.emit('results', matches(all, s.query));
+    },
+  },
+};
+</code-block>
+<p>A task is a function (mode <code>latest</code>) or <code>{ mode, run }</code>. Its state argument is the state when it started and doesn't change afterwards, which is why results come back as events: the reducer merges them into whatever the state is by then.</p>
+
+<h2>Concurrency modes</h2>
+<p>What happens when the same key fires while a run is still busy:</p>
+<div class="modes">
+  <div class="mode"><code>latest</code><p>Abort the running one, start the new one. The default; right for search.</p><div class="lane"><i class="x"></i><i class="x"></i><i class="ok"></i></div></div>
+  <div class="mode"><code>drop</code><p>Ignore new runs while one is busy. Right for submit buttons.</p><div class="lane"><i class="ok"></i><i class="skip"></i><i class="skip"></i></div></div>
+  <div class="mode"><code>queue</code><p>Run one after another, in order. Right for ordered saves.</p><div class="lane"><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div>
+  <div class="mode"><code>parallel</code><p>Run everything at once.</p><div class="lane par"><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div>
+</div>
+
+<h2>Cancellation</h2>
+<p>Each run has its own <code>io.signal</code>. It aborts when:</p>
+<ul>
+  <li>a newer run replaces it (<code>latest</code>);</li>
+  <li>the component unmounts;</li>
+  <li>the run finishes, which releases timers and listeners it started.</li>
+</ul>
+<p>Once aborted, <code>fetch</code> and <code>delay</code> reject and <code>emit</code> does nothing, so a stale response can never overwrite fresh results. Errors from aborted runs are swallowed; real errors are reported with the component and key.</p>
+
+<h2>Long-lived tasks</h2>
+<p>Observers and intervals keep running by awaiting their signal. The outline on the right of this page tracks your scroll position that way:</p>
+<code-block>
+mount: async (s, e, io) => {
+  const observer = new IntersectionObserver(entries => io.emit('section', firstVisible(entries)));
+  headings.forEach(h => observer.observe(h));
+  await new Promise(resolve => io.signal.addEventListener('abort', resolve));
+  observer.disconnect();
+},
+</code-block>
+
+<h2>Failure</h2>
+<p>To show failure in the UI, catch it and emit an event; a reducer turns it into state.</p>
+<code-block>
+run: async (s, e, io) => {
+  try {
+    io.emit('loaded', await (await io.fetch(url)).json());
+  } catch (err) {
+    if (!io.signal.aborted) io.emit('failed', String(err));
+  }
+},
+</code-block>

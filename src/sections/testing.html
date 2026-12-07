@@ -1,0 +1,44 @@
+<h2>Plain functions</h2>
+<p>Reducers, views and middleware take values and return values. A test is a call and an assertion; no DOM, no setup, nothing to install. Run them with <code>node --test</code>.</p>
+<code-block file="test/counter.test.js">
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import * as counter from '../components/counter.js';
+
+test('inc emits counter:change', () => {
+  const s = { count: 1, step: 1, min: 0 };
+  assert.deepEqual(counter.on['click@inc'](s), [
+    { ...s, count: 2 },
+    { emit: 'counter:change', detail: { value: 2 } },
+  ]);
+});
+
+test('dec is disabled at the minimum', () => {
+  assert.deepEqual(counter.view.dec({ count: 0, min: 0 }), { disabled: true });
+});
+</code-block>
+
+<h2>Tasks with a fake io</h2>
+<p>A task is an async function of <code>(state, event, io)</code>. Pass an object with just the members it uses:</p>
+<code-block file="test/search.test.js">
+test('search task emits results', async () => {
+  const emitted = [];
+  const io = {
+    signal: new AbortController().signal,
+    timer: { delay: async () => {} },
+    fetch: async () => ({ json: async () => [{ id: 'k', name: 'Kiwi' }] }),
+    emit: (name, detail) => emitted.push([name, detail]),
+  };
+  await search.tasks['input@query'].run({ query: 'ki' }, {}, io);
+  assert.deepEqual(emitted, [['results', [{ id: 'k', name: 'Kiwi' }]]]);
+});
+</code-block>
+
+<h2>Middleware</h2>
+<code-block>
+test('digits in the name produce a message, not a refusal', () => {
+  const next = contact.withErrors({ ...base, name: 'Ada7' });
+  assert.equal(next.name, 'Ada7');
+  assert.equal(next.errors.name, 'Names can’t contain digits.');
+});
+</code-block>

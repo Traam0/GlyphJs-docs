@@ -1,0 +1,45 @@
+<p>A component's life follows its element. It starts when the element is discovered and its module has loaded, runs while events arrive, and ends when the element leaves the page.</p>
+
+<ol class="timeline">
+  <li><span class="tl-dot"></span><h4>Discovered</h4><p>The element is found on start or added later. It waits for its <code>data-load</code> strategy; early clicks and keys are held.</p></li>
+  <li><span class="tl-dot"></span><h4>Loaded</h4><p>The module is imported, once per name.</p></li>
+  <li><span class="tl-dot"></span><h4>Initialized</h4><p>Refs and props are collected and <code>init</code> builds the first state. Middleware <code>start</code> hooks run (for example, restoring saved state).</p></li>
+  <li><span class="tl-dot"></span><h4>Mounted</h4><p>The <code>mount</code> event runs: reducer, then task. Held events are replayed. The first render patches every view.</p></li>
+  <li class="tl-loop"><span class="tl-dot"></span><h4>Running</h4><p>Each event: reducer → middleware → commit → messages → task → one render per microtask. Repeats for as long as the element is on the page.</p></li>
+  <li><span class="tl-dot"></span><h4>Unmounted</h4><p>The element left the DOM. <code>unmount</code> runs, then every task, fetch, timer and listener is aborted, and state can no longer be read.</p></li>
+</ol>
+
+<h2>Lifecycle keys</h2>
+<code-block>
+export const on = {
+  mount: s => ({ ...s, ready: true }),          // pure: adjust state on mount
+  unmount: s => s,                               // rarely needed: cleanup is automatic
+};
+
+export const tasks = {
+  mount: async (s, e, io) => {                  // impure: connect to the outside world
+    const source = new EventSource('/updates');
+    source.onmessage = m => io.emit('update', JSON.parse(m.data));
+    io.signal.addEventListener('abort', () => source.close());
+    await new Promise(r => io.signal.addEventListener('abort', r));
+  },
+};
+</code-block>
+<p>A <code>mount</code> task that waits on <code>io.signal</code> lives exactly as long as the component. Anything tied to the signal (<code>io.fetch</code>, <code>io.timer</code>, listeners added with <code>{ signal: io.signal }</code>) is cleaned up for you.</p>
+
+<h2>Mount again</h2>
+<p>If an element is removed and inserted again, or the server swaps in new markup, it mounts from scratch: <code>init</code> reads the DOM again. Keep the DOM truthful (views write what state says) and a remount continues where it left off. Try it in <a href="ex-lifecycle.html">the live example</a>.</p>
+
+<h2>Several instances</h2>
+<p>Each element is its own instance with its own state, tasks and listeners. Two counters on a page never share anything. When they should, use a <a href="stores.html">store</a>.</p>
+
+<h2>Errors during the lifecycle</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Where</th><th>What happens</th></tr></thead>
+  <tbody>
+    <tr><td><code>init</code> throws</td><td>The component doesn't mount; a <code>[glyph]</code> error names it. The page stays as rendered.</td></tr>
+    <tr><td>A reducer or middleware throws</td><td>That event is dropped and reported; state is unchanged; the next event runs.</td></tr>
+    <tr><td>A view throws</td><td>That view is skipped and reported; other views still render.</td></tr>
+    <tr><td>A task rejects</td><td>Reported with the task's key, unless it was aborted.</td></tr>
+  </tbody>
+</table></div>

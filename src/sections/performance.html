@@ -1,0 +1,27 @@
+<p>GlyphJs does less by design: no client rendering, no virtual DOM, no hydration. The cost that remains is predictable.</p>
+
+<h2>Load less</h2>
+<ul>
+  <li>Modules load per component, when needed (<code>visible</code> by default). A page with ten components may load two.</li>
+  <li>The core is one set of small native modules; <code>persist</code> is a separate entry, loaded only if you import it.</li>
+  <li>No build step means no bundle to download upfront. Use HTTP/2 and caching headers; modulepreload hints help for components above the fold.</li>
+</ul>
+
+<h2>Run less</h2>
+<p>A view re-runs only when a state path it read holds a new value. Comparison is by reference, which is a pointer check because state is immutable. Patches are diffed against the last patch per ref, so unchanged attributes are never written.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Work</th><th>Happens</th></tr></thead>
+  <tbody>
+    <tr><td>Reducer</td><td>Once per event</td></tr>
+    <tr><td>Middleware</td><td>Once per event, after the reducer</td></tr>
+    <tr><td>Views</td><td>Only those whose dependencies changed, once per microtask</td></tr>
+    <tr><td>DOM writes</td><td>Only patch keys whose value changed</td></tr>
+    <tr><td>List items</td><td>Moved, inserted or removed by key; never rebuilt</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Freezing</h2>
+<p>State is deep-frozen on every commit. Freezing skips objects that are already frozen, so unchanged branches of the tree cost nothing. The prototype always freezes; measuring the cost on large states is on the list.</p>
+
+<h2>Measure</h2>
+<p><code>start()</code> returns <code>stats.views</code>, a run count per <code>component.ref</code>. The <a href="views.html">Views</a> section shows it live. If a view runs more than you expect, it probably reads something broad (like a whole array) where a narrower path would do.</p>

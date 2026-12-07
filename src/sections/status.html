@@ -1,0 +1,42 @@
+<p>This is the first prototype. It proves the model in a real browser; it isn't a finished library, and the API may change.</p>
+
+<h2>Overview</h2>
+<div class="status-grid">
+  <div class="status done">
+    <h3>Working</h3>
+    <ul>
+      <li>Discovery, lazy loading, event replay</li>
+      <li>Reducers, views, read tracking</li>
+      <li>Keyed lists with adoption</li>
+      <li>Tasks, io, concurrency modes</li>
+      <li>Messages and stores</li>
+      <li>Middleware and persistence</li>
+    </ul>
+  </div>
+  <div class="status later">
+    <h3>Not yet</h3>
+    <ul>
+      <li>Page-wide middleware</li>
+      <li>Built-in behaviors (tabs, select…)</li>
+      <li>Router, devtools</li>
+      <li>Components created from templates</li>
+      <li>An <code>html</code> patch key</li>
+    </ul>
+  </div>
+  <div class="status size">
+    <h3>Size</h3>
+    <p class="big-number">≈ 9 KB</p>
+    <p>Core, gzipped with comments stripped. The target is 3 KB min+gzip; there is no minifier yet. <code>npm run size</code> reports it.</p>
+  </div>
+</div>
+
+<h2>Provisional decisions</h2>
+<div class="table-wrap"><table>
+  <tbody>
+    <tr><td>Attribute names</td><td><code>data-c</code>, <code>data-ref</code>, <code>data-load</code>, <code>data-key</code></td></tr>
+    <tr><td>Event keys</td><td><code>event@ref</code>, <code>event</code>, <code>name:event</code>, <code>store/event</code>, <code>mount</code>/<code>unmount</code></td></tr>
+    <tr><td>Messages</td><td>A reducer returns <code>state</code> or <code>[state, ...messages]</code></td></tr>
+    <tr><td>Freezing</td><td>Always deep-freeze</td></tr>
+    <tr><td>Default load</td><td><code>visible</code></td></tr>
+  </tbody>
+</table></div>

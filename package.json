@@ -1,0 +1,14 @@
+{
+  "name": "glyphjs-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docs": "node scripts/docs.js",
+    "build": "node scripts/build.js",
+    "serve": "node scripts/serve.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@traam0/glyphjs": "^0.1.0"
+  }
+}

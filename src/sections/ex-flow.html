@@ -1,0 +1,28 @@
+<p class="shows"><span>middleware</span><span>reject</span><span>state machine</span><span>keyed list</span></p>
+<p>Middleware can <em>reject</em> an update. An order may only move along allowed transitions; the buttons fire any status, and the middleware refuses illegal jumps. Instead of failing silently it keeps the previous state and adds a note, so the rejection is visible.</p>
+<live-example name="ex-flow">
+<div data-c="ex-flow" class="ex-card">
+  <ol data-ref="steps" class="ex-steps">
+    <li data-key="cart" data-ref="step" class="done now">Cart</li>
+    <li data-key="paid" data-ref="step">Paid</li>
+    <li data-key="shipped" data-ref="step">Shipped</li>
+    <li data-key="delivered" data-ref="step">Delivered</li>
+  </ol>
+  <p>Status: <b data-ref="status" class="ex-badge" data-status="cart">cart</b></p>
+  <div data-ref="actions" class="ex-actions">
+    <button data-key="paid" data-ref="go" type="button" class="ex-btn allowed">Pay</button>
+    <button data-key="shipped" data-ref="go" type="button" class="ex-btn">Ship</button>
+    <button data-key="delivered" data-ref="go" type="button" class="ex-btn">Deliver</button>
+    <button data-key="refunded" data-ref="go" type="button" class="ex-btn">Refund</button>
+    <button data-key="cancelled" data-ref="go" type="button" class="ex-btn allowed">Cancel</button>
+  </div>
+  <p data-ref="note" class="ex-note" role="status" hidden></p>
+  <button data-ref="reset" type="button" class="ex-btn ex-ghost">Start over</button>
+</div>
+</live-example>
+<h2>How it works</h2>
+<ul>
+  <li>The reducer just sets <code>status</code> from the button’s <code>data-key</code>. All the rules live in <code>FLOW</code> and <code>guard</code>.</li>
+  <li>Returning <code>prev</code> rejects outright (messages and tasks are dropped too). Returning <code>{ ...prev, note }</code> rejects the change but still records why.</li>
+  <li>Buttons stay clickable on purpose, to show the guard working. In a real UI you would also disable them: the <code>allowed</code> class is already computed from the same table.</li>
+</ul>

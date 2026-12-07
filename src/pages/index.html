@@ -1,0 +1,113 @@
+<section class="hero">
+  <div class="hero-mark"><glyph-mark></glyph-mark></div>
+  <p class="eyebrow"><span class="dot"></span>Prototype · zero dependencies · no build step</p>
+  <h1>Behavior for <em>server-rendered</em> HTML.</h1>
+  <p class="lead">GlyphJs adds interaction to pages your server already renders. Small modules read the markup, react to events with pure functions, and describe what should change. Your HTML stays the source of truth.</p>
+  <div class="cta">
+    <a class="btn primary" href="guide.html">Read the guide</a>
+    <a class="btn" href="examples.html">Explore live examples</a>
+  </div>
+</section>
+
+<section class="showcase">
+  <div class="showcase-code">
+<code-block file="components/counter.js">
+export const init = ({ refs }) => ({
+  count: Number(refs.count.textContent),
+});
+
+export const on = {
+  'click@inc': s => ({ count: s.count + 1 }),
+  'click@dec': s => ({ count: s.count - 1 }),
+};
+
+export const view = {
+  count: s => ({ text: String(s.count) }),
+  dec: s => ({ disabled: s.count <= 0 }),
+};
+</code-block>
+  </div>
+  <div class="showcase-live">
+    <p class="live-label"><span class="pulse"></span>Running on this page</p>
+    <div data-c="counter" data-load="eager" data-min="0" class="counter">
+      <button data-ref="dec" type="button" aria-label="Decrease"><glyph-icon name="minus"></glyph-icon></button>
+      <output data-ref="count">3</output>
+      <button data-ref="inc" type="button" aria-label="Increase"><glyph-icon name="plus"></glyph-icon></button>
+    </div>
+    <p class="live-note">Server-rendered as <code>3</code>. The module read it, and each click runs a pure reducer.</p>
+  </div>
+</section>
+
+<section class="principles" aria-labelledby="principles-title">
+  <h2 id="principles-title" class="section-title">Principles</h2>
+  <ol>
+    <li><span class="num">01</span><h3>HTML first</h3><p>Pages are complete before JavaScript loads. GlyphJs adopts the markup instead of rebuilding it.</p></li>
+    <li><span class="num">02</span><h3>Pure by default</h3><p>Reducers and views are functions of state. No DOM, no clock, no randomness. Test them without a browser.</p></li>
+    <li><span class="num">03</span><h3>Events only</h3><p>Components never call each other. They emit, send and dispatch named events.</p></li>
+    <li><span class="num">04</span><h3>Precise updates</h3><p>A read-tracking proxy records what each view uses. Only views whose data changed run again.</p></li>
+    <li><span class="num">05</span><h3>Effects contained</h3><p>Fetches, timers and storage live in tasks with concurrency modes and automatic cancellation.</p></li>
+    <li><span class="num">06</span><h3>Platform native</h3><p>ES modules, CustomEvent, AbortSignal, template. No eval, no innerHTML, strict-CSP safe.</p></li>
+  </ol>
+</section>
+
+<section class="model-band" aria-labelledby="model-title">
+  <h2 id="model-title" class="section-title">One direction</h2>
+  <p class="section-lead">Every interaction travels the same path. Everything before the DOM is pure; side effects live in tasks and come back as events. Click a stage, or let the tour run.</p>
+<glyph-flow></glyph-flow>
+  <p class="band-note"><a href="model.html">Read about the model</a></p>
+</section>
+
+<section class="pillars" aria-labelledby="pillars-title">
+  <h2 id="pillars-title" class="section-title">What you get</h2>
+  <div class="pillar-grid">
+    <article class="pillar">
+      <h3>Lazy by default</h3>
+      <p>A module loads when its element scrolls into view, when the browser is idle, or on first interaction. Clicks made before it arrives are replayed.</p>
+      <code-block lang="html">
+<div data-c="search" data-load="interaction">…</div>
+</code-block>
+    </article>
+    <article class="pillar">
+      <h3>Tasks that cancel themselves</h3>
+      <p>Pick a concurrency mode and stop writing abort logic. A newer search aborts the older fetch; unmounting aborts everything.</p>
+      <code-block>
+'input@q': { mode: 'latest', run: async (s, e, io) =>
+  io.emit('results', await (await io.fetch(url(s.q))).json()) },
+</code-block>
+    </article>
+    <article class="pillar">
+      <h3>Guards you can test</h3>
+      <p>Middleware approves, rejects or adjusts each update before it lands. It is a pure function, so a unit test is one line.</p>
+      <code-block>
+const noNegative = (next, prev) => (next.count < 0 ? prev : next);
+</code-block>
+    </article>
+    <article class="pillar">
+      <h3>State that survives reloads</h3>
+      <p>Persist chosen fields to localStorage, a cookie the server can read, or IndexedDB. Restored data passes through your guards too.</p>
+      <code-block>
+export const middleware = [persist(cookie, { pick: ['plan'] })];
+</code-block>
+    </article>
+  </div>
+</section>
+
+<section class="compare-band" aria-labelledby="why-title">
+  <h2 id="why-title" class="section-title">Why GlyphJs</h2>
+  <div class="compare-cards">
+    <div class="compare-card"><span class="compare-k">vs. client frameworks</span><p>No client rendering and no hydration. The server's HTML is adopted as it is, so there is nothing to render twice.</p></div>
+    <div class="compare-card"><span class="compare-k">vs. attribute scripting</span><p>Logic lives in modules, not in attribute strings. Nothing is evaluated, so pages run under a strict CSP.</p></div>
+    <div class="compare-card"><span class="compare-k">vs. controller classes</span><p>No imperative DOM code. Reducers and views are pure functions you can test in Node without a browser.</p></div>
+  </div>
+  <p class="band-note"><a href="why.html">Read the full comparison</a></p>
+</section>
+
+<section class="directory" aria-labelledby="dir-title">
+  <h2 id="dir-title" class="section-title">Documentation</h2>
+  <div class="dir-grid">
+    <a class="dir-card" href="guide.html"><span class="dir-kicker">Guide</span><strong>Learn GlyphJs</strong><span>From a first component to requests, stores, middleware and the lifecycle.</span></a>
+    <a class="dir-card" href="examples.html"><span class="dir-kicker">Examples</span><strong>See it run</strong><span>Live components from a toggle to forms, debounced requests and lifecycles.</span></a>
+    <a class="dir-card" href="reference.html"><span class="dir-kicker">Reference</span><strong>Look it up</strong><span>Every export, attribute, event key, patch key and io member.</span></a>
+    <a class="dir-card" href="why.html"><span class="dir-kicker">Why</span><strong>Choose well</strong><span>How GlyphJs compares with htmx, Alpine, Stimulus and client frameworks.</span></a>
+  </div>
+</section>

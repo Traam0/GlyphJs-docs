@@ -1,0 +1,25 @@
+<glyph-flow></glyph-flow>
+
+<h2>HTML is complete first</h2>
+<p>The server (or a static file) sends finished markup. GlyphJs never renders a component from scratch: it reads what is there and keeps it in step with state. With JavaScript off, the page still shows everything.</p>
+
+<h2>The stages</h2>
+<dl class="defs">
+  <div><dt>Scope</dt><dd>An element with <code>data-c="name"</code>. One module, any number of independent instances.</dd></div>
+  <div><dt>Reducer</dt><dd><code>(state, event) → state</code>. Pure. The only way state changes.</dd></div>
+  <div><dt>Middleware</dt><dd>Pure hooks that approve, reject or adjust each update before it is committed.</dd></div>
+  <div><dt>State</dt><dd>Immutable and deep-frozen. Writes throw an error naming the component.</dd></div>
+  <div><dt>View</dt><dd><code>state → patch</code> for one ref. Re-runs only when what it read changes.</dd></div>
+  <div><dt>Task</dt><dd>The only impure code. It gets an <code>io</code> object and reports back with events.</dd></div>
+</dl>
+
+<h2>Run to completion</h2>
+<p>Events are processed one at a time. A reducer, its messages and the start of its task finish before the next event runs. However many events arrive in a burst, the DOM is patched once, at the end of the microtask.</p>
+
+<h2>Why it is built this way</h2>
+<ul>
+  <li><strong>Predictable.</strong> The same state always produces the same patches.</li>
+  <li><strong>Testable.</strong> Reducers, views and middleware are plain functions.</li>
+  <li><strong>Debuggable.</strong> Every change is an event you can name; every error names its component.</li>
+  <li><strong>Small.</strong> No virtual DOM, no compiler, no runtime dependencies.</li>
+</ul>

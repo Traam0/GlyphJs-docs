@@ -1,0 +1,16 @@
+<p class="shows"><span>validate on submit</span><span>pure rules</span></p>
+<p>Nothing is checked until you submit. The rules are one pure function over <code>e.form</code>.</p>
+<live-example name="ex-signup">
+<form data-c="ex-signup" class="ex-card" method="post" action="/signup" novalidate>
+  <label class="ex-field">Name
+    <input data-ref="name" name="name" autocomplete="name">
+    <span data-ref="nameError" class="ex-error" aria-live="polite"></span>
+  </label>
+  <label class="ex-field">Email
+    <input data-ref="email" name="email" type="email" autocomplete="email">
+    <span data-ref="emailError" class="ex-error" aria-live="polite"></span>
+  </label>
+  <button class="ex-btn primary">Sign up</button>
+  <p data-ref="done" class="ex-done" role="status" hidden>Signed up (simulated).</p>
+</form>
+</live-example>

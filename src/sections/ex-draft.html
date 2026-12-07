@@ -1,0 +1,19 @@
+<p class="shows"><span>middleware</span><span>persist</span><span>localStorage</span><span>restore</span></p>
+<p>Middleware can also be impure, through an adapter. <code>persist</code> saves the picked fields after every commit and restores them on mount. The restored data goes through the other middleware first, so a stale or tampered draft is still trimmed. Type something, then reload the page.</p>
+<live-example name="ex-draft">
+<div data-c="ex-draft" class="ex-card">
+  <label class="ex-field">Draft
+    <textarea data-ref="text" rows="3" placeholder="Start typing; it survives a reload"></textarea>
+  </label>
+  <div class="ex-row">
+    <span data-ref="saved" class="ex-meta">Nothing saved yet</span>
+    <button data-ref="clear" type="button" class="ex-btn" disabled>Clear</button>
+  </div>
+</div>
+</live-example>
+<h2>How it works</h2>
+<ul>
+  <li><code>persist(local, { key, pick })</code> returns <code>{ start, commit }</code> hooks. Only the adapter touches storage; the component stays pure.</li>
+  <li>On start it queues an update through <code>ctl.update</code>, which passes the trim middleware like any other update.</li>
+  <li>Swap <code>local</code> for <code>cookie</code> or <code>idb</code> without touching the component. See <a href="api-persist.html">persist()</a>.</li>
+</ul>

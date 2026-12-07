@@ -1,0 +1,21 @@
+<p class="shows"><span>input events</span><span>props</span><span>derived values</span><span>style patch</span></p>
+<p>Keep state minimal and compute the rest. State is the text and the limit (a prop); the count, the warning colour, the meter and the disabled button are all derived in views.</p>
+<live-example name="ex-chars">
+<div data-c="ex-chars" data-max="80" class="ex-card">
+  <label class="ex-field">Status update
+    <textarea data-ref="input" rows="3">Shipping the new docs today.</textarea>
+  </label>
+  <div class="ex-meter" data-ref="meter"><i></i></div>
+  <div class="ex-row">
+    <span data-ref="count" class="ex-count">52 characters left</span>
+    <button data-ref="post" type="button" class="ex-btn primary">Post</button>
+  </div>
+</div>
+</live-example>
+<h2>How it works</h2>
+<ul>
+  <li><code>data-max="80"</code> arrives as <code>props.max</code>, a string; <code>init</code> converts it.</li>
+  <li><code>left</code> is exported, so a test can check it directly: <code>assert.equal(left({ text: 'hi', max: 5 }), 3)</code>.</li>
+  <li>The <code>meter</code> view sets a custom property; CSS draws the bar. Under a strict CSP the <code>style</code> patch still works because it writes through the CSSOM.</li>
+  <li>Typing re-runs only the views that read <code>text</code>, which here is all four, and nothing else on the page.</li>
+</ul>

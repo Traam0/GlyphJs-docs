@@ -1,0 +1,33 @@
+<p>The server sends semantic HTML: real buttons, labels, landmarks and headings. GlyphJs never replaces that markup, so the semantics survive. Your job is to keep states in step.</p>
+
+<h2>States through aria</h2>
+<p>The <code>aria</code> patch key writes <code>aria-*</code> attributes. <code>false</code> is written as <code>"false"</code>, which is what <code>aria-expanded</code> and <code>aria-pressed</code> need; <code>null</code> removes the attribute.</p>
+<code-block>
+export const view = {
+  toggle: s => ({ aria: { expanded: s.open, controls: 'menu' } }),
+  email: s => ({ aria: { invalid: Boolean(s.errors.email), describedby: s.errors.email ? 'email-error' : null } }),
+};
+</code-block>
+
+<h2>Announcements</h2>
+<p>Give status and error elements <code>role="status"</code> or <code>aria-live="polite"</code> in the server HTML. A <code>text</code> patch then announces itself; no extra code.</p>
+
+<h2>Focus</h2>
+<p>Focus is a side effect, so it belongs in a task. Tasks run after the commit; wait a frame so the view has rendered first:</p>
+<code-block>
+export const tasks = {
+  'click@edit': async (s, e, io) => {
+    await new Promise(r => requestAnimationFrame(r));
+    if (!io.signal.aborted) document.getElementById(`field-${s.editing}`)?.focus();
+  },
+};
+</code-block>
+
+<h2>Keyboard</h2>
+<p>Use native controls and keyboard support comes free: a <code>&lt;button&gt;</code> fires <code>click</code> on Enter and Space. For anything else, handle <code>keydown</code>; the snapshot carries <code>key</code>.</p>
+<code-block>
+'keydown@list': (s, e) => (e.key === 'ArrowDown' ? next(s) : e.key === 'ArrowUp' ? prev(s) : s),
+</code-block>
+
+<h2>Without JavaScript</h2>
+<p>Pages are complete before any module loads, so they work when JavaScript fails or is off. Render the server HTML in its useful default state: all panels visible, all descriptions present, forms that post. This site works that way; try it with JavaScript disabled.</p>

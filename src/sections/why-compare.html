@@ -1,0 +1,30 @@
+<p>These are all good tools, and several solve the same problem from a different angle. The table compares approaches, not quality.</p>
+
+<div class="table-wrap compare-table"><table>
+  <thead><tr><th></th><th>GlyphJs</th><th>htmx</th><th>Alpine.js</th><th>Stimulus</th><th>React / Vue / Svelte</th></tr></thead>
+  <tbody>
+    <tr><td>Who renders</td><td>Server</td><td>Server (fragments)</td><td>Server, client patches</td><td>Server</td><td>Client (or SSR + hydration)</td></tr>
+    <tr><td>Where logic lives</td><td>JS modules</td><td>Attributes + server</td><td>Inline attributes</td><td>Controller classes</td><td>Components</td></tr>
+    <tr><td>State</td><td>Immutable, explicit</td><td>On the server</td><td>Mutable reactive</td><td>DOM + instance fields</td><td>Varies; often immutable</td></tr>
+    <tr><td>DOM updates</td><td>Declarative patches</td><td>HTML swaps</td><td>Reactive bindings</td><td>Imperative</td><td>Virtual DOM or compiled</td></tr>
+    <tr><td>Side effects</td><td>Tasks with cancellation</td><td>Requests</td><td>Anywhere</td><td>Anywhere</td><td>Effects / hooks</td></tr>
+    <tr><td>Strict CSP</td><td>Yes</td><td>Mostly</td><td>Needs its CSP build</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Build step</td><td>None</td><td>None</td><td>None</td><td>Optional</td><td>Usually</td></tr>
+    <tr><td>Test without a browser</td><td>Reducers, views, middleware</td><td>Server side</td><td>Limited</td><td>Limited</td><td>With a DOM shim</td></tr>
+  </tbody>
+</table></div>
+
+<h2>htmx</h2>
+<p>htmx moves behavior to the server: attributes trigger requests, and the server answers with HTML to swap in. It is excellent when every interaction is a round trip. GlyphJs is for the interactions that shouldn't be: validation as you type, counters, filters over loaded data, optimistic toggles. The two combine well; GlyphJs mounts components in swapped-in markup through its MutationObserver.</p>
+
+<h2>Alpine.js</h2>
+<p>Alpine puts small expressions in attributes, with mutable reactive state. It is quick to start with. GlyphJs keeps logic out of markup, in modules that can be tested and type-checked, and evaluates nothing, so no special build is needed for a strict CSP.</p>
+
+<h2>Stimulus</h2>
+<p>Stimulus is the closest relative: HTML first, controllers attached by attribute, targets and actions. The difference is in the code you write. Stimulus controllers are classes that change the DOM imperatively. GlyphJs components are pure reducers and views over immutable state, with effects isolated in tasks.</p>
+
+<h2>React, Vue, Svelte</h2>
+<p>These render on the client, or render on the server and hydrate. They shine for application-like interfaces and have large ecosystems. For mostly-document pages they mean shipping a renderer and rendering twice. GlyphJs never renders a component; it keeps server HTML in step with state.</p>
+
+<h2>Web components and Lit</h2>
+<p>Custom elements give encapsulation and a standard lifecycle, and Lit adds efficient templates. They usually own their markup and render it, often in shadow DOM. GlyphJs leaves markup in the light DOM, where server templates, global CSS and accessibility tools already work.</p>

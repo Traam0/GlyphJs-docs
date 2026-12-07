@@ -1,0 +1,26 @@
+<h2>Load strategies</h2>
+<p>Modules load lazily, according to the scope's <code>data-load</code> attribute:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th><code>data-load</code></th><th>Loads</th></tr></thead>
+  <tbody>
+    <tr><td><code>visible</code> <span class="pill">default</span></td><td>When the scope comes within 200px of the viewport</td></tr>
+    <tr><td><code>eager</code></td><td>Immediately</td></tr>
+    <tr><td><code>idle</code></td><td>When the browser is idle (<code>requestIdleCallback</code>, with a fallback)</td></tr>
+    <tr><td><code>interaction</code></td><td>On the first click, input, change, submit or keydown inside it</td></tr>
+  </tbody>
+</table></div>
+<p>Each module is imported once and shared by every instance.</p>
+
+<h2>Event replay</h2>
+<p>Interactions with a scope whose module hasn't arrived yet are held. The module is loaded right away, and the events are replayed after mount, reading input values as they are by then. A submit is held too; if the module doesn't handle it, the form is submitted natively.</p>
+
+<h2>Mount</h2>
+<ol>
+  <li>Refs are collected and <code>init</code> runs.</li>
+  <li>Stores in <code>uses</code> are connected; middleware <code>start</code> hooks run.</li>
+  <li>Listeners are attached, <code>mount</code> runs, held events replay.</li>
+  <li>Views render at the end of the microtask.</li>
+</ol>
+
+<h2>Unmount</h2>
+<p>A <code>MutationObserver</code> watches the page. Scopes added later are discovered and loaded. When a scope is removed, the <code>unmount</code> key runs, tasks abort, listeners are removed, and state access is revoked. A node that is moved, not removed, stays mounted.</p>

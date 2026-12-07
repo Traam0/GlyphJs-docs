@@ -1,0 +1,46 @@
+<h2>Approve, reject, adjust</h2>
+<p>Every update passes through the component's (or store's) <code>middleware</code>, in order, after the reducer and before the state is committed. Each hook is a pure function <code>(next, prev, event, key)</code>:</p>
+<div class="verdicts">
+  <div class="verdict ok"><code>return next</code><span>approve</span></div>
+  <div class="verdict no"><code>return prev</code><span>reject: the update's messages and task are dropped too</span></div>
+  <div class="verdict adj"><code>return { … }</code><span>adjust</span></div>
+</div>
+<code-block file="components/contact-form.js">
+const FLOW = { idle: ['idle', 'sending'], sending: ['sending', 'sent', 'idle'], sent: ['sent', 'idle', 'sending'] };
+
+export const middleware = [
+  // Reject impossible status jumps (idle → sent).
+  (next, prev) => (FLOW[prev.status].includes(next.status) ? next : prev),
+  // Never block typing: attach error messages; views show them.
+  next => withErrors(next),
+  // Save the draft.
+  persist(local, { key: 'contact', pick: ['name', 'email', 'message'] }),
+];
+</code-block>
+
+<h2>Validation without blocking</h2>
+<code-block>
+export const validate = s => ({
+  name: s.name.trim() === '' ? 'Please enter your name.' : /\d/.test(s.name) ? 'Names can’t contain digits.' : null,
+  email: EMAIL.test(s.email.trim()) ? null : 'Please enter a valid email.',
+});
+
+export const withErrors = s => {
+  const errors = validate(s);
+  return s.errors && Object.keys(errors).every(f => s.errors[f] === errors[f]) ? s : { ...s, errors };
+};
+</code-block>
+<div class="callout note"><p><strong>Reject invariants, annotate input.</strong> When middleware overrides a reducer, every view re-runs so form controls snap back to state. For fields people type in, a message usually reads better than a refusal.</p></div>
+
+<h2>Impure hooks</h2>
+<p>A middleware can also be an object with hooks that may have side effects:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Hook</th><th>When</th></tr></thead>
+  <tbody>
+    <tr><td><code>update(next, prev, event, key)</code></td><td>Pure. Every update, as above</td></tr>
+    <tr><td><code>start(ctl)</code></td><td>On mount (components) or first use (stores)</td></tr>
+    <tr><td><code>commit(state, prev, ctl)</code></td><td>After each committed change</td></tr>
+  </tbody>
+</table></div>
+<p><code>ctl</code> has <code>name</code>, <code>props</code>, <code>signal</code> and <code>update(fn)</code>. An update queued with <code>ctl.update</code> still passes through the pure hooks, so restored or external data is validated like any other change. <a href="persistence.html">Persistence</a> is built this way.</p>
+<div class="callout tip"><p><strong>See them run:</strong> middleware that <a href="ex-clamp.html">adjusts</a>, <a href="ex-flow.html">rejects</a>, <a href="ex-undo.html">keeps history</a> and <a href="ex-draft.html">persists</a>.</p></div>

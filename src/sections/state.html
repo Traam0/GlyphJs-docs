@@ -1,0 +1,27 @@
+<h2>Immutable and frozen</h2>
+<p>Reducers return a new object. GlyphJs deep-freezes it and keeps it. Returning the same object means "no change": no render, no middleware, no persistence.</p>
+<code-block>
+'click@inc': s => ({ ...s, count: s.count + 1 }), // new object: change
+'click@noop': s => s,                            // same object: nothing happens
+</code-block>
+
+<h2>The guarded proxy</h2>
+<p>Reducers, views, middleware and tasks read state through a read-only proxy. Any write throws, naming the component and the full path:</p>
+<pre class="console"><span class="err">[glyph] price-calculator: cannot change state.plan; state is immutable, return a new object from the reducer instead</span></pre>
+<p>The same proxy records which paths a view reads, which is how <a href="views.html">views</a> re-run precisely. After a component unmounts, reading its state throws too, so forgotten async work fails visibly.</p>
+
+<h2>Helpers</h2>
+<p>Spread syntax covers most cases. For deeper paths, the <a href="api-helpers.html">helpers</a> return a new object, or the same one when nothing changed:</p>
+<code-block>
+import { set, update, merge, push, remove, toggle } from './glyph/index.js';
+
+set(s, 'user.name', 'Ada');
+update(s, 'count', n => n + 1);
+merge(s, 'filters', { sort: 'asc' });
+push(s, 'items', item);
+remove(s, 'items', i => i.id === id);
+toggle(s, 'open');
+</code-block>
+
+<h2>Shape</h2>
+<div class="callout warn"><p><strong>Keep the top level an object.</strong> A reducer may return <code>[nextState, ...messages]</code>, so an array state can't carry messages. <code>Map</code>, <code>Set</code> and class instances are frozen but not tracked; prefer plain objects and arrays.</p></div>

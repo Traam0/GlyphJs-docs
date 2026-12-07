@@ -1,0 +1,20 @@
+<p class="shows"><span>validate as you type</span><span>middleware</span><span>derived errors</span></p>
+<p>Errors appear while you type. Reducers only store values; one middleware derives <code>errors</code> from them after every update.</p>
+<live-example name="ex-register">
+<form data-c="ex-register" class="ex-card" method="post" action="/register" novalidate>
+  <label class="ex-field">Name
+    <input data-ref="name" name="name" autocomplete="name">
+    <span data-ref="nameError" class="ex-error" aria-live="polite"></span>
+  </label>
+  <label class="ex-field">Email
+    <input data-ref="email" name="email" type="email" autocomplete="email">
+    <span data-ref="emailError" class="ex-error" aria-live="polite"></span>
+  </label>
+  <label class="ex-field">Password
+    <input data-ref="password" name="password" type="password" autocomplete="new-password">
+    <span data-ref="passwordError" class="ex-error" aria-live="polite"></span>
+  </label>
+  <button class="ex-btn primary">Create account</button>
+  <p data-ref="done" class="ex-done" role="status" hidden>Account created (simulated).</p>
+</form>
+</live-example>

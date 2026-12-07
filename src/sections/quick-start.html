@@ -1,0 +1,42 @@
+<p>There is no package to install yet: GlyphJs is a folder of native ES modules. Copy <code>src/</code> into your site (here it is served as <code>/glyph/</code>).</p>
+
+<h2>1. Mark up the HTML</h2>
+<p>A <code>data-c</code> attribute makes an element a component <em>scope</em>. <code>data-ref</code> names the elements inside it. The page is complete on its own.</p>
+<code-block file="index.html" lang="html">
+<div data-c="counter">
+  <button data-ref="dec" type="button">−</button>
+  <output data-ref="count">0</output>
+  <button data-ref="inc" type="button">+</button>
+</div>
+
+<script type="module" src="/app.js"></script>
+</code-block>
+
+<h2>2. Start GlyphJs</h2>
+<p>One call finds every scope and loads <code>components/&lt;name&gt;.js</code> when the scope scrolls into view.</p>
+<code-block file="app.js">
+import { start } from './glyph/index.js';
+
+start({ base: 'components/' });
+</code-block>
+
+<h2>3. Write the component</h2>
+<p>Read the initial state from the DOM, change it in response to events, and describe what each ref should show.</p>
+<code-block file="components/counter.js">
+export const init = ({ refs }) => ({ count: Number(refs.count.textContent) });
+
+export const on = {
+  'click@inc': s => ({ ...s, count: s.count + 1 }),
+  'click@dec': s => ({ ...s, count: s.count - 1 }),
+};
+
+export const view = {
+  count: s => ({ text: String(s.count) }),
+  dec: s => ({ disabled: s.count <= 0 }),
+};
+</code-block>
+
+<div class="callout tip"><p><strong>See it all together.</strong> Run <code>npm run serve</code> and open the <a href="examples.html">live examples</a> for counters, forms, requests and component lifecycles.</p></div>
+
+<h2>Next</h2>
+<p>Read <a href="model.html">the model</a> for the big picture, or jump to <a href="components.html">Components</a>.</p>

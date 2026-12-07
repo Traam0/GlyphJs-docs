@@ -1,0 +1,13 @@
+<h2>Format</h2>
+<p>Every error starts with <code>[glyph]</code>, names the component and the key or ref involved, and says what to do. An error in one event is reported and the queue carries on.</p>
+
+<h2>Common errors</h2>
+<div class="errors">
+  <div class="error-item"><pre class="console"><span class="err">[glyph] counter: cannot change state.count; state is immutable, return a new object from the reducer instead</span></pre><p>A reducer, view or middleware wrote to state. Return <code>{ ...s, count }</code>.</p></div>
+  <div class="error-item"><pre class="console"><span class="err">[glyph] form "submit": reducer returned undefined; return the next state or [state, ...messages]</span></pre><p>A reducer has no <code>return</code>, often an arrow function with a block body.</p></div>
+  <div class="error-item"><pre class="console"><span class="err">[glyph] cart-badge: view "total" has no data-ref="total" element in this scope; add one or remove the view</span></pre><p>View names must match refs in the scope, not inside child scopes or list items.</p></div>
+  <div class="error-item"><pre class="console"><span class="err">[glyph] card: cannot send "reset" to "qty"; it must be a data-ref on a child data-c element</span></pre><p><code>send</code> addresses a child component through a ref on its root.</p></div>
+  <div class="error-item"><pre class="console"><span class="err">[glyph] card: no store for "cart/item-added"; add the store module to `uses`</span></pre><p>Stores exist once a component that uses them has mounted.</p></div>
+  <div class="error-item"><pre class="console"><span class="err">[glyph] search-list: state read after the component unmounted; stop async work when io.signal aborts</span></pre><p>Async work outlived its component. Check <code>io.signal.aborted</code> or let <code>io.fetch</code>/<code>delay</code> reject.</p></div>
+  <div class="error-item"><pre class="console"><span class="err">[glyph] unknown patch key "html"; use one of text, hidden, disabled, value, checked, attrs, aria, class, style, list</span></pre><p>See the <a href="api-patch.html">patch vocabulary</a>.</p></div>
+</div>

@@ -1,0 +1,50 @@
+<p class="shows"><span>initial data</span><span>JSON in the page</span><span>keyed lists</span><span>adoption</span><span>sorting</span></p>
+<p>The most common way to get data into a component is to have the server put it in the page. Here the full menu is embedded as JSON, the first render is already in the HTML, and the list patch adopts those items instead of rebuilding them.</p>
+<live-example name="ex-filter">
+<div data-c="ex-filter" class="ex-card">
+  <script type="application/json" data-ref="data">
+    [{"id":"espresso","name":"Espresso","price":2.5,"tags":["hot","coffee"]},
+     {"id":"flat-white","name":"Flat white","price":3.8,"tags":["hot","coffee","milk"]},
+     {"id":"cold-brew","name":"Cold brew","price":4.2,"tags":["cold","coffee"]},
+     {"id":"matcha","name":"Matcha latte","price":4.5,"tags":["hot","tea","milk"]},
+     {"id":"lemonade","name":"Lemonade","price":3.0,"tags":["cold"]},
+     {"id":"chai","name":"Chai","price":3.6,"tags":["hot","tea","milk"]}]
+  </script>
+  <div class="ex-row">
+    <input data-ref="q" type="search" class="ex-input" placeholder="Filter: name, hot, tea, milk…" aria-label="Filter drinks">
+    <div class="ex-seg" data-ref="sorts" role="group" aria-label="Sort by">
+      <button type="button" data-ref="sort" data-key="name" aria-pressed="true">Name</button>
+      <button type="button" data-ref="sort" data-key="price" aria-pressed="false">Price</button>
+    </div>
+  </div>
+  <ul class="ex-list" data-ref="items">
+    <li data-key="chai"><span data-ref="name">Chai</span><small data-ref="tags">hot · tea · milk</small><b data-ref="price">$3.60</b></li>
+    <li data-key="cold-brew"><span data-ref="name">Cold brew</span><small data-ref="tags">cold · coffee</small><b data-ref="price">$4.20</b></li>
+    <li data-key="espresso"><span data-ref="name">Espresso</span><small data-ref="tags">hot · coffee</small><b data-ref="price">$2.50</b></li>
+    <li data-key="flat-white"><span data-ref="name">Flat white</span><small data-ref="tags">hot · coffee · milk</small><b data-ref="price">$3.80</b></li>
+    <li data-key="lemonade"><span data-ref="name">Lemonade</span><small data-ref="tags">cold</small><b data-ref="price">$3.00</b></li>
+    <li data-key="matcha"><span data-ref="name">Matcha latte</span><small data-ref="tags">hot · tea · milk</small><b data-ref="price">$4.50</b></li>
+  </ul>
+  <p class="ex-empty" data-ref="empty" hidden>Nothing matches. Press Esc to clear.</p>
+  <p class="ex-meta" data-ref="count">6 of 6</p>
+  <template data-template="drink"><li><span data-ref="name"></span><small data-ref="tags"></small><b data-ref="price"></b></li></template>
+</div>
+</live-example>
+<h2>Ways to get initial data</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Source</th><th>Read it with</th><th>Good for</th></tr></thead>
+  <tbody>
+    <tr><td>Element content and properties</td><td><code>refs.count.textContent</code>, <code>refs.input.value</code>, <code>.hidden</code>, <code>.checked</code></td><td>Values the page already shows</td></tr>
+    <tr><td><code>data-*</code> on the root</td><td><code>props.max</code></td><td>Configuration: limits, ids, URLs</td></tr>
+    <tr><td><code>data-*</code> on items</td><td><code>[...refs.list.children].map(li =&gt; li.dataset)</code></td><td>Lists the server rendered</td></tr>
+    <tr><td><code>&lt;script type="application/json"&gt;</code></td><td><code>JSON.parse(refs.data.textContent)</code></td><td>Structured data that isn't all visible</td></tr>
+    <tr><td>A request</td><td>A <code>mount</code> task, see <a href="ex-loader.html">Loading after mount</a></td><td>Data the page can't include</td></tr>
+  </tbody>
+</table></div>
+<h2>How it works</h2>
+<ul>
+  <li>A JSON script never executes, so it is allowed under a strict CSP.</li>
+  <li>The rendered <code>&lt;li data-key&gt;</code> items match the keys of the first render, so they are adopted. Filtering removes and re-inserts the same nodes; sorting moves them.</li>
+  <li>The sort buttons are a tiny keyed list too, which is how one view sets <code>aria-pressed</code> on each.</li>
+  <li><code>toSorted</code> returns a new array; calling <code>sort</code> on frozen state would throw a <code>[glyph]</code> error.</li>
+</ul>

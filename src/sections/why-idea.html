@@ -1,0 +1,18 @@
+<p>Most pages are documents with islands of behavior: a filter, a form, a cart badge, a menu. The server already knows how to render them. What the client needs is a small, reliable way to make them respond.</p>
+
+<h2>Three commitments</h2>
+<div class="defs">
+  <div><dt>The server owns markup</dt><dd>GlyphJs adopts the HTML it finds. It never renders a component from scratch, so there is no hydration step and no duplicate template.</dd></div>
+  <div><dt>Logic is pure</dt><dd>Reducers, views and middleware are plain functions of data. You can read them, test them in Node, and trust them.</dd></div>
+  <div><dt>Effects are contained</dt><dd>One place for I/O, with cancellation built in. Nothing leaks when a component leaves the page.</dd></div>
+  <div><dt>The platform is enough</dt><dd>ES modules, CustomEvent, AbortSignal, template, MutationObserver. No dependencies and no build step.</dd></div>
+</div>
+
+<h2>What that buys</h2>
+<ul>
+  <li><strong>Pages that work first.</strong> Content is visible and forms post before any JavaScript runs.</li>
+  <li><strong>Small, lazy payloads.</strong> Code for a component loads when it is needed.</li>
+  <li><strong>Behavior you can test.</strong> Most of a component is functions you call with data.</li>
+  <li><strong>A strict CSP.</strong> Nothing is evaluated and no markup is parsed from strings.</li>
+  <li><strong>Errors that help.</strong> Every message names the component, the key or ref, and what to do.</li>
+</ul>

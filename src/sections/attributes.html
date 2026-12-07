@@ -1,0 +1,27 @@
+<div class="table-wrap"><table>
+  <thead><tr><th>Attribute</th><th>On</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>data-c="name"</code></td><td>Any element</td><td>Makes it a scope; loads <code>base + name + '.js'</code></td></tr>
+    <tr><td><code>data-ref="name"</code></td><td>Inside a scope</td><td>Names an element for views, event keys and <code>send</code>. Belongs to the nearest scope; refs inside a nested scope are not visible to the parent</td></tr>
+    <tr><td><code>data-load</code></td><td>A scope</td><td><code>visible</code> (default), <code>eager</code>, <code>idle</code> or <code>interaction</code></td></tr>
+    <tr><td><code>data-key</code></td><td>List items</td><td>Identity for keyed lists; server-rendered items with matching keys are adopted. Also reported as the snapshot's <code>itemKey</code></td></tr>
+    <tr><td><code>data-template</code></td><td><code>&lt;template&gt;</code></td><td>Names a template for list patches. Must be inside the scope</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Props</h2>
+<p>Every other <code>data-*</code> attribute on the scope root becomes a prop, as a string. <code>init</code> and middleware receive them frozen.</p>
+<code-block lang="html">
+<div data-c="counter" data-min="0" data-step="5">…</div>
+</code-block>
+<code-block>
+export const init = ({ props }) => ({ min: Number(props.min), step: Number(props.step ?? 1) });
+</code-block>
+
+<h2>A child as a ref</h2>
+<p>An element with both <code>data-c</code> and <code>data-ref</code> is a child component and, at the same time, a ref of its parent. The parent can <code>send</code> to it by that ref name.</p>
+<code-block lang="html">
+<div data-c="product-card">
+  <div data-c="counter" data-ref="qty">…</div>
+</div>
+</code-block>

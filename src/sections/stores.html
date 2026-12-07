@@ -1,0 +1,35 @@
+<h2>A store module</h2>
+<p>A store has a <code>name</code>, <code>init</code>, <code>on</code> and optionally <code>middleware</code>. It has no DOM and no views. Every component that lists it in <code>uses</code> shares one instance.</p>
+<code-block file="stores/cart.js">
+export const name = 'cart';
+export const init = () => ({ items: [] });
+
+export const on = {
+  'item-added': (s, e) => ({ ...s, items: [...s.items, e.detail] }),
+  cleared: s => (s.items.length ? { ...s, items: [] } : s),
+};
+</code-block>
+
+<h2>Using a store</h2>
+<code-block file="components/cart-badge.js">
+import * as cart from '../stores/cart.js';
+
+export const uses = [cart];
+
+export const on = {
+  // runs after the store has handled item-added
+  'cart/item-added': s => ({ ...s, bumps: s.bumps + 1 }),
+  'click@clear': s => [s, { dispatch: 'cart/cleared' }],
+};
+
+export const view = {
+  count: (s, { cart }) => ({ text: cart.items.length }),
+};
+</code-block>
+
+<h2>What happens on dispatch</h2>
+<ol>
+  <li>The store's reducer runs, through its middleware.</li>
+  <li>Every component that uses the store and has a <code>'cart/item-added'</code> key gets that event.</li>
+  <li>Views that read the store and depend on what changed re-render.</li>
+</ol>

@@ -1,0 +1,14 @@
+[
+  { "id": "apple", "name": "Apple" },
+  { "id": "apricot", "name": "Apricot" },
+  { "id": "banana", "name": "Banana" },
+  { "id": "blueberry", "name": "Blueberry" },
+  { "id": "blackberry", "name": "Blackberry" },
+  { "id": "cherry", "name": "Cherry" },
+  { "id": "grape", "name": "Grape" },
+  { "id": "kiwi", "name": "Kiwi" },
+  { "id": "mango", "name": "Mango" },
+  { "id": "orange", "name": "Orange" },
+  { "id": "peach", "name": "Peach" },
+  { "id": "strawberry", "name": "Strawberry" }
+]

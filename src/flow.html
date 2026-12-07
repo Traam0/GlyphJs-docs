@@ -1,0 +1,71 @@
+<figure data-c="flow" data-load="visible" class="flow-diagram" aria-label="How an interaction travels through a component">
+  <div class="flow-scroll">
+    <div class="flow-stage" data-ref="stage" data-stage="event">
+      <svg class="flow-graph" viewBox="0 0 1000 380" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="flow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z"/></marker>
+        </defs>
+        <g class="wires">
+          <path class="w p-event" d="M140 150H176"/>
+          <path class="w p-reducer" d="M300 150H336"/>
+          <path class="w p-middleware" d="M460 150H496"/>
+          <path class="w p-state" d="M620 150H656"/>
+          <path class="w p-views" d="M780 150H826"/>
+          <path class="w p-state p-commit" d="M560 176V292"/>
+          <path class="w p-task" d="M500 320H394"/>
+          <path class="w p-io loop" d="M266 320H112Q80 320 80 288V180"/>
+          <path class="w p-dom loop" d="M890 124V88Q890 50 852 50H118Q80 50 80 88V120"/>
+          <path class="w p-store" d="M800 292C800 238 720 236 720 180"/>
+        </g>
+        <g class="comets">
+          <path class="c c1" pathLength="100" d="M140 150H176"/>
+          <path class="c c2" pathLength="100" d="M300 150H336"/>
+          <path class="c c3" pathLength="100" d="M460 150H496"/>
+          <path class="c c4" pathLength="100" d="M620 150H656"/>
+          <path class="c c5" pathLength="100" d="M780 150H826"/>
+          <path class="c c6" pathLength="100" d="M560 176V292"/>
+          <path class="c c7" pathLength="100" d="M500 320H394"/>
+          <path class="c c8" pathLength="100" d="M266 320H112Q80 320 80 288V180"/>
+          <path class="c c9" pathLength="100" d="M890 124V88Q890 50 852 50H118Q80 50 80 88V120"/>
+        </g>
+        <g class="labels">
+          <text x="485" y="40">user acts again</text>
+          <text x="572" y="240">after commit</text>
+          <text x="190" y="308">io.emit</text>
+          <text x="772" y="248">uses</text>
+        </g>
+        <g class="zones">
+          <text class="zone" x="400" y="226">pure</text>
+        </g>
+      </svg>
+      <div class="flow-nodes" data-ref="nodes">
+        <button type="button" class="fnode n-event" data-ref="node" data-key="event" data-stage="event">event</button>
+        <button type="button" class="fnode n-reducer pure" data-ref="node" data-key="reducer" data-stage="reducer">reducer</button>
+        <button type="button" class="fnode n-middleware pure" data-ref="node" data-key="middleware" data-stage="middleware">middleware</button>
+        <button type="button" class="fnode n-state state" data-ref="node" data-key="state" data-stage="state">state</button>
+        <button type="button" class="fnode n-views pure" data-ref="node" data-key="views" data-stage="views">views</button>
+        <button type="button" class="fnode n-dom dom" data-ref="node" data-key="dom" data-stage="dom">DOM</button>
+        <button type="button" class="fnode n-task task" data-ref="node" data-key="task" data-stage="task">task</button>
+        <button type="button" class="fnode n-io task" data-ref="node" data-key="io" data-stage="io">io</button>
+        <button type="button" class="fnode n-store" data-ref="node" data-key="store" data-stage="store">store</button>
+      </div>
+    </div>
+  </div>
+  <figcaption class="flow-details">
+    <div class="flow-bar">
+      <p class="flow-legend"><span class="lg pure">pure</span><span class="lg task">side effects</span><span class="lg state">frozen state</span></p>
+      <button type="button" class="flow-play" data-ref="play" hidden><glyph-icon name="pause"></glyph-icon><glyph-icon name="play"></glyph-icon><span data-ref="playLabel">Pause tour</span></button>
+    </div>
+    <div class="flow-texts" data-ref="details">
+      <div class="flow-text" data-ref="detail" data-key="event"><strong>event</strong> Something happened: a click, an input, a message from a child, a store change. Your code gets a frozen snapshot, never the live DOM event.</div>
+      <div class="flow-text" data-ref="detail" data-key="reducer"><strong>reducer</strong> <code>(state, event) → state</code>. Pure: no DOM, no clock, no I/O. It may also return messages for other components or stores.</div>
+      <div class="flow-text" data-ref="detail" data-key="middleware"><strong>middleware</strong> Pure hooks that approve, reject or adjust the update before it is committed. Validation and invariants live here.</div>
+      <div class="flow-text" data-ref="detail" data-key="state"><strong>state</strong> The committed state, deep-frozen. Any write throws an error that names the component and the path.</div>
+      <div class="flow-text" data-ref="detail" data-key="views"><strong>views</strong> One function per <code>data-ref</code>, <code>state → patch</code>. A proxy records what each view reads, so only views whose data changed run again.</div>
+      <div class="flow-text" data-ref="detail" data-key="dom"><strong>DOM</strong> Patches are diffed against the previous ones and written once per microtask. The user sees the change, and may act again.</div>
+      <div class="flow-text" data-ref="detail" data-key="task"><strong>task</strong> Runs after the commit, for the same event key. The only code allowed side effects, with <code>latest</code>, <code>drop</code>, <code>queue</code> or <code>parallel</code> concurrency.</div>
+      <div class="flow-text" data-ref="detail" data-key="io"><strong>io</strong> Everything outside the component: fetch, timers, storage, clipboard. Cancelled when a newer run starts or the scope unmounts. Results come back as events.</div>
+      <div class="flow-text" data-ref="detail" data-key="store"><strong>store</strong> Shared state with its own reducers and no DOM. Components that use it get it as the second argument of their views.</div>
+    </div>
+  </figcaption>
+</figure>

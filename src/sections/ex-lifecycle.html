@@ -1,0 +1,24 @@
+<p class="shows"><span>mount</span><span>unmount</span><span>long-lived tasks</span><span>child events</span></p>
+<p>Components follow their elements. Remove an element and GlyphJs unmounts it: tasks abort, timers stop, listeners go. Put it back and it mounts again, reading its state from the markup. The ticker below counts seconds with a long-lived task.</p>
+<live-example name="ex-lifecycle">
+<div data-c="ex-lifecycle" data-load="eager" class="ex-card">
+  <div class="ex-row">
+    <div data-ref="slot" class="ex-slot">
+      <div data-c="ex-ticker" data-load="idle" class="ex-ticker"><b data-ref="seconds">0</b><span>seconds</span></div>
+    </div>
+    <button data-ref="toggle" type="button" class="ex-btn">Remove ticker</button>
+  </div>
+  <ol data-ref="log" class="ex-log" reversed></ol>
+  <template data-template="entry"><li data-ref="text"></li></template>
+</div>
+</live-example>
+<p>The ticker's module:</p>
+<code-block src="components/ex-ticker.js"></code-block>
+<h2>How it works</h2>
+<ul>
+  <li>The ticker's <code>mount</code> task never returns until <code>io.signal</code> aborts, which happens on unmount.</li>
+  <li><code>io.timer.every</code> is tied to that signal, so the interval stops by itself.</li>
+  <li>The ticker announces itself with <code>io.emit('ticker:mounted')</code>; the parent handles it as a child event.</li>
+  <li>Removing and adding elements happens in the parent's task: DOM changes are side effects. Your server or another library could do the same (htmx swaps, for example) and GlyphJs would follow.</li>
+</ul>
+<p>The phases are explained in <a href="lifecycle.html">Lifecycle</a>; the exact order of every step is in <a href="operations.html">Order of operations</a>.</p>

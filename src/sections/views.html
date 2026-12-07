@@ -1,0 +1,45 @@
+<h2>Patches</h2>
+<p>A view is keyed by ref name and returns a <a href="api-patch.html">patch</a>: a small object that says what that element should show. GlyphJs compares it with the last patch for that ref and writes only the difference.</p>
+<code-block file="components/price-calculator.js">
+export const view = {
+  total: s => ({ text: s.valid ? formatTotal(totalFor(s.requests, s.plan)) : 'Check request volume' }),
+  error: s => ({ hidden: s.valid }),
+  volume: s => ({ aria: { invalid: !s.valid } }),
+  planName: s => ({ text: PLANS[s.plan].name }),
+};
+</code-block>
+
+<h2>Only what changed runs</h2>
+<p>While a view runs, a proxy records every state path it reads. On the next change, a view runs again only if one of <em>its</em> paths now holds a different value; comparison is by reference, which is cheap because state is immutable. Try it: changing the plan leaves <code>error</code> alone, and typing a volume leaves <code>planName</code> alone.</p>
+
+<div class="playground">
+  <div data-c="price-calculator" class="calc">
+    <label>Monthly requests <input data-ref="volume" type="number" value="10000" min="0" step="1"></label>
+    <label>Plan
+      <select data-ref="plan">
+        <option value="basic" selected>Basic</option>
+        <option value="pro">Pro</option>
+      </select>
+    </label>
+    <p class="calc-total"><span data-ref="planName">Basic</span><strong data-ref="total">$20.00</strong></p>
+    <p data-ref="error" class="field-error" hidden>Enter a whole number of requests.</p>
+  </div>
+  <div class="runs">
+    <p class="runs-title">View runs</p>
+    <dl id="runs"><div><dt>total</dt><dd>–</dd></div><div><dt>error</dt><dd>–</dd></div><div><dt>volume</dt><dd>–</dd></div><div><dt>planName</dt><dd>–</dd></div></dl>
+  </div>
+</div>
+
+<h2>Dependencies are dynamic</h2>
+<p><code>total</code> reads <code>requests</code> and <code>plan</code> only while <code>valid</code> is true. Dependencies are recorded on every run, so a view always depends on exactly what it last used. Reads inside list callbacks count too.</p>
+
+<h2>Views with stores</h2>
+<p>Components that use stores get them as a second argument, <code>(state, stores)</code>. Store reads are tracked the same way.</p>
+<code-block>
+export const view = {
+  count: (s, { cart }) => ({ text: cart.items.length }),
+};
+</code-block>
+
+<h2>Form controls</h2>
+<p><code>value</code> and <code>checked</code> are compared with the live element on every run, because users change them. A view that writes <code>value</code> keeps an input in step with state, for example after a draft is restored.</p>

@@ -1,0 +1,21 @@
+<p class="shows"><span>mount task</span><span>loading state</span><span>errors</span><span>retry</span></p>
+<p>When the data can't be in the page, <code>init</code> describes the loading state and a <code>mount</code> task fetches. The Retry button reuses the same function. Tick "Simulate a failure" and press Retry to see the error path.</p>
+<live-example name="ex-loader">
+<div data-c="ex-loader" data-url="/data/fruits.json" class="ex-card">
+  <div data-ref="skeleton" class="ex-skeleton" aria-label="Loading"><i></i><i></i><i></i></div>
+  <ul data-ref="list" class="ex-list compact" hidden></ul>
+  <p data-ref="error" class="ex-error block" role="alert" hidden>Couldn’t load the list.</p>
+  <div class="ex-row">
+    <button data-ref="retry" type="button" class="ex-btn">Retry</button>
+    <label class="ex-check"><input data-ref="fail" type="checkbox"> Simulate a failure</label>
+  </div>
+  <template data-template="row"><li><span data-ref="name"></span></li></template>
+</div>
+</live-example>
+<h2>How it works</h2>
+<ul>
+  <li>The URL comes from <code>data-url</code>, so the server decides what to load.</li>
+  <li><code>tasks: { mount: load, 'click@retry': load }</code>: the same function serves both keys. The reducer for <code>click@retry</code> switches back to <code>loading</code> first.</li>
+  <li>If the component scrolls out and is removed while loading, the fetch is aborted with it.</li>
+  <li>Prefer data in the page when you can (see <a href="ex-filter.html">Initial data</a>): it shows before any JavaScript runs.</li>
+</ul>

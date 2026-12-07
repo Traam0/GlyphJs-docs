@@ -1,0 +1,92 @@
+<p>Requests are side effects, so they live in tasks. A task gets the state after its reducer, an <code>io</code> object, and reports back with events. Cancellation is automatic.</p>
+
+<h2>The shape of a request</h2>
+<p>Model the request in state, with a status the views can show. A reducer starts it, a task performs it, and events finish it.</p>
+<code-block>
+export const init = () => ({ status: 'idle', data: null, error: '' }); // idle | loading | ready | error
+
+export const on = {
+  'click@load': s => ({ ...s, status: 'loading', error: '' }),
+  loaded: (s, e) => ({ ...s, status: 'ready', data: e.detail }),
+  failed: (s, e) => ({ ...s, status: 'error', error: e.detail }),
+};
+
+export const tasks = {
+  'click@load': async (s, e, io) => {
+    try {
+      const res = await io.fetch('/api/report');
+      if (!res.ok) return io.emit('failed', `Server said ${res.status}`);
+      io.emit('loaded', await res.json());
+    } catch (err) {
+      if (!io.signal.aborted) io.emit('failed', 'Network error');
+    }
+  },
+};
+</code-block>
+<ul>
+  <li><strong>Check <code>res.ok</code>.</strong> <code>fetch</code> only rejects on network errors, not on 404 or 500.</li>
+  <li><strong>Ignore aborts.</strong> When a run is superseded or the component unmounts, <code>io.fetch</code> rejects; check <code>io.signal.aborted</code> before reporting a failure.</li>
+  <li><strong>Emit data, not functions.</strong> Event details are frozen; plain JSON is ideal.</li>
+</ul>
+
+<h2>Sending data</h2>
+<code-block>
+'submit': { mode: 'drop', run: async (s, e, io) => {
+  const res = await io.fetch('/api/orders', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ items: s.items }),
+  });
+  io.emit(res.ok ? 'saved' : 'failed', res.ok ? await res.json() : res.status);
+} },
+</code-block>
+<p>For a form, the snapshot's <code>form</code> field holds its values: <code>body: new URLSearchParams(e.form)</code>.</p>
+
+<h2>Picking a mode</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Situation</th><th>Mode</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Search, filters, autocomplete</td><td><code>latest</code></td><td>Only the newest answer matters; older requests are aborted</td></tr>
+    <tr><td>Submit, pay, create</td><td><code>drop</code></td><td>Never send twice while one is running</td></tr>
+    <tr><td>Save each change, likes, reorder</td><td><code>queue</code></td><td>Order matters; the server must see every change in sequence</td></tr>
+    <tr><td>Independent loads (thumbnails)</td><td><code>parallel</code></td><td>Each request stands alone</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Debounce and throttle</h2>
+<p>With <code>latest</code>, a delay at the start of the task is a debounce: a newer event aborts the run while it waits.</p>
+<code-block>
+'input@q': async (s, e, io) => {
+  await io.timer.delay(300);          // aborted if another keystroke arrives
+  io.emit('results', await (await io.fetch(`/search?q=${encodeURIComponent(s.q)}`)).json());
+},
+</code-block>
+<p>For a throttle, use <code>drop</code> with a delay at the <em>end</em>: the first event runs, and new ones are ignored until the pause is over.</p>
+<code-block>
+'scroll': { mode: 'drop', run: async (s, e, io) => {
+  io.emit('position', scrollY);
+  await io.timer.delay(200);
+} },
+</code-block>
+
+<h2>Timeouts and retries</h2>
+<code-block>
+async function getJson(io, url, { tries = 3, timeout = 5000 } = {}) {
+  for (let i = 1; ; i++) {
+    const timer = AbortSignal.any([io.signal, AbortSignal.timeout(timeout)]);
+    try {
+      const res = await fetch(url, { signal: timer });
+      if (res.ok) return await res.json();
+      if (res.status < 500 || i === tries) throw new Error(`HTTP ${res.status}`);
+    } catch (err) {
+      if (io.signal.aborted || i === tries) throw err;
+    }
+    await io.timer.delay(2 ** i * 250); // back off: 500 ms, 1 s, 2 s
+  }
+}
+</code-block>
+<p>Combining <code>io.signal</code> with <code>AbortSignal.timeout</code> keeps cancellation on unmount while adding a time limit.</p>
+
+<h2>Optimistic updates</h2>
+<p>Change state in the reducer as if the request succeeded, send it in a <code>queue</code> task, and undo with an event if it fails. See <a href="ex-like.html">the live example</a>.</p>
+<div class="callout tip"><p><strong>See them run:</strong> <a href="ex-search.html">debounced search</a>, <a href="ex-feedback.html">form submit</a> and <a href="ex-loader.html">loading with retry</a>.</p></div>

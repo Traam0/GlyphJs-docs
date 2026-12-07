@@ -1,0 +1,40 @@
+<p>Put a component in your <code>components/</code> folder, named after its <code>data-c</code> value. It uses named exports only, and every export is optional.</p>
+<code-block file="components/price-calculator.js">
+export const init = ({ root, refs, props }) => ({ requests: Number(refs.volume.value), plan: 'basic' });
+export const on = {};          // event key → reducer
+export const view = {};        // ref name → state => patch
+export const tasks = {};       // event key → side effect
+export const uses = [];        // store modules
+export const middleware = [];  // update hooks
+export const prevent = ['submit']; // DOM defaults to prevent
+</code-block>
+
+<h2>Scopes</h2>
+<p>Every element with <code>data-c</code> is a scope with its own state, listeners and tasks. Put the same component on a page twice and the copies never interfere. Scopes can nest; a child is a separate component with its own module.</p>
+
+<h2>Refs</h2>
+<p><code>data-ref</code> elements belong to the closest scope:</p>
+<ul>
+  <li>refs inside a nested <code>data-c</code> belong to that child;</li>
+  <li>refs inside a list item (an element with <code>data-key</code>) belong to the item;</li>
+  <li>a child scope's root can carry a <code>data-ref</code> too: it is then a ref of the parent, which is how <a href="messages.html"><code>send</code></a> addresses it;</li>
+  <li>if two elements share a name, the first wins.</li>
+</ul>
+
+<h2>init and props</h2>
+<p><code>init</code> runs once per instance with <code>{ root, refs, props }</code> and returns the initial state. It may <em>read</em> the DOM, never write it. Without <code>init</code>, state starts as <code>{}</code>.</p>
+<p><code>props</code> are the root's <code>data-*</code> attributes without <code>c</code>, <code>load</code> and <code>ref</code>. Values are strings: <code>data-step="5"</code> gives <code>props.step === '5'</code>.</p>
+<code-block file="index.html" lang="html">
+<div data-c="counter" data-step="5" data-min="0">
+  <output data-ref="count">10</output>
+</div>
+</code-block>
+<code-block file="components/counter.js">
+export const init = ({ refs, props }) => ({
+  count: Number(refs.count.textContent),
+  step: Number(props.step ?? 1),
+  min: props.min == null ? null : Number(props.min),
+});
+</code-block>
+
+<div class="callout note"><p><strong>Shared data belongs in a store.</strong> Instances are isolated by design. When several components need the same data, use a <a href="stores.html">store</a>.</p></div>

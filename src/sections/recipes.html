@@ -1,0 +1,86 @@
+<p>Each recipe is a complete component. None needs anything beyond the core.</p>
+
+<h2>Debounced search</h2>
+<p><code>latest</code> aborts the previous run, including its delay, so the delay <em>is</em> the debounce. Only the last keystroke in a pause reaches the network.</p>
+<code-block file="components/search.js">
+export const init = ({ refs }) => ({ q: refs.q.value, results: [], loading: false });
+
+export const on = {
+  'input@q': (s, e) => ({ ...s, q: e.value, loading: true }),
+  results: (s, e) => ({ ...s, results: e.detail, loading: false }),
+};
+
+export const tasks = {
+  'input@q': async (s, e, io) => {
+    await io.timer.delay(250);
+    const res = await io.fetch(`/search?q=${encodeURIComponent(s.q)}`);
+    io.emit('results', await res.json());
+  },
+};
+</code-block>
+
+<h2>Optimistic toggle with rollback</h2>
+<p>Flip state immediately, save in a task, and undo with an event if the server refuses.</p>
+<code-block file="components/star.js">
+export const init = ({ props }) => ({ id: props.id, starred: props.starred === 'true' });
+
+export const on = {
+  'click@star': s => ({ ...s, starred: !s.starred }),
+  failed: (s, e) => ({ ...s, starred: e.detail }),
+};
+
+export const tasks = {
+  'click@star': { mode: 'queue', run: async (s, e, io) => {
+    const res = await io.fetch(`/items/${s.id}/star`, { method: s.starred ? 'PUT' : 'DELETE' });
+    if (!res.ok) io.emit('failed', !s.starred);
+  } },
+};
+
+export const view = {
+  star: s => ({ aria: { pressed: s.starred }, class: { on: s.starred } }),
+};
+</code-block>
+
+<h2>Polling</h2>
+<p>A task on <code>mount</code> that never returns. <code>io.timer.every</code> stops by itself when the component leaves the page.</p>
+<code-block>
+export const tasks = {
+  mount: async (s, e, io) => {
+    io.timer.every(10_000, async () => {
+      const res = await io.fetch('/status');
+      io.emit('status', await res.json());
+    });
+    await new Promise(r => io.signal.addEventListener('abort', r));
+  },
+};
+</code-block>
+
+<h2>Disclosure</h2>
+<p>Built-in behaviors are out of scope for the prototype, but most are a few lines. Start from a native <code>&lt;details&gt;</code> when you can; when you can't:</p>
+<code-block file="components/disclosure.js">
+export const init = ({ refs }) => ({ open: !refs.panel.hidden });
+export const on = { 'click@button': s => ({ open: !s.open }) };
+export const view = {
+  button: s => ({ aria: { expanded: s.open } }),
+  panel: s => ({ hidden: !s.open }),
+};
+</code-block>
+
+<h2>Tabs</h2>
+<p>Tab buttons carry their name in <code>data-tab</code>; the reducer reads it from the snapshot's <code>dataset</code>. A list patch keeps the tabs' attributes in step.</p>
+<code-block file="components/tabs.js">
+export const init = ({ refs }) => ({
+  tabs: [...refs.tablist.querySelectorAll('[data-key]')].map(t => t.dataset.key),
+  current: refs.tablist.querySelector('[aria-selected="true"]')?.dataset.key,
+});
+
+export const on = { 'click@tab': (s, e) => ({ ...s, current: e.itemKey }) };
+
+export const view = {
+  tablist: s => ({
+    list: { items: s.tabs, key: t => t, item: t => ({ tab: { aria: { selected: t === s.current }, attrs: { tabindex: t === s.current ? 0 : -1 } } }) },
+  }),
+  panels: s => ({ list: { items: s.tabs, key: t => t, item: t => ({ panel: { hidden: t !== s.current } }) } }),
+};
+</code-block>
+<p>The diagram on the <a href="model.html">model</a> section uses this same pattern, plus a tour task on a timer.</p>

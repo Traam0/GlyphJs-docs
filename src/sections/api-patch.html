@@ -1,0 +1,31 @@
+<h2>Keys</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Key</th><th>Writes</th></tr></thead>
+  <tbody>
+    <tr><td><code>text</code></td><td><code>textContent</code></td></tr>
+    <tr><td><code>hidden</code>, <code>disabled</code></td><td>Boolean properties</td></tr>
+    <tr><td><code>value</code>, <code>checked</code></td><td>Compared with the live element on every run, because users change them</td></tr>
+    <tr><td><code>attrs</code></td><td>Map. <code>null</code>/<code>false</code> removes, <code>true</code> sets an empty attribute. <code>on*</code> names are refused</td></tr>
+    <tr><td><code>aria</code></td><td>Map written as <code>aria-*</code>. <code>null</code> removes; <code>false</code> writes <code>"false"</code></td></tr>
+    <tr><td><code>class</code></td><td>Map of class name → boolean</td></tr>
+    <tr><td><code>style</code></td><td>Map. camelCase, kebab-case and <code>--custom</code> properties</td></tr>
+    <tr><td><code>list</code></td><td><code>{ items, key, template, item }</code>; see <a href="lists.html">Lists</a></td></tr>
+  </tbody>
+</table></div>
+
+<h2>Example</h2>
+<code-block>
+toggle: s => ({
+  text: s.open ? 'Close' : 'Open',
+  attrs: { title: s.open ? 'Close the panel' : null },
+  aria: { expanded: s.open },
+  class: { active: s.open },
+  style: { '--progress': `${s.progress}%` },
+}),
+</code-block>
+
+<h2>Diffing</h2>
+<p>Each ref remembers its last patch. Only keys (and map entries) whose values changed are written. Map entries that disappear are removed. Unknown keys throw.</p>
+
+<h2>No html key</h2>
+<p>GlyphJs never uses <code>innerHTML</code>, <code>eval</code> or <code>new Function</code>, so pages run under a strict Content Security Policy. Markup that has to appear comes from the server or from a <code>&lt;template&gt;</code>.</p>

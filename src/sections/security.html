@@ -1,0 +1,19 @@
+<p>GlyphJs never calls <code>eval</code>, <code>new Function</code> or <code>innerHTML</code>, and attribute values are names, never code. Pages can use a strict policy like the one this site sends:</p>
+<code-block lang="html">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'">
+</code-block>
+
+<h2>Text is text</h2>
+<p>The <code>text</code> patch writes <code>textContent</code>. Whatever a user typed is shown, never parsed, so it can't inject markup. There is deliberately no <code>html</code> patch key.</p>
+
+<h2>Attributes are filtered</h2>
+<p>The <code>attrs</code> patch refuses event-handler attributes (<code>onclick</code> and the like), so a view can't create inline script by accident.</p>
+
+<h2>Markup comes from templates</h2>
+<p>New list items are cloned from <code>&lt;template&gt;</code> elements the server rendered. Data fills them through patches, never through string concatenation.</p>
+
+<h2>Module names are constrained</h2>
+<p>A <code>data-c</code> value becomes part of an import URL, so it must be a plain identifier (letters, digits, <code>-</code>, <code>_</code>). Modules load only from the <code>base</code> you configure.</p>
+
+<div class="callout warn"><p><strong>Styles under a strict CSP.</strong> <code>style-src 'self'</code> blocks inline <code>style="…"</code> attributes in your HTML, but not the <code>style</code> patch, which writes through the CSSOM. Prefer classes; use <code>style</code> for values like custom properties.</p></div>

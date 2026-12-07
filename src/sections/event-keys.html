@@ -1,0 +1,24 @@
+<p>Keys of <code>on</code> and <code>tasks</code> select which events they handle. The reducer for a key runs before its task.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Key</th><th>Matches</th></tr></thead>
+  <tbody>
+    <tr><td><code>'click@inc'</code></td><td>DOM event <code>click</code> on ref <code>inc</code>, or inside it</td></tr>
+    <tr><td><code>'submit'</code></td><td>Any event of that type reaching the scope root, including your own <code>io.emit</code></td></tr>
+    <tr><td><code>'counter:change'</code></td><td>A child's emitted event (a plain type name that contains a colon, by convention)</td></tr>
+    <tr><td><code>'cart/item-added'</code></td><td>Event <code>item-added</code> handled by store <code>cart</code></td></tr>
+    <tr><td><code>'reset'</code> via <code>send</code></td><td>A parent's <code>send</code> to this scope's ref</td></tr>
+    <tr><td><code>'mount'</code>, <code>'unmount'</code></td><td>Lifecycle</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Listening</h2>
+<p>GlyphJs listens on the scope root for every event type your keys name, and matches the target to refs. Listeners are removed when the scope unmounts.</p>
+
+<h2>preventDefault</h2>
+<p>Reducers get a frozen snapshot and can't cancel the event. List keys or event types in <code>prevent</code> instead:</p>
+<code-block>
+export const prevent = ['submit', 'keydown@query'];
+</code-block>
+
+<h2>Naming public events</h2>
+<p>Prefix events a component emits with its name, <code>component:event</code>, so parents can tell children apart and keys read well: <code>'counter:change'</code>, <code>'select:open'</code>.</p>

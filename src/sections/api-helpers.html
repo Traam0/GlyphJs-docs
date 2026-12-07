@@ -1,0 +1,26 @@
+<h2>Functions</h2>
+<p>Paths are <code>'a.b.0'</code> strings or arrays of keys; <code>''</code> is the root. Every helper returns the <em>same</em> object when nothing changed, so reference-equality change detection stays precise.</p>
+<div class="table-wrap"><table>
+  <tbody>
+    <tr><td><code>get(obj, path)</code></td><td>Read a value</td></tr>
+    <tr><td><code>set(obj, path, value)</code></td><td>Replace a value, creating objects or arrays (for numeric keys) on the way</td></tr>
+    <tr><td><code>update(obj, path, fn)</code></td><td>Replace with <code>fn(current)</code></td></tr>
+    <tr><td><code>merge(obj, path, part)</code></td><td>Shallow-merge an object</td></tr>
+    <tr><td><code>push(obj, path, ...items)</code></td><td>Append to an array</td></tr>
+    <tr><td><code>remove(obj, path, indexOrPredicate)</code></td><td>Remove from an array</td></tr>
+    <tr><td><code>toggle(obj, path)</code></td><td>Flip a boolean</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Examples</h2>
+<code-block>
+import { set, update, push, remove } from './glyph/index.js';
+
+export const on = {
+  rename: (s, e) => set(s, 'user.name', e.value),
+  inc: s => update(s, 'count', n => n + 1),
+  add: (s, e) => push(s, 'items', e.detail),
+  drop: (s, e) => remove(s, 'items', i => i.id === e.itemKey),
+};
+</code-block>
+<p>Helpers work on the guarded state proxy directly; the result is unwrapped and frozen when committed.</p>

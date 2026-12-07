@@ -1,0 +1,25 @@
+<p class="shows"><span>middleware</span><span>undo / redo</span><span>keyed list</span><span>templates</span></p>
+<p>Middleware can add whole features. This one keeps history: every committed change pushes the previous state onto <code>past</code>, and <code>undo</code> and <code>redo</code> are events only the middleware understands. Add tags with Enter, remove a few, then undo.</p>
+<live-example name="ex-undo">
+<div data-c="ex-undo" class="ex-card">
+  <ul data-ref="tags" class="ex-tags">
+    <li data-key="events"><span data-ref="label">events</span><button data-ref="remove" type="button" aria-label="Remove events"><glyph-icon name="x"></glyph-icon></button></li>
+    <li data-key="pure"><span data-ref="label">pure</span><button data-ref="remove" type="button" aria-label="Remove pure"><glyph-icon name="x"></glyph-icon></button></li>
+    <li data-key="html"><span data-ref="label">html</span><button data-ref="remove" type="button" aria-label="Remove html"><glyph-icon name="x"></glyph-icon></button></li>
+    <template data-template="tag"><li><span data-ref="label"></span><button data-ref="remove" type="button"><glyph-icon name="x"></glyph-icon></button></li></template>
+  </ul>
+  <input data-ref="draft" class="ex-input" placeholder="Add a tag and press Enter" aria-label="New tag">
+  <div class="ex-row">
+    <button data-ref="undo" type="button" class="ex-btn" disabled><glyph-icon name="arrow-left"></glyph-icon> Undo</button>
+    <button data-ref="redo" type="button" class="ex-btn" disabled>Redo <glyph-icon name="arrow-right"></glyph-icon></button>
+    <span data-ref="depth" class="ex-meta">0 undo · 0 redo</span>
+  </div>
+</div>
+</live-example>
+<h2>How it works</h2>
+<ul>
+  <li>Reducers know nothing about history; <code>click@undo</code> returns <code>s</code> unchanged and the middleware does the work.</li>
+  <li>Typing in the box is skipped (<code>key === 'input@draft'</code>), so one undo step is one tag, not one keystroke.</li>
+  <li>Because state is immutable, a snapshot is just a reference. Keeping 50 of them costs almost nothing.</li>
+  <li>The tags are adopted from the server’s markup by <code>data-key</code>; new ones are cloned from the <code>tag</code> template.</li>
+</ul>

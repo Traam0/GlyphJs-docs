@@ -1,0 +1,35 @@
+<code-block>
+import { persist, local, cookie, idb } from './glyph/persist.js';
+
+export const middleware = [persist(local, { key: 'calc', pick: ['requests', 'plan'] })];
+</code-block>
+
+<h2>Options</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>key</code></td><td><code>'glyph:' + name</code></td><td>Storage key, or <code>ctl => key</code> for one key per instance (use <code>ctl.props</code>)</td></tr>
+    <tr><td><code>pick</code></td><td>whole state</td><td>Top-level fields to save and restore</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Backends</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Backend</th><th>Restores</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td><code>local</code></td><td>Before first render</td><td>localStorage as JSON. Per origin, survives restarts</td></tr>
+    <tr><td><code>cookie</code></td><td>Before first render</td><td>Sent to the server, so it can render the saved state. <code>path=/</code>, one year, <code>SameSite=Lax</code>. Keep under ~4 KB</td></tr>
+    <tr><td><code>idb</code></td><td>Shortly after mount</td><td>IndexedDB database <code>glyph</code>, store <code>state</code>. Large values, structured data</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Your own backend</h2>
+<p>Any object with <code>get(key)</code>, <code>set(key, value)</code> and <code>remove(key)</code>. <code>get</code> may return a promise. Backends must never throw.</p>
+<code-block>
+const session = {
+  get: k => JSON.parse(sessionStorage.getItem(k) ?? 'null') ?? undefined,
+  set: (k, v) => sessionStorage.setItem(k, JSON.stringify(v)),
+  remove: k => sessionStorage.removeItem(k),
+};
+</code-block>
+<p>Restored values go through <code>ctl.update</code>, so the other middleware validates them like any update.</p>

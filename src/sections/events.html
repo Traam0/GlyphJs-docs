@@ -1,0 +1,36 @@
+<h2>Event keys</h2>
+<p>The keys of <code>on</code> say which events a component handles. Each value is a reducer.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Key</th><th>Matches</th></tr></thead>
+  <tbody>
+    <tr><td><code>'click@inc'</code></td><td>A DOM event on this scope's ref <code>inc</code>, or inside it</td></tr>
+    <tr><td><code>'submit'</code></td><td>Any event of that type reaching the scope root, including child emits and your own <code>io.emit</code></td></tr>
+    <tr><td><code>'counter:change'</code></td><td>Same as above. The colon is a naming convention for public events</td></tr>
+    <tr><td><code>'cart/item-added'</code></td><td>An event handled by the store <code>cart</code> (the store must be in <code>uses</code>)</td></tr>
+    <tr><td><code>'mount'</code>, <code>'unmount'</code></td><td>Lifecycle</td></tr>
+  </tbody>
+</table></div>
+<p>Listeners are delegated: one capturing listener per event type on the scope root. Capturing means non-bubbling events such as <code>focus</code> work too.</p>
+
+<h2>Reducers</h2>
+<p>A reducer is <code>(state, event) → nextState</code>. It returns a new object, or the same one when nothing changes. To talk to other components it can return <code>[nextState, ...messages]</code>; see <a href="messages.html">Messages</a>.</p>
+<code-block file="components/contact-form.js">
+export const on = {
+  'input@email': (s, e) => ({ ...s, email: e.value }),
+  'keydown@query': (s, e) => (e.key === 'Escape' ? { ...s, query: '' } : s),
+  'click@remove': (s, e) => remove(s, 'items', i => i.id === e.itemKey),
+  submit: (s, e) => ({ ...s, sent: e.form }), // form fields as an object
+};
+</code-block>
+
+<h2>Snapshots, not DOM events</h2>
+<p>Reducers receive a frozen <a href="api-snapshot.html">event snapshot</a>: <code>type</code>, <code>value</code>, <code>checked</code>, <code>key</code>, <code>itemKey</code>, <code>form</code> and a few more. They can't reach the DOM through it, and they can't call <code>preventDefault</code>.</p>
+
+<h2>Preventing defaults</h2>
+<p>Declare the keys or event types whose default should be prevented:</p>
+<code-block>
+export const prevent = ['submit'];
+</code-block>
+
+<h2>Order and batching</h2>
+<p>Events run one at a time, to completion. A burst of events causes one DOM update per microtask, not one per event.</p>

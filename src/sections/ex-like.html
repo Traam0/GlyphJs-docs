@@ -1,0 +1,14 @@
+<p class="shows"><span>optimistic update</span><span>rollback</span><span>queue mode</span></p>
+<p>Show the result immediately and reconcile later. The reducer flips the like at once; the task saves it; if saving fails, a <code>failed</code> event flips it back. Every fourth request fails here so you can see the rollback.</p>
+<live-example name="ex-like">
+<div data-c="ex-like" data-liked="false" class="ex-card ex-inline">
+  <button data-ref="like" type="button" class="ex-like" aria-pressed="false" aria-label="Like"><glyph-icon name="heart"></glyph-icon> <span data-ref="count">128</span></button>
+  <p data-ref="note" class="ex-status bad" role="status"></p>
+</div>
+</live-example>
+<h2>How it works</h2>
+<ul>
+  <li><code>mode: 'queue'</code> sends saves one after another, in click order, so the server ends in the same state as the screen.</li>
+  <li>The rollback is the same pure <code>flip</code> function, applied by the <code>failed</code> reducer.</li>
+  <li>The count is read from the page in <code>init</code>; the server rendered it.</li>
+</ul>

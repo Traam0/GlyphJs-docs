@@ -1,0 +1,55 @@
+<p>A component's first state comes from the page. <code>init</code> receives the root, its refs and its props, may read anything from them, and returns plain data. It runs once per mount and must not change the DOM.</p>
+
+<h2>Read what the page shows</h2>
+<code-block>
+export const init = ({ refs }) => ({
+  count: Number(refs.count.textContent),     // <output data-ref="count">3</output>
+  query: refs.q.value,                        // what the user (or the browser) left in the field
+  open: !refs.panel.hidden,
+  agreed: refs.terms.checked,
+});
+</code-block>
+<p>Reading the field's current value matters: browsers restore form values on back/forward navigation, and <code>init</code> picks that up instead of assuming the server's default.</p>
+
+<h2>Configuration through props</h2>
+<p>Every <code>data-*</code> attribute on the root, other than <code>data-c</code>, <code>data-load</code> and <code>data-ref</code>, arrives in <code>props</code> as a string.</p>
+<code-block lang="html">
+<div data-c="loader" data-url="/api/orders?page=1" data-limit="20">…</div>
+</code-block>
+<code-block>
+export const init = ({ props }) => ({ url: props.url, limit: Number(props.limit ?? 10), items: [], status: 'loading' });
+</code-block>
+
+<h2>Structured data as JSON</h2>
+<p>When the server has more data than it shows, embed it. A <code>&lt;script type="application/json"&gt;</code> never runs, so it is fine under a strict CSP.</p>
+<code-block lang="html">
+<div data-c="menu">
+  <script type="application/json" data-ref="data">{"items":[{"id":"a1","name":"Espresso","price":2.5}]}</script>
+  <ul data-ref="items">…server-rendered items with data-key…</ul>
+</div>
+</code-block>
+<code-block>
+export const init = ({ refs }) => ({ ...JSON.parse(refs.data.textContent), query: '' });
+</code-block>
+
+<h2>Lists the server rendered</h2>
+<p>Read items from their attributes, then render them with a list patch. Matching <code>data-key</code>s are adopted, so the first render changes nothing.</p>
+<code-block>
+export const init = ({ refs }) => ({
+  rows: [...refs.rows.children].map(li => ({ id: li.dataset.key, name: li.textContent.trim(), done: li.dataset.done === 'true' })),
+});
+</code-block>
+
+<h2>Data that isn't in the page</h2>
+<p><code>init</code> is synchronous. Start with a loading state and fetch in a <code>mount</code> task; results come back as an event.</p>
+<code-block>
+export const init = ({ props }) => ({ url: props.url, status: 'loading', items: [] });
+export const on = { loaded: (s, e) => ({ ...s, status: 'ready', items: e.detail }) };
+export const tasks = {
+  mount: async (s, e, io) => io.emit('loaded', await (await io.fetch(s.url)).json()),
+};
+</code-block>
+<div class="callout tip"><p><strong>Live versions</strong> of each pattern are on the examples page: <a href="ex-filter.html">initial data &amp; filtering</a> and <a href="ex-loader.html">loading after mount</a>.</p></div>
+
+<h2>Restored state</h2>
+<p>With <a href="persistence.html"><code>persist</code></a>, saved fields are merged over <code>init</code>'s result before the first render (for synchronous backends), and pass through your middleware first.</p>

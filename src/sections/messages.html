@@ -1,0 +1,33 @@
+<h2>Returning messages</h2>
+<p>A reducer returns <code>[nextState, ...messages]</code>. Messages are delivered after the new state is committed, in order.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Message</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><td><code>{ emit: 'counter:change', detail }</code></td><td>Bubbles a <code>CustomEvent</code> from this scope's root to its ancestors</td></tr>
+    <tr><td><code>{ send: 'qty', event: 'reset', detail }</code></td><td>Delivers <code>reset</code> to the child scope whose root is ref <code>qty</code>, loading it first if needed</td></tr>
+    <tr><td><code>{ dispatch: 'cart/item-added', detail }</code></td><td>Delivers to the store <code>cart</code></td></tr>
+  </tbody>
+</table></div>
+
+<h2>All three together</h2>
+<code-block file="components/product-card.js">
+export const on = {
+  // child → parent: the nested counter emits counter:change
+  'counter:change': (s, e) => ({ ...s, qty: e.detail.value }),
+
+  'click@add': s => [
+    { ...s, added: s.added + s.qty },
+    { dispatch: 'cart/item-added', detail: { ...s.product, qty: s.qty } }, // → store
+    { send: 'qty', event: 'reset' },                                       // parent → child
+  ],
+};
+</code-block>
+<code-block file="index.html" lang="html">
+<article data-c="product-card" data-id="mug" data-name="Mug" data-price="12">
+  <div data-c="counter" data-ref="qty" data-min="1">…</div>
+  <button data-ref="add" type="button">Add to cart</button>
+</article>
+</code-block>
+
+<h2>Naming</h2>
+<p>Use <code>component:event</code> for public events other components may listen to. Use a plain name (<code>results</code>, <code>sent</code>) for a task's private reply to its own component.</p>

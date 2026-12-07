@@ -1,0 +1,37 @@
+<h2>The list patch</h2>
+<p>A <code>list</code> patch keeps a container's children in step with an array. Items are matched by key: new ones come from a <code>&lt;template&gt;</code>, missing ones are removed, and the rest are moved. Nothing is rebuilt.</p>
+<code-block file="index.html" lang="html">
+<ul data-ref="results">
+  <li data-key="apple"><span data-ref="name">Apple</span></li>
+  <li data-key="pear"><span data-ref="name">Pear</span></li>
+</ul>
+<template data-template="row"><li><span data-ref="name"></span></li></template>
+</code-block>
+<code-block file="components/search-list.js">
+export const view = {
+  results: s => ({
+    list: {
+      items: s.items,
+      key: item => item.id,
+      template: 'row',
+      item: item => ({ name: { text: item.name } }), // patches for refs inside the item
+    },
+  }),
+};
+</code-block>
+
+<h2>Adoption</h2>
+<p>On the first render, children whose <code>data-key</code> matches an item are adopted: the server's markup is kept and simply wired up. Children with keys that aren't in the array are removed. The sidebar of this site is a list patch over server-rendered links; type in its filter.</p>
+
+<h2>Events from items</h2>
+<p>Events from inside an item carry its key as <code>e.itemKey</code>, so one reducer handles every row:</p>
+<code-block>
+'click@remove': (s, e) => remove(s, 'items', i => i.id === e.itemKey),
+</code-block>
+
+<h2>Rules</h2>
+<ul>
+  <li>Keys must be unique; duplicates throw a <code>[glyph]</code> error.</li>
+  <li>The template must be inside the scope, and its first element is the item.</li>
+  <li>Item patches use the same vocabulary as views, and are diffed per item.</li>
+</ul>

@@ -1,0 +1,10 @@
+<p class="shows"><span>stores</span><span>child → parent</span><span>parent → child</span><span>persistence</span></p>
+<p>A shop can put these pieces together: product cards contain counter components, a cart store holds the items, and a badge elsewhere on the page shows the total. Nothing calls anything; everything is an event.</p>
+<h2>How the pieces talk</h2>
+<ol>
+  <li>A counter inside a card emits <code>counter:change</code>; the card handles it as a child event and stores the quantity.</li>
+  <li>"Add to cart" returns a <code>{ dispatch: 'cart/item-added' }</code> message; the store's reducer adds the item.</li>
+  <li>The same result carries <code>{ send: 'qty', event: 'reset' }</code>, which resets the card's counter.</li>
+  <li>The badge <code>uses</code> the cart store; its view reads <code>stores.cart</code> and re-runs only when the items change.</li>
+  <li>The store persists to IndexedDB with <code>persist(idb)</code>, so the cart survives a reload.</li>
+</ol>

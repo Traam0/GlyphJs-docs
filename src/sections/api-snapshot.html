@@ -1,0 +1,21 @@
+<h2>Fields</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Field</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td><code>type</code></td><td>Event type, or the message name</td></tr>
+    <tr><td><code>detail</code></td><td><code>CustomEvent.detail</code> or the message's detail, deep-frozen</td></tr>
+    <tr><td><code>key</code></td><td><code>KeyboardEvent.key</code></td></tr>
+    <tr><td><code>value</code></td><td><code>.value</code> of the matched ref element, or the target for root keys</td></tr>
+    <tr><td><code>checked</code></td><td><code>.checked</code>, likewise</td></tr>
+    <tr><td><code>dataset</code></td><td>A copy of the matched ref's <code>data-*</code> attributes</td></tr>
+    <tr><td><code>targetRef</code></td><td>The matched ref's name</td></tr>
+    <tr><td><code>itemKey</code></td><td><code>data-key</code> of the enclosing list item in this scope</td></tr>
+    <tr><td><code>form</code></td><td>For events on a <code>&lt;form&gt;</code> (like submit): its fields as an object</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Non-DOM events</h2>
+<p>Events from <code>send</code>, stores, <code>mount</code> and <code>unmount</code> carry only <code>type</code> and <code>detail</code>.</p>
+
+<h2>Why a snapshot</h2>
+<p>Reducers must stay pure. A live DOM event would give them the DOM, the ability to stop propagation, and values that change after the fact. A frozen snapshot gives them exactly the data, and nothing else.</p>

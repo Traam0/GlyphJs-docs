@@ -1,0 +1,35 @@
+<h2>Component module</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Export</th><th>Signature</th></tr></thead>
+  <tbody>
+    <tr><td><code>init</code></td><td><code>({ root, refs, props }) → state</code></td></tr>
+    <tr><td><code>on</code></td><td><code>{ [key]: (state, event) → state | [state, ...messages] }</code></td></tr>
+    <tr><td><code>view</code></td><td><code>{ [ref]: (state, stores) → patch }</code></td></tr>
+    <tr><td><code>tasks</code></td><td><code>{ [key]: run | { mode, run } }</code>, where <code>run(state, event, io)</code></td></tr>
+    <tr><td><code>uses</code></td><td>Array of store modules</td></tr>
+    <tr><td><code>middleware</code></td><td>Array of <code>(next, prev, event, key) → state</code> or <code>{ update, start, commit }</code></td></tr>
+    <tr><td><code>prevent</code></td><td>Event keys or types whose DOM default is prevented</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Store module</h2>
+<div class="table-wrap"><table>
+  <tbody>
+    <tr><td><code>name</code></td><td>Required. Used in event keys: <code>'cart/item-added'</code></td></tr>
+    <tr><td><code>init</code></td><td><code>() → state</code></td></tr>
+    <tr><td><code>on</code></td><td><code>{ [event]: (state, event) → state }</code></td></tr>
+    <tr><td><code>middleware</code></td><td>Same as components</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Messages</h2>
+<div class="table-wrap"><table>
+  <tbody>
+    <tr><td><code>{ emit, detail }</code></td><td>Bubble a public event from the scope root</td></tr>
+    <tr><td><code>{ send, event, detail }</code></td><td>Deliver to a child scope's ref</td></tr>
+    <tr><td><code>{ dispatch, detail }</code></td><td>Deliver to a store</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Types</h2>
+<p>Full TypeScript declarations are in <code>src/index.d.ts</code> and <code>src/persist.d.ts</code>. The source itself is plain JavaScript.</p>

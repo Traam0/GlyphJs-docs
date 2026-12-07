@@ -1,0 +1,30 @@
+<code-block>
+import { start } from './glyph/index.js';
+
+const glyph = start({ base: 'components/', load: 'visible' });
+glyph.stats;  // { views: { 'counter.count': 3, … }, tasks: 0 }
+glyph.stop(); // disconnect observers, unmount everything
+</code-block>
+
+<h2>Options</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>base</code></td><td><code>'components/'</code></td><td>Module folder, relative to the page. <code>data-c="counter"</code> loads <code>base + 'counter.js'</code></td></tr>
+    <tr><td><code>load</code></td><td><code>'visible'</code></td><td>Default <a href="loading.html"><code>data-load</code></a> strategy</td></tr>
+    <tr><td><code>margin</code></td><td><code>'200px'</code></td><td>IntersectionObserver root margin for <code>visible</code></td></tr>
+    <tr><td><code>replay</code></td><td>click, input, change, submit, keydown</td><td>Event types held before a module loads</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Return value</h2>
+<div class="table-wrap"><table>
+  <tbody>
+    <tr><td><code>stats.views</code></td><td>Run count per <code>component.ref</code>. Useful to confirm a view doesn't re-run</td></tr>
+    <tr><td><code>stats.tasks</code></td><td>Number of task runs in progress</td></tr>
+    <tr><td><code>stop()</code></td><td>Disconnects observers and unmounts every scope</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Component names</h2>
+<p><code>data-c</code> values must be plain identifiers (letters, digits, <code>-</code>, <code>_</code>) because they become part of a URL.</p>

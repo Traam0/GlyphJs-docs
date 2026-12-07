@@ -1,0 +1,22 @@
+<p class="shows"><span>requests</span><span>debounce</span><span>latest mode</span><span>abort</span><span>loading &amp; error states</span></p>
+<p>Search as you type without a request per keystroke. Watch the two counters: type quickly and only the last keystroke in a pause sends a request. Older requests that are still in flight are aborted.</p>
+<live-example name="ex-search">
+<div data-c="ex-search" class="ex-card">
+  <input data-ref="q" type="search" class="ex-input" placeholder="Search fruit: try “berry”" aria-label="Search fruit">
+  <div class="ex-row ex-stats">
+    <span>Keystrokes <b data-ref="keys">0</b></span>
+    <span>Requests <b data-ref="requests">0</b></span>
+    <span data-ref="status" class="ex-status" role="status">Type to search fruit.</span>
+  </div>
+  <ul class="ex-list compact" data-ref="results"></ul>
+  <template data-template="result"><li><span data-ref="name"></span></li></template>
+</div>
+</live-example>
+<h2>How it works</h2>
+<ul>
+  <li>The reducer runs on every keystroke and shows <em>Searching…</em> at once; the task decides when to hit the network.</li>
+  <li>Tasks default to <code>latest</code>: each keystroke aborts the previous run. If that run was still in <code>io.timer.delay(300)</code>, it never gets to fetch. That is the debounce.</li>
+  <li><code>io.fetch</code> carries the run's signal, so a superseded request is aborted, not just ignored.</li>
+  <li>The <code>catch</code> checks <code>io.signal.aborted</code>, so an abort isn't reported as a failure.</li>
+  <li>While loading, the old results stay visible but dimmed (<code>class: { stale }</code>), so the list doesn't flicker.</li>
+</ul>

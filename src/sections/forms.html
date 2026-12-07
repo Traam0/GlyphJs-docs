@@ -1,0 +1,63 @@
+<p>A form is where the model pays off most: the server renders a working form, middleware turns input into messages, and a task submits it. The <a href="examples.html">live form examples</a> show these patterns in action.</p>
+
+<h2>Start from a form that works</h2>
+<p>Render a real <code>&lt;form method="post"&gt;</code> with real fields. Without JavaScript it posts to the server; with GlyphJs it validates as you type and submits in the background.</p>
+<code-block lang="html" file="contact.html">
+<form data-c="contact-form" method="post" action="/contact" novalidate>
+  <label>Email <input data-ref="email" name="email" type="email" required></label>
+  <p data-ref="emailError" class="field-error" aria-live="polite"></p>
+  <button data-ref="send">Send</button>
+  <p data-ref="status" role="status"></p>
+</form>
+</code-block>
+
+<h2>Validate in middleware</h2>
+<p>Reducers record what was typed. A middleware derives the error messages from it. Because the messages are part of state, views show them like anything else, and the server-rendered error paragraphs start empty.</p>
+<code-block file="components/contact-form.js">
+export const validate = s => ({
+  email: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.email) ? '' : 'Enter an email address like name@example.com.',
+});
+const withErrors = next => ({ ...next, errors: validate(next) });
+
+export const middleware = [withErrors];
+
+export const on = {
+  'input@email': (s, e) => ({ ...s, email: e.value, dirty: { ...s.dirty, email: true } }),
+  submit: s => ({ ...s, submitted: true, status: isValid(s) ? 'sending' : 'idle' }),
+};
+</code-block>
+<p>Show an error once a field was touched or the form was submitted, so people are not scolded before they type:</p>
+<code-block>
+const shown = (s, f) => (s.dirty[f] || s.submitted ? s.errors[f] : '');
+
+export const view = {
+  emailError: s => ({ text: shown(s, 'email') }),
+  email: s => ({ aria: { invalid: Boolean(shown(s, 'email')) } }),
+};
+</code-block>
+
+<h2>Submit in a task</h2>
+<p>Declare <code>prevent: ['submit']</code> so the browser doesn't navigate, and use <code>drop</code> mode so double clicks send once. The snapshot's <code>form</code> field already holds the values.</p>
+<code-block>
+export const prevent = ['submit'];
+
+export const tasks = {
+  submit: {
+    mode: 'drop',
+    run: async (s, e, io) => {
+      if (s.status !== 'sending') return;
+      const res = await io.fetch('/contact', { method: 'POST', body: new URLSearchParams(e.form) });
+      io.emit(res.ok ? 'sent' : 'failed');
+    },
+  },
+};
+</code-block>
+
+<h2>Guard the flow</h2>
+<p>A small state machine in middleware rejects impossible transitions, such as going from <code>sent</code> back to <code>sending</code> by a stray event:</p>
+<code-block>
+const FLOW = { idle: ['idle', 'sending'], sending: ['sending', 'sent', 'idle'], sent: ['sent', 'idle'] };
+const flow = (next, prev) => (FLOW[prev.status].includes(next.status) ? next : prev);
+</code-block>
+<div class="callout tip"><p><strong>Keep drafts.</strong> Add <code>persist(local, { key: 'contact', pick: ['name', 'email', 'message'] })</code> and an unfinished message survives a reload. See <a href="persistence.html">Persistence</a>.</p></div>
+<div class="callout tip"><p><strong>Three forms, side by side:</strong> <a href="ex-feedback.html">no validation</a>, <a href="ex-signup.html">validation on submit</a> and <a href="ex-register.html">validation as you type</a>.</p></div>

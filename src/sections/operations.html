@@ -1,0 +1,39 @@
+<h2>Mount</h2>
+<ol>
+  <li>Discovery finds the <code>data-c</code> element and waits for its <code>data-load</code> strategy. Events of the replay types are captured meanwhile.</li>
+  <li>The module is imported (once per name, cached).</li>
+  <li>Refs are collected, props read, and <code>init</code> runs. Its result is frozen.</li>
+  <li>Stores in <code>uses</code> are created on first use; their middleware <code>start</code> hooks run.</li>
+  <li>Listeners are attached on the scope root, and the first render is scheduled.</li>
+  <li>Middleware <code>start</code> hooks run (for example <code>persist</code> restoring state), so a synchronous restore lands before the first render.</li>
+  <li>The <code>mount</code> event is dispatched (reducer, then task).</li>
+  <li>Captured events are replayed in order.</li>
+  <li>The first render runs every view at the end of the microtask, after all of the above.</li>
+</ol>
+
+<h2>One event</h2>
+<ol>
+  <li>The event is queued. If another is being processed, it waits: run to completion.</li>
+  <li>The reducer runs with a read-only state proxy and a frozen snapshot.</li>
+  <li>Middleware <code>update</code> hooks run in order. A rejection stops here and drops messages and the task.</li>
+  <li>The new state is frozen and committed; <code>commit</code> hooks run.</li>
+  <li>Messages are delivered: <code>emit</code>, <code>send</code>, <code>dispatch</code>.</li>
+  <li>The task for the key starts, according to its mode.</li>
+  <li>A render is scheduled. Several events in one turn produce one render.</li>
+</ol>
+
+<h2>Render</h2>
+<ol>
+  <li>For each view, check whether any path it read last time now holds a different value. If not, skip it.</li>
+  <li>Run the view with read tracking on, and record its new dependencies.</li>
+  <li>Diff the patch against the last one for that ref and write only the changes.</li>
+</ol>
+
+<h2>Unmount</h2>
+<p>When a <code>MutationObserver</code> sees the scope leave the document:</p>
+<ol>
+  <li>The <code>unmount</code> event is dispatched.</li>
+  <li>The scope is marked dead; pending renders are skipped.</li>
+  <li>Its abort controller fires: running tasks, <code>io.fetch</code>, timers and listeners stop.</li>
+  <li>State access is revoked: reading state afterwards throws a <code>[glyph]</code> error.</li>
+</ol>

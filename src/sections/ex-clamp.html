@@ -1,0 +1,21 @@
+<p class="shows"><span>middleware</span><span>adjust</span><span>snap back</span><span>props</span></p>
+<p>Middleware can <em>adjust</em> a result. The reducers here are naive: they add, subtract, or take whatever was typed. One middleware makes sure the quantity is always a whole number between 1 and the stock. Type <code>99</code>, <code>-3</code> or <code>abc</code> and leave the field: it snaps back.</p>
+<live-example name="ex-clamp">
+<div data-c="ex-clamp" data-stock="7" data-price="12.5" class="ex-card">
+  <div class="ex-row">
+    <div class="ex-stepper">
+      <button data-ref="dec" type="button" aria-label="Fewer"><glyph-icon name="minus"></glyph-icon></button>
+      <input data-ref="qty" value="1" inputmode="numeric" aria-label="Quantity">
+      <button data-ref="inc" type="button" aria-label="More"><glyph-icon name="plus"></glyph-icon></button>
+    </div>
+    <strong data-ref="total" class="ex-total">$12.50</strong>
+  </div>
+  <p data-ref="left" class="ex-meta">6 more available</p>
+</div>
+</live-example>
+<h2>How it works</h2>
+<ul>
+  <li><code>clamp(next, prev)</code> returns <code>next</code> unchanged when it is fine, or a corrected copy. It is exported and tested like any pure function.</li>
+  <li>When middleware changes a result, every view re-runs, so the input shows the corrected value even though the state for “1” didn’t change.</li>
+  <li>Garbage like <code>abc</code> falls back to <code>prev.qty</code>: middleware sees both states.</li>
+</ul>

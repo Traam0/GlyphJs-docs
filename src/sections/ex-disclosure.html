@@ -1,0 +1,17 @@
+<p class="shows"><span>init from markup</span><span>one event</span><span>aria</span></p>
+<p>Start here. The server renders the panel open or closed; the component reads that, flips a boolean on click, and two views keep the button and panel in step.</p>
+<live-example name="ex-disclosure">
+<div data-c="ex-disclosure" class="ex-card">
+  <button data-ref="toggle" type="button" class="ex-btn" aria-controls="ship" aria-expanded="true">Hide shipping details</button>
+  <div data-ref="panel" id="ship" class="ex-panel">
+    <p>Orders ship within two business days. Free delivery over $50, returns within 30 days.</p>
+  </div>
+</div>
+</live-example>
+<h2>How it works</h2>
+<ul>
+  <li><code>init</code> reads <code>hidden</code> from the panel, so the server stays the source of truth for the first render.</li>
+  <li>The reducer returns a new object; nothing is mutated.</li>
+  <li>Each view returns a patch for one ref. <code>aria-expanded</code> is written as <code>"true"</code>/<code>"false"</code>.</li>
+  <li>With JavaScript off, the panel is simply visible.</li>
+</ul>
