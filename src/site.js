@@ -6,7 +6,7 @@
 // sitemap.xml. Left empty, those are skipped rather than pointing somewhere wrong.
 export const SITE = {
   name: 'GlyphJs',
-  url: '',
+  url: 'https://glyphjs.vercel.app/',
   tagline: 'Behavior for server-rendered HTML',
   image: '', // a 1200×630 PNG for link previews, relative to docs/ (e.g. 'social.png')
   themeColor: { light: '#f4f2ee', dark: '#0b0b0c' },

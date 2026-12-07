@@ -121,7 +121,7 @@ const navLabel = p => (p.navShort ? `${p.navShort}<span class="nav-extra">${p.na
 
 const header = page => `<header class="topbar">
   <a class="brand" href="index.html" aria-label="GlyphJs home">${mark}<span class="wordmark">GlyphJs</span></a>
-  <span class="version">0.0 · prototype</span>
+  <span class="version">v0.1.0 · prototype</span>
   <nav class="top-links" aria-label="Site">
 ${PAGES.filter(p => !p.home).map(p => `    <a href="${p.slug}.html"${p === page ? ' aria-current="page"' : ''}>${navLabel(p)}</a>`).join('\n')}
   </nav>

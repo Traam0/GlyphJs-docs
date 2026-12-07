@@ -7,14 +7,17 @@
 <meta name="description" content="Live GlyphJs examples with full source: forms with and without validation, middleware, debounced search, loading states, optimistic updates and stores.">
 <meta name="color-scheme" content="dark light">
 <title>GlyphJs Examples: forms, middleware and requests</title>
+<link rel="canonical" href="https://glyphjs.vercel.app/examples.html">
 <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="GlyphJs">
 <meta property="og:title" content="GlyphJs Examples: forms, middleware and requests">
 <meta property="og:description" content="Live GlyphJs examples with full source: forms with and without validation, middleware, debounced search, loading states, optimistic updates and stores.">
+<meta property="og:url" content="https://glyphjs.vercel.app/examples.html">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Examples","description":"Live GlyphJs examples with full source: forms with and without validation, middleware, debounced search, loading states, optimistic updates and stores.","isPartOf":{"@type":"WebSite","name":"GlyphJs","description":"Behavior for server-rendered HTML"},"about":{"@type":"SoftwareSourceCode","name":"GlyphJs","programmingLanguage":"JavaScript"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Examples","description":"Live GlyphJs examples with full source: forms with and without validation, middleware, debounced search, loading states, optimistic updates and stores.","isPartOf":{"@type":"WebSite","name":"GlyphJs","description":"Behavior for server-rendered HTML","url":"https://glyphjs.vercel.app/"},"url":"https://glyphjs.vercel.app/examples.html","about":{"@type":"SoftwareSourceCode","name":"GlyphJs","programmingLanguage":"JavaScript"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GlyphJs","item":"https://glyphjs.vercel.app/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://glyphjs.vercel.app/examples.html"}]}</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="docs.css">
 <script type="module" src="main.js"></script>
@@ -27,7 +30,7 @@
 <div class="backdrop" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="index.html" aria-label="GlyphJs home"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg><span class="wordmark">GlyphJs</span></a>
-  <span class="version">0.0 · prototype</span>
+  <span class="version">v0.1.0 · prototype</span>
   <nav class="top-links" aria-label="Site">
     <a href="guide.html">Guide</a>
     <a href="examples.html" aria-current="page">Examples</a>
@@ -935,7 +938,7 @@
 <div class="tab-panels" data-ref="panels">
 <div role="tabpanel" data-ref="panel" data-key="js"><figure data-c="code" class="code ">
 <figcaption><span class="file">components/ex-draft.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
-<pre data-ref="src"><code class="lang-js"><span class="tok-kw">import</span> <span class="tok-pun">{</span> persist<span class="tok-pun">,</span> local <span class="tok-pun">}</span> <span class="tok-kw">from</span> <span class="tok-str">'../lib/persist.js'</span><span class="tok-pun">;</span>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">import</span> <span class="tok-pun">{</span> persist<span class="tok-pun">,</span> local <span class="tok-pun">}</span> <span class="tok-kw">from</span> <span class="tok-str">'/node_modules/@traam0/glyphjs/src/persist.js'</span><span class="tok-pun">;</span>
 
 <span class="tok-com">// Middleware that persists: `persist` saves the picked fields after every</span>
 <span class="tok-com">// commit and restores them on mount, through the other middleware first.</span>
