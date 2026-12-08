@@ -8,7 +8,8 @@ export const SITE = {
   name: 'GlyphJs',
   url: 'https://glyphjs.vercel.app/',
   tagline: 'Behavior for server-rendered HTML',
-  image: '', // a 1200×630 PNG for link previews, relative to docs/ (e.g. 'social.png')
+  image: 'social.png', // 1200×630 link preview, drawn from src/social.html by `npm run social`
+  imageAlt: 'GlyphJs: behavior for server-rendered HTML. Zero dependencies, no build step, pure functions.',
   themeColor: { light: '#f4f2ee', dark: '#0b0b0c' },
 };
 

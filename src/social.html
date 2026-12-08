@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GlyphJs social preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; display: grid; grid-template-columns: 640px 1fr; align-items: center; gap: 24px; padding: 0 72px;
+    background:
+      radial-gradient(620px 420px at 88% 8%, rgb(255 106 31 / 0.22), transparent 70%),
+      radial-gradient(520px 360px at 6% 100%, rgb(198 246 90 / 0.08), transparent 70%),
+      #0b0b0c;
+    color: #efebe6;
+    font-family: "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(rgb(239 235 230 / 0.09) 1.2px, transparent 1.6px) 0 0 / 28px 28px;
+    mask-image: linear-gradient(120deg, #000, transparent 70%);
+  }
+  .copy { position: relative; display: grid; gap: 26px; }
+  .brand { display: flex; align-items: center; gap: 26px; }
+  .brand svg { width: 112px; height: 112px; flex: none; }
+  h1 { font-size: 104px; font-weight: 750; letter-spacing: -0.045em; line-height: 1; }
+  .tag { font-size: 42px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.18; color: #efebe6; }
+  .tag span { color: #ff8a3d; }
+  .pills { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pills b {
+    padding: 10px 18px; border-radius: 999px; border: 1.5px solid rgb(239 235 230 / 0.2);
+    background: rgb(239 235 230 / 0.05); font-size: 22px; font-weight: 600; color: #b4afa8;
+  }
+  .pills b:first-child { color: #c6f65a; border-color: rgb(198 246 90 / 0.4); }
+  .card {
+    position: relative; padding: 30px 32px; border-radius: 26px; background: #121214;
+    border: 1.5px solid rgb(239 235 230 / 0.14); box-shadow: 0 30px 80px rgb(0 0 0 / 0.55), 0 0 0 10px rgb(255 106 31 / 0.06);
+  }
+  .dots { display: flex; gap: 8px; margin-bottom: 22px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: rgb(239 235 230 / 0.16); }
+  .dots i:first-child { background: #ff6a1f; }
+  pre { font: 500 21px/1.65 "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace; color: #efebe6; white-space: pre; }
+  .k { color: #ff8a3d; } .s { color: #c6f65a; } .d { color: #807b75; }
+  .url { position: absolute; right: 72px; bottom: 38px; font-size: 24px; font-weight: 600; color: #807b75; letter-spacing: -0.01em; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="brand">
+      <svg viewBox="290 270 680 680" aria-hidden="true"><path fill="#efebe6" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g fill="#ff6a1f"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path fill="#c6f65a" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg>
+      <h1>GlyphJs</h1>
+    </div>
+    <p class="tag">Behavior for <span>server-rendered</span> HTML</p>
+    <div class="pills"><b>Zero dependencies</b><b>No build step</b><b>Pure functions</b></div>
+  </div>
+  <div class="card">
+    <div class="dots"><i></i><i></i><i></i></div>
+<pre><span class="k">export const</span> on = {
+  <span class="s">'click@inc'</span>: s =&gt; ({
+    ...s, count: s.count + 1,
+  }),
+};
+
+<span class="k">export const</span> view = {
+  count: s =&gt; ({
+    text: String(s.count),
+  }),
+};</pre>
+  </div>
+  <p class="url">glyphjs.vercel.app</p>
+</body>
+</html>

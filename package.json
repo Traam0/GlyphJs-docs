@@ -5,6 +5,7 @@
   "scripts": {
     "docs": "node scripts/docs.js",
     "build": "node scripts/build.js",
+    "social": "node scripts/social.js",
     "serve": "node scripts/serve.js",
     "test": "node --test test/"
   },

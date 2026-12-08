@@ -269,7 +269,11 @@ function seoHead(page) {
     `<meta property="og:description" content="${esc(descOf(page))}">`,
     url && `<meta property="og:url" content="${esc(url)}">`,
     image && `<meta property="og:image" content="${esc(image)}">`,
+    image && '<meta property="og:image:width" content="1200">',
+    image && '<meta property="og:image:height" content="630">',
+    image && SITE.imageAlt && `<meta property="og:image:alt" content="${esc(SITE.imageAlt)}">`,
     `<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">`,
+    image && `<meta name="twitter:image" content="${esc(image)}">`,
     ...structured(page).map(d => `<script type="application/ld+json">${ldJson(d)}</script>`),
   ];
   return tags.filter(Boolean).join('\n');
