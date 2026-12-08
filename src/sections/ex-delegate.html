@@ -1,0 +1,25 @@
+<p class="shows"><span>itemKey</span><span>delegation</span><span>form snapshot</span><span>keyed list</span></p>
+<p>A list of items needs one handler per kind of event, not one per item. The snapshot's <code>itemKey</code> names the item the event came from, so the reducer finds it in state. New items are cloned from a template and work immediately, with no listeners to attach.</p>
+<live-example name="ex-delegate">
+<div data-c="ex-delegate" class="ex-card">
+  <form class="ex-row">
+    <input data-ref="title" name="title" type="text" class="ex-input" autocomplete="off" placeholder="Add a task" aria-label="New task">
+    <button type="submit" class="ex-btn primary">Add</button>
+  </form>
+  <ul class="ex-list" data-ref="items">
+    <li data-key="t1"><label class="ex-tick"><input data-ref="done" type="checkbox" checked><span data-ref="label" class="done">Write the reducer</span></label><button data-ref="remove" type="button" class="ex-btn ghost" aria-label="Remove task">&times;</button></li>
+    <li data-key="t2"><label class="ex-tick"><input data-ref="done" type="checkbox"><span data-ref="label">Add a view</span></label><button data-ref="remove" type="button" class="ex-btn ghost" aria-label="Remove task">&times;</button></li>
+    <li data-key="t3"><label class="ex-tick"><input data-ref="done" type="checkbox"><span data-ref="label">Ship it</span></label><button data-ref="remove" type="button" class="ex-btn ghost" aria-label="Remove task">&times;</button></li>
+  </ul>
+  <p class="ex-meta" data-ref="left">2 of 3 left</p>
+  <template data-template="task"><li><label class="ex-tick"><input data-ref="done" type="checkbox"><span data-ref="label"></span></label><button data-ref="remove" type="button" class="ex-btn ghost" aria-label="Remove task">&times;</button></li></template>
+</div>
+</live-example>
+<h2>How it works</h2>
+<ul>
+  <li><code>init</code> reads the list the server rendered. Each item's <code>data-key</code> becomes its id, so the first render is adopted, not rebuilt.</li>
+  <li><code>change@done</code> and <code>click@remove</code> are the same for every item. <code>e.itemKey</code> says which one.</li>
+  <li><code>submit</code> receives the fields as <code>e.form</code>, keyed by input name, so there is no need to read the DOM.</li>
+  <li>The item patch uses the same vocabulary as views: <code>checked</code> for the box and <code>class</code> for the strikethrough.</li>
+  <li>Adding the same reducer logic for ten items or ten thousand costs nothing extra.</li>
+</ul>

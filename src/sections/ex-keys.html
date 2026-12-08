@@ -1,0 +1,36 @@
+<p class="shows"><span>event keys</span><span>event snapshot</span><span>prevent</span></p>
+<p>Every reducer is picked by an event key. Use the controls below and watch the log: it shows which key matched and the one snapshot field that made the reducer useful. Reducers never see the live DOM event, only the frozen snapshot.</p>
+<live-example name="ex-keys">
+<div data-c="ex-keys" class="ex-card">
+  <form class="ex-col">
+    <label class="ex-field">Field
+      <input data-ref="field" name="q" type="text" autocomplete="off" placeholder="Type, then press Enter or Escape">
+    </label>
+    <label class="ex-tick"><input data-ref="opt" name="opt" type="checkbox"><span>An option</span></label>
+    <div class="ex-row">
+      <button data-ref="btn" type="button" class="ex-btn">Click me</button>
+      <button type="submit" class="ex-btn primary">Submit the form</button>
+    </div>
+  </form>
+  <pre class="ex-trace" data-ref="log">Use the controls above.</pre>
+</div>
+</live-example>
+<h2>What each key matches</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Key</th><th>Matches</th><th>Snapshot field used</th></tr></thead>
+  <tbody>
+    <tr><td><code>click@btn</code></td><td>A click on the ref <code>btn</code>, or anything inside it</td><td><code>targetRef</code></td></tr>
+    <tr><td><code>input@field</code></td><td>Every keystroke in the ref <code>field</code></td><td><code>value</code></td></tr>
+    <tr><td><code>keydown@field</code></td><td>Key presses in <code>field</code>; the reducer ignores all but two</td><td><code>key</code></td></tr>
+    <tr><td><code>change@opt</code></td><td>Toggling the checkbox</td><td><code>checked</code></td></tr>
+    <tr><td><code>submit</code></td><td>Any submit reaching the scope root</td><td><code>form</code></td></tr>
+  </tbody>
+</table></div>
+<h2>How it works</h2>
+<ul>
+  <li>A key with <code>@ref</code> is scoped to that ref. A key without it matches the event type anywhere in the scope.</li>
+  <li>Returning the same state object means nothing changed: pressing a key other than Enter or Escape costs nothing.</li>
+  <li><code>prevent</code> lists the defaults to cancel. The reducer cannot call <code>preventDefault</code>, because it never sees the event.</li>
+  <li>Listeners are delegated: one capturing listener per event type on the scope root.</li>
+</ul>
+<p>See <a href="events.html">Events &amp; reducers</a> for the full list of keys and snapshot fields.</p>

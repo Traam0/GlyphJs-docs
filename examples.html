@@ -7,17 +7,17 @@
 <meta name="description" content="Live GlyphJs examples with full source: forms with and without validation, middleware, debounced search, loading states, optimistic updates and stores.">
 <meta name="color-scheme" content="dark light">
 <title>GlyphJs Examples: forms, middleware and requests</title>
-<link rel="canonical" href="https://glyphjs.vercel.app/examples.html">
+<link rel="canonical" href="https://glyphjs.vercel.app/examples">
 <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="GlyphJs">
 <meta property="og:title" content="GlyphJs Examples: forms, middleware and requests">
 <meta property="og:description" content="Live GlyphJs examples with full source: forms with and without validation, middleware, debounced search, loading states, optimistic updates and stores.">
-<meta property="og:url" content="https://glyphjs.vercel.app/examples.html">
+<meta property="og:url" content="https://glyphjs.vercel.app/examples">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Examples","description":"Live GlyphJs examples with full source: forms with and without validation, middleware, debounced search, loading states, optimistic updates and stores.","isPartOf":{"@type":"WebSite","name":"GlyphJs","description":"Behavior for server-rendered HTML","url":"https://glyphjs.vercel.app/"},"url":"https://glyphjs.vercel.app/examples.html","about":{"@type":"SoftwareSourceCode","name":"GlyphJs","programmingLanguage":"JavaScript"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GlyphJs","item":"https://glyphjs.vercel.app/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://glyphjs.vercel.app/examples.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Examples","description":"Live GlyphJs examples with full source: forms with and without validation, middleware, debounced search, loading states, optimistic updates and stores.","isPartOf":{"@type":"WebSite","name":"GlyphJs","description":"Behavior for server-rendered HTML","url":"https://glyphjs.vercel.app/"},"url":"https://glyphjs.vercel.app/examples","about":{"@type":"SoftwareSourceCode","name":"GlyphJs","programmingLanguage":"JavaScript"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GlyphJs","item":"https://glyphjs.vercel.app/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://glyphjs.vercel.app/examples"}]}</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="docs.css">
 <script type="module" src="main.js"></script>
@@ -29,16 +29,16 @@
 <script src="boot.js"></script>
 <div class="backdrop" aria-hidden="true"></div>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="GlyphJs home"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg><span class="wordmark">GlyphJs</span></a>
+  <a class="brand" href="/" aria-label="GlyphJs home"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg><span class="wordmark">GlyphJs</span></a>
   <span class="version">v0.1.0 · prototype</span>
   <nav class="top-links" aria-label="Site">
-    <a href="guide.html">Guide</a>
-    <a href="examples.html" aria-current="page">Examples</a>
-    <a href="reference.html">Reference</a>
-    <a href="why.html">Why<span class="nav-extra"> GlyphJs</span></a>
+    <a href="/guide">Guide</a>
+    <a href="/examples" aria-current="page">Examples</a>
+    <a href="/reference">Reference</a>
+    <a href="/why">Why<span class="nav-extra"> GlyphJs</span></a>
   </nav>
   <button class="theme-toggle" data-ref="toggle" type="button" aria-label="Theme">
-    <span class="theme-icon" aria-hidden="true"><i></i></span>
+    <span class="theme-icon" aria-hidden="true"><svg class="icon icon-theme-auto" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg class="icon icon-theme-light" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.64 5.64l1.27 1.27M17.09 17.09l1.27 1.27M5.64 18.36l1.27-1.27M17.09 6.91l1.27-1.27"/></svg><svg class="icon icon-theme-dark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7z"/></svg></span>
     <span class="theme-label"><span class="l-auto">Auto</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
   </button>
 </header>
@@ -67,6 +67,13 @@
         </ul>
       </div>
       <div class="toc-group" data-ref="group" data-key="g1">
+        <p class="toc-title" data-ref="title">Events</p>
+        <ul data-ref="links">
+          <li data-key="ex-keys" data-words="events keys click input keydown change submit snapshot prevent target"><a data-ref="link" href="#ex-keys">Event keys &amp; snapshot</a></li>
+          <li data-key="ex-delegate" data-words="itemkey delegation list todo template form checkbox remove"><a data-ref="link" href="#ex-delegate">Delegation with itemKey</a></li>
+        </ul>
+      </div>
+      <div class="toc-group" data-ref="group" data-key="g2">
         <p class="toc-title" data-ref="title">Forms</p>
         <ul data-ref="links">
           <li data-key="ex-feedback" data-words="submit optional radio post drop form snapshot"><a data-ref="link" href="#ex-feedback">Form without validation</a></li>
@@ -74,7 +81,7 @@
           <li data-key="ex-register" data-words="live validate middleware errors name email password"><a data-ref="link" href="#ex-register">Validation as you type</a></li>
         </ul>
       </div>
-      <div class="toc-group" data-ref="group" data-key="g2">
+      <div class="toc-group" data-ref="group" data-key="g3">
         <p class="toc-title" data-ref="title">Middleware</p>
         <ul data-ref="links">
           <li data-key="ex-clamp" data-words="middleware adjust clamp quantity stepper snap"><a data-ref="link" href="#ex-clamp">Adjust: clamp a value</a></li>
@@ -83,7 +90,7 @@
           <li data-key="ex-draft" data-words="middleware persist localstorage restore draft"><a data-ref="link" href="#ex-draft">Persist: survive a reload</a></li>
         </ul>
       </div>
-      <div class="toc-group" data-ref="group" data-key="g3">
+      <div class="toc-group" data-ref="group" data-key="g4">
         <p class="toc-title" data-ref="title">Requests</p>
         <ul data-ref="links">
           <li data-key="ex-search" data-words="debounce latest abort fetch search"><a data-ref="link" href="#ex-search">Debounced search</a></li>
@@ -91,11 +98,18 @@
           <li data-key="ex-like" data-words="optimistic rollback queue like"><a data-ref="link" href="#ex-like">Optimistic updates</a></li>
         </ul>
       </div>
-      <div class="toc-group" data-ref="group" data-key="g4">
-        <p class="toc-title" data-ref="title">Lifecycle &amp; composition</p>
+      <div class="toc-group" data-ref="group" data-key="g5">
+        <p class="toc-title" data-ref="title">Lifecycle</p>
         <ul data-ref="links">
           <li data-key="ex-lifecycle" data-words="lifecycle remove add abort timer"><a data-ref="link" href="#ex-lifecycle">Mount &amp; unmount</a></li>
-          <li data-key="ex-cart" data-words="store cart emit send dispatch compose"><a data-ref="link" href="#ex-cart">Stores &amp; messages</a></li>
+        </ul>
+      </div>
+      <div class="toc-group" data-ref="group" data-key="g6">
+        <p class="toc-title" data-ref="title">Composition</p>
+        <ul data-ref="links">
+          <li data-key="ex-tally" data-words="emit send child parent reusable stepper reset compose"><a data-ref="link" href="#ex-tally">Parent and children</a></li>
+          <li data-key="ex-sync" data-words="store siblings filters dispatch uses compose shared"><a data-ref="link" href="#ex-sync">Siblings through a store</a></li>
+          <li data-key="ex-cart" data-words="store cart emit send dispatch compose persist badge summary"><a data-ref="link" href="#ex-cart">A small shop</a></li>
         </ul>
       </div>
     </div>
@@ -109,7 +123,7 @@
 <main class="page" id="content">
 <header class="page-head">
 <h1>Examples</h1>
-<p class="lead">Live, complete components, from a one-line toggle to forms, requests and lifecycles. The code shown is the code running on this page.</p>
+<p class="lead">Live, complete components, from a one-line toggle to events, forms, requests and whole pages made of cooperating parts. The code shown is the code running on this page.</p>
 </header>
 <article class="prose">
 <section id="ex-disclosure" class="doc-section" aria-labelledby="ex-disclosure-title">
@@ -373,6 +387,195 @@
   <li>The rendered <code>&lt;li data-key&gt;</code> items match the keys of the first render, so they are adopted. Filtering removes and re-inserts the same nodes; sorting moves them.</li>
   <li>The sort buttons are a tiny keyed list too, which is how one view sets <code>aria-pressed</code> on each.</li>
   <li><code>toSorted</code> returns a new array; calling <code>sort</code> on frozen state would throw a <code>[glyph]</code> error.</li>
+</ul>
+</section>
+
+<section id="ex-keys" class="doc-section" aria-labelledby="ex-keys-title">
+<header class="section-head">
+<p class="crumb">Events</p>
+<h2 id="ex-keys-title"><a class="anchor" href="#ex-keys" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Event keys &amp; snapshot</h2>
+<p class="lead">Every kind of key, and the snapshot field each one gives you.</p>
+</header>
+<p class="shows"><span>event keys</span><span>event snapshot</span><span>prevent</span></p>
+<p>Every reducer is picked by an event key. Use the controls below and watch the log: it shows which key matched and the one snapshot field that made the reducer useful. Reducers never see the live DOM event, only the frozen snapshot.</p>
+<figure class="example">
+<div class="example-live">
+<p class="example-tag"><span class="pulse"></span>Live</p>
+<div data-c="ex-keys" class="ex-card">
+  <form class="ex-col">
+    <label class="ex-field">Field
+      <input data-ref="field" name="q" type="text" autocomplete="off" placeholder="Type, then press Enter or Escape">
+    </label>
+    <label class="ex-tick"><input data-ref="opt" name="opt" type="checkbox"><span>An option</span></label>
+    <div class="ex-row">
+      <button data-ref="btn" type="button" class="ex-btn">Click me</button>
+      <button type="submit" class="ex-btn primary">Submit the form</button>
+    </div>
+  </form>
+  <pre class="ex-trace" data-ref="log">Use the controls above.</pre>
+</div>
+</div>
+<div data-c="tabs" data-load="eager" class="example-code">
+<div class="tabs" role="tablist" data-ref="tablist" hidden><button type="button" role="tab" data-ref="tab" data-key="js" aria-selected="true">components/ex-keys.js</button><button type="button" role="tab" data-ref="tab" data-key="html" aria-selected="false" tabindex="-1">markup.html</button></div>
+<div class="tab-panels" data-ref="panels">
+<div role="tabpanel" data-ref="panel" data-key="js"><figure data-c="code" class="code ">
+<figcaption><span class="file">components/ex-keys.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-com">// Every kind of event key in one component. Each reducer appends one line to</span>
+<span class="tok-com">// the log: which key matched, and the snapshot field that makes it useful.</span>
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> log: <span class="tok-pun">[</span><span class="tok-pun">]</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">const</span> LIMIT = <span class="tok-num">6</span><span class="tok-pun">;</span>
+<span class="tok-kw">const</span> note = <span class="tok-pun">(</span>s<span class="tok-pun">,</span> key<span class="tok-pun">,</span> detail<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> log: <span class="tok-pun">[</span><span class="tok-str">`${key.padEnd(15)} ${detail}`</span><span class="tok-pun">,</span> ...s.log<span class="tok-pun">]</span>.<span class="tok-fn">slice</span><span class="tok-pun">(</span><span class="tok-num">0</span><span class="tok-pun">,</span> LIMIT<span class="tok-pun">)</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> on = <span class="tok-pun">{</span>
+  <span class="tok-str">'click@btn'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-fn">note</span><span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-str">'click@btn'</span><span class="tok-pun">,</span> <span class="tok-str">`targetRef: ${e.targetRef}`</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  <span class="tok-str">'input@field'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-fn">note</span><span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-str">'input@field'</span><span class="tok-pun">,</span> <span class="tok-str">`value: ${JSON.stringify(e.value)}`</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  <span class="tok-str">'keydown@field'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span>e.key === <span class="tok-str">'Enter'</span> || e.key === <span class="tok-str">'Escape'</span> ? <span class="tok-fn">note</span><span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-str">'keydown@field'</span><span class="tok-pun">,</span> <span class="tok-str">`key: ${e.key}`</span><span class="tok-pun">)</span> : s<span class="tok-pun">)</span><span class="tok-pun">,</span>
+  <span class="tok-str">'change@opt'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-fn">note</span><span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-str">'change@opt'</span><span class="tok-pun">,</span> <span class="tok-str">`checked: ${e.checked}`</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  submit: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-fn">note</span><span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-str">'submit'</span><span class="tok-pun">,</span> <span class="tok-str">`form: ${JSON.stringify(e.form)}`</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> prevent = <span class="tok-pun">[</span><span class="tok-str">'submit'</span><span class="tok-pun">,</span> <span class="tok-str">'keydown@field'</span><span class="tok-pun">]</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
+  log: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> text: s.log.length ? s.log.<span class="tok-fn">join</span><span class="tok-pun">(</span><span class="tok-str">'\n'</span><span class="tok-pun">)</span> : <span class="tok-str">'Use the controls above.'</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure></div>
+<div role="tabpanel" data-ref="panel" data-key="html"><figure data-c="code" class="code ">
+<figcaption><span class="file">markup.html</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-keys&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-card&quot;</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-col&quot;</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;label</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-field&quot;</span><span class="tok-tag">&gt;</span>Field
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;field&quot;</span> <span class="tok-attr">name</span>=<span class="tok-str">&quot;q&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;text&quot;</span> <span class="tok-attr">autocomplete</span>=<span class="tok-str">&quot;off&quot;</span> <span class="tok-attr">placeholder</span>=<span class="tok-str">&quot;Type, then press Enter or Escape&quot;</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;label</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-tick&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;input</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;opt&quot;</span> <span class="tok-attr">name</span>=<span class="tok-str">&quot;opt&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;checkbox&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span><span class="tok-tag">&gt;</span>An option<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/label</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-row&quot;</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;btn&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-btn&quot;</span><span class="tok-tag">&gt;</span>Click me<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;submit&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-btn primary&quot;</span><span class="tok-tag">&gt;</span>Submit the form<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;/form</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;pre</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-trace&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;log&quot;</span><span class="tok-tag">&gt;</span>Use the controls above.<span class="tok-tag">&lt;/pre</span><span class="tok-tag">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span></code></pre>
+</figure></div>
+</div>
+</div>
+</figure>
+<h3 id="ex-keys-what-each-key-matches"><a class="anchor" href="#ex-keys-what-each-key-matches" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>What each key matches</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Key</th><th>Matches</th><th>Snapshot field used</th></tr></thead>
+  <tbody>
+    <tr><td><code>click@btn</code></td><td>A click on the ref <code>btn</code>, or anything inside it</td><td><code>targetRef</code></td></tr>
+    <tr><td><code>input@field</code></td><td>Every keystroke in the ref <code>field</code></td><td><code>value</code></td></tr>
+    <tr><td><code>keydown@field</code></td><td>Key presses in <code>field</code>; the reducer ignores all but two</td><td><code>key</code></td></tr>
+    <tr><td><code>change@opt</code></td><td>Toggling the checkbox</td><td><code>checked</code></td></tr>
+    <tr><td><code>submit</code></td><td>Any submit reaching the scope root</td><td><code>form</code></td></tr>
+  </tbody>
+</table></div>
+<h3 id="ex-keys-how-it-works"><a class="anchor" href="#ex-keys-how-it-works" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>How it works</h3>
+<ul>
+  <li>A key with <code>@ref</code> is scoped to that ref. A key without it matches the event type anywhere in the scope.</li>
+  <li>Returning the same state object means nothing changed: pressing a key other than Enter or Escape costs nothing.</li>
+  <li><code>prevent</code> lists the defaults to cancel. The reducer cannot call <code>preventDefault</code>, because it never sees the event.</li>
+  <li>Listeners are delegated: one capturing listener per event type on the scope root.</li>
+</ul>
+<p>See <a href="/guide#events">Events &amp; reducers</a> for the full list of keys and snapshot fields.</p>
+</section>
+
+<section id="ex-delegate" class="doc-section" aria-labelledby="ex-delegate-title">
+<header class="section-head">
+<p class="crumb">Events</p>
+<h2 id="ex-delegate-title"><a class="anchor" href="#ex-delegate" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Delegation with itemKey</h2>
+<p class="lead">One handler per kind of event, however many items there are.</p>
+</header>
+<p class="shows"><span>itemKey</span><span>delegation</span><span>form snapshot</span><span>keyed list</span></p>
+<p>A list of items needs one handler per kind of event, not one per item. The snapshot's <code>itemKey</code> names the item the event came from, so the reducer finds it in state. New items are cloned from a template and work immediately, with no listeners to attach.</p>
+<figure class="example">
+<div class="example-live">
+<p class="example-tag"><span class="pulse"></span>Live</p>
+<div data-c="ex-delegate" class="ex-card">
+  <form class="ex-row">
+    <input data-ref="title" name="title" type="text" class="ex-input" autocomplete="off" placeholder="Add a task" aria-label="New task">
+    <button type="submit" class="ex-btn primary">Add</button>
+  </form>
+  <ul class="ex-list" data-ref="items">
+    <li data-key="t1"><label class="ex-tick"><input data-ref="done" type="checkbox" checked><span data-ref="label" class="done">Write the reducer</span></label><button data-ref="remove" type="button" class="ex-btn ghost" aria-label="Remove task">&times;</button></li>
+    <li data-key="t2"><label class="ex-tick"><input data-ref="done" type="checkbox"><span data-ref="label">Add a view</span></label><button data-ref="remove" type="button" class="ex-btn ghost" aria-label="Remove task">&times;</button></li>
+    <li data-key="t3"><label class="ex-tick"><input data-ref="done" type="checkbox"><span data-ref="label">Ship it</span></label><button data-ref="remove" type="button" class="ex-btn ghost" aria-label="Remove task">&times;</button></li>
+  </ul>
+  <p class="ex-meta" data-ref="left">2 of 3 left</p>
+  <template data-template="task"><li><label class="ex-tick"><input data-ref="done" type="checkbox"><span data-ref="label"></span></label><button data-ref="remove" type="button" class="ex-btn ghost" aria-label="Remove task">&times;</button></li></template>
+</div>
+</div>
+<div data-c="tabs" data-load="eager" class="example-code">
+<div class="tabs" role="tablist" data-ref="tablist" hidden><button type="button" role="tab" data-ref="tab" data-key="js" aria-selected="true">components/ex-delegate.js</button><button type="button" role="tab" data-ref="tab" data-key="html" aria-selected="false" tabindex="-1">markup.html</button></div>
+<div class="tab-panels" data-ref="panels">
+<div role="tabpanel" data-ref="panel" data-key="js"><figure data-c="code" class="code ">
+<figcaption><span class="file">components/ex-delegate.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-com">// One handler per kind of event, however many items there are. The reducers</span>
+<span class="tok-com">// find the item with `e.itemKey`; the form arrives as `e.form`.</span>
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">{</span> refs <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
+  tasks: <span class="tok-pun">[</span>...refs.items.children<span class="tok-pun">]</span>.<span class="tok-fn">map</span><span class="tok-pun">(</span>li <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
+    id: li.dataset.key<span class="tok-pun">,</span>
+    title: li.<span class="tok-fn">querySelector</span><span class="tok-pun">(</span><span class="tok-str">'[data-ref=&quot;label&quot;]'</span><span class="tok-pun">)</span>.textContent<span class="tok-pun">,</span>
+    done: li.<span class="tok-fn">querySelector</span><span class="tok-pun">(</span><span class="tok-str">'[data-ref=&quot;done&quot;]'</span><span class="tok-pun">)</span>.checked<span class="tok-pun">,</span>
+  <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  draft: <span class="tok-str">''</span><span class="tok-pun">,</span>
+  next: refs.items.children.length + <span class="tok-num">1</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> on = <span class="tok-pun">{</span>
+  <span class="tok-str">'input@title'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> draft: e.value <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  submit: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">{</span>
+    <span class="tok-kw">const</span> title = <span class="tok-pun">(</span>e.form.title ?? <span class="tok-str">''</span><span class="tok-pun">)</span>.<span class="tok-fn">trim</span><span class="tok-pun">(</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+    <span class="tok-kw">return</span> title
+      ? <span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> tasks: <span class="tok-pun">[</span>...s.tasks<span class="tok-pun">,</span> <span class="tok-pun">{</span> id: <span class="tok-str">`t${s.next}`</span><span class="tok-pun">,</span> title<span class="tok-pun">,</span> done: <span class="tok-kw">false</span> <span class="tok-pun">}</span><span class="tok-pun">]</span><span class="tok-pun">,</span> draft: <span class="tok-str">''</span><span class="tok-pun">,</span> next: s.next + <span class="tok-num">1</span> <span class="tok-pun">}</span>
+      : s<span class="tok-pun">;</span>
+  <span class="tok-pun">}</span><span class="tok-pun">,</span>
+  <span class="tok-str">'change@done'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> tasks: s.tasks.<span class="tok-fn">map</span><span class="tok-pun">(</span>t <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span>t.id === e.itemKey ? <span class="tok-pun">{</span> ...t<span class="tok-pun">,</span> done: e.checked <span class="tok-pun">}</span> : t<span class="tok-pun">)</span><span class="tok-pun">)</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  <span class="tok-str">'click@remove'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> tasks: s.tasks.<span class="tok-fn">filter</span><span class="tok-pun">(</span>t <span class="tok-pun">=&gt;</span> t.id !== e.itemKey<span class="tok-pun">)</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> prevent = <span class="tok-pun">[</span><span class="tok-str">'submit'</span><span class="tok-pun">]</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
+  title: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> value: s.draft <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  items: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
+    list: <span class="tok-pun">{</span>
+      items: s.tasks<span class="tok-pun">,</span>
+      key: t <span class="tok-pun">=&gt;</span> t.id<span class="tok-pun">,</span>
+      template: <span class="tok-str">'task'</span><span class="tok-pun">,</span>
+      item: t <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> done: <span class="tok-pun">{</span> checked: t.done <span class="tok-pun">}</span><span class="tok-pun">,</span> label: <span class="tok-pun">{</span> text: t.title<span class="tok-pun">,</span> class: <span class="tok-pun">{</span> done: t.done <span class="tok-pun">}</span> <span class="tok-pun">}</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+    <span class="tok-pun">}</span><span class="tok-pun">,</span>
+  <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  left: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> text: <span class="tok-str">`${s.tasks.filter(t =&gt; !t.done).length} of ${s.tasks.length} left`</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure></div>
+<div role="tabpanel" data-ref="panel" data-key="html"><figure data-c="code" class="code ">
+<figcaption><span class="file">markup.html</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-delegate&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-card&quot;</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-row&quot;</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;title&quot;</span> <span class="tok-attr">name</span>=<span class="tok-str">&quot;title&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;text&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-input&quot;</span> <span class="tok-attr">autocomplete</span>=<span class="tok-str">&quot;off&quot;</span> <span class="tok-attr">placeholder</span>=<span class="tok-str">&quot;Add a task&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;New task&quot;</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;submit&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-btn primary&quot;</span><span class="tok-tag">&gt;</span>Add<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;/form</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;ul</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-list&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;items&quot;</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;li</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;t1&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;label</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-tick&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;input</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;done&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;checkbox&quot;</span> checked<span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;label&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;done&quot;</span><span class="tok-tag">&gt;</span>Write the reducer<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/label</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;remove&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-btn ghost&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;Remove task&quot;</span><span class="tok-tag">&gt;</span>&amp;times;<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/li</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;li</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;t2&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;label</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-tick&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;input</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;done&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;checkbox&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;label&quot;</span><span class="tok-tag">&gt;</span>Add a view<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/label</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;remove&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-btn ghost&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;Remove task&quot;</span><span class="tok-tag">&gt;</span>&amp;times;<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/li</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;li</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;t3&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;label</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-tick&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;input</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;done&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;checkbox&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;label&quot;</span><span class="tok-tag">&gt;</span>Ship it<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/label</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;remove&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-btn ghost&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;Remove task&quot;</span><span class="tok-tag">&gt;</span>&amp;times;<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/li</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;/ul</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-meta&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;left&quot;</span><span class="tok-tag">&gt;</span>2 of 3 left<span class="tok-tag">&lt;/p</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;template</span> <span class="tok-attr">data-template</span>=<span class="tok-str">&quot;task&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;li</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;label</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-tick&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;input</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;done&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;checkbox&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;label&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/label</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;remove&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-btn ghost&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;Remove task&quot;</span><span class="tok-tag">&gt;</span>&amp;times;<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/li</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/template</span><span class="tok-tag">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span></code></pre>
+</figure></div>
+</div>
+</div>
+</figure>
+<h3 id="ex-delegate-how-it-works"><a class="anchor" href="#ex-delegate-how-it-works" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>How it works</h3>
+<ul>
+  <li><code>init</code> reads the list the server rendered. Each item's <code>data-key</code> becomes its id, so the first render is adopted, not rebuilt.</li>
+  <li><code>change@done</code> and <code>click@remove</code> are the same for every item. <code>e.itemKey</code> says which one.</li>
+  <li><code>submit</code> receives the fields as <code>e.form</code>, keyed by input name, so there is no need to read the DOM.</li>
+  <li>The item patch uses the same vocabulary as views: <code>checked</code> for the box and <code>class</code> for the strikethrough.</li>
+  <li>Adding the same reducer logic for ten items or ten thousand costs nothing extra.</li>
 </ul>
 </section>
 
@@ -982,7 +1185,7 @@
 <ul>
   <li><code>persist(local, { key, pick })</code> returns <code>{ start, commit }</code> hooks. Only the adapter touches storage; the component stays pure.</li>
   <li>On start it queues an update through <code>ctl.update</code>, which passes the trim middleware like any other update.</li>
-  <li>Swap <code>local</code> for <code>cookie</code> or <code>idb</code> without touching the component. See <a href="reference.html#api-persist">persist()</a>.</li>
+  <li>Swap <code>local</code> for <code>cookie</code> or <code>idb</code> without touching the component. See <a href="/reference#api-persist">persist()</a>.</li>
 </ul>
 </section>
 
@@ -1240,7 +1443,7 @@
 
 <section id="ex-lifecycle" class="doc-section" aria-labelledby="ex-lifecycle-title">
 <header class="section-head">
-<p class="crumb">Lifecycle &amp; composition</p>
+<p class="crumb">Lifecycle</p>
 <h2 id="ex-lifecycle-title"><a class="anchor" href="#ex-lifecycle" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Mount &amp; unmount</h2>
 <p class="lead">Remove a component and its tasks stop; add it back and it picks up from the markup.</p>
 </header>
@@ -1345,27 +1548,488 @@
   <li>The ticker announces itself with <code>io.emit('ticker:mounted')</code>; the parent handles it as a child event.</li>
   <li>Removing and adding elements happens in the parent's task: DOM changes are side effects. Your server or another library could do the same (htmx swaps, for example) and GlyphJs would follow.</li>
 </ul>
-<p>The phases are explained in <a href="guide.html#lifecycle">Lifecycle</a>; the exact order of every step is in <a href="reference.html#operations">Order of operations</a>.</p>
+<p>The phases are explained in <a href="/guide#lifecycle">Lifecycle</a>; the exact order of every step is in <a href="/reference#operations">Order of operations</a>.</p>
+</section>
+
+<section id="ex-tally" class="doc-section" aria-labelledby="ex-tally-title">
+<header class="section-head">
+<p class="crumb">Composition</p>
+<h2 id="ex-tally-title"><a class="anchor" href="#ex-tally" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Parent and children</h2>
+<p class="lead">A reusable child reports up with emit; the parent resets each one with send.</p>
+</header>
+<p class="shows"><span>child to parent</span><span>parent to child</span><span>reusable child</span></p>
+<p>A parent and its children never call each other. Each stepper owns its value and announces changes with <code>emit</code>. The parent keeps the totals and, when you reset, <code>send</code>s an event to each child by ref. The children answer with their own change events, so the totals follow without the parent computing anything twice.</p>
+<figure class="example">
+<div class="example-live">
+<p class="example-tag"><span class="pulse"></span>Live</p>
+<div data-c="ex-tally" class="ex-card">
+  <div class="ex-split"><span>Adults</span>
+    <div data-c="ex-stepper" data-ref="adults" data-name="adults" data-min="1" class="ex-stepper">
+      <button data-ref="dec" type="button" aria-label="Fewer adults">&minus;</button><output data-ref="value">2</output><button data-ref="inc" type="button" aria-label="More adults">+</button>
+    </div>
+  </div>
+  <div class="ex-split"><span>Kids</span>
+    <div data-c="ex-stepper" data-ref="kids" data-name="kids" data-min="0" class="ex-stepper">
+      <button data-ref="dec" type="button" aria-label="Fewer kids">&minus;</button><output data-ref="value">1</output><button data-ref="inc" type="button" aria-label="More kids">+</button>
+    </div>
+  </div>
+  <div class="ex-split"><span>Infants</span>
+    <div data-c="ex-stepper" data-ref="infants" data-name="infants" data-min="0" data-max="2" class="ex-stepper">
+      <button data-ref="dec" type="button" aria-label="Fewer infants">&minus;</button><output data-ref="value">0</output><button data-ref="inc" type="button" aria-label="More infants">+</button>
+    </div>
+  </div>
+  <div class="ex-row">
+    <p class="ex-count">Travellers <b data-ref="total">3</b></p>
+    <button data-ref="reset" type="button" class="ex-btn">Reset all</button>
+  </div>
+  <p class="ex-meta" data-ref="summary">Adults 2 · Kids 1 · Infants 0</p>
+</div>
+</div>
+<div data-c="tabs" data-load="eager" class="example-code">
+<div class="tabs" role="tablist" data-ref="tablist" hidden><button type="button" role="tab" data-ref="tab" data-key="js" aria-selected="true">components/ex-tally.js</button><button type="button" role="tab" data-ref="tab" data-key="html" aria-selected="false" tabindex="-1">markup.html</button></div>
+<div class="tab-panels" data-ref="panels">
+<div role="tabpanel" data-ref="panel" data-key="js"><figure data-c="code" class="code ">
+<figcaption><span class="file">components/ex-tally.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-com">// A parent that knows its children only through events. Steppers emit</span>
+<span class="tok-com">// `stepper:change`; the parent keeps the totals, and &quot;Reset all&quot; sends `reset`</span>
+<span class="tok-com">// to each child by ref. The children answer with their own change events.</span>
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">{</span> root <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
+  values: Object.<span class="tok-fn">fromEntries</span><span class="tok-pun">(</span>
+    <span class="tok-pun">[</span>...root.<span class="tok-fn">querySelectorAll</span><span class="tok-pun">(</span><span class="tok-str">'[data-name]'</span><span class="tok-pun">)</span><span class="tok-pun">]</span>.<span class="tok-fn">map</span><span class="tok-pun">(</span>n <span class="tok-pun">=&gt;</span> <span class="tok-pun">[</span>n.dataset.name<span class="tok-pun">,</span> <span class="tok-fn">Number</span><span class="tok-pun">(</span>n.<span class="tok-fn">querySelector</span><span class="tok-pun">(</span><span class="tok-str">'output'</span><span class="tok-pun">)</span>.textContent<span class="tok-pun">)</span><span class="tok-pun">]</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  <span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> on = <span class="tok-pun">{</span>
+  <span class="tok-str">'stepper:change'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> values: <span class="tok-pun">{</span> ...s.values<span class="tok-pun">,</span> <span class="tok-pun">[</span>e.detail.name<span class="tok-pun">]</span>: e.detail.value <span class="tok-pun">}</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  <span class="tok-str">'click@reset'</span>: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">[</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> send: <span class="tok-str">'adults'</span><span class="tok-pun">,</span> event: <span class="tok-str">'reset'</span> <span class="tok-pun">}</span><span class="tok-pun">,</span> <span class="tok-pun">{</span> send: <span class="tok-str">'kids'</span><span class="tok-pun">,</span> event: <span class="tok-str">'reset'</span> <span class="tok-pun">}</span><span class="tok-pun">,</span> <span class="tok-pun">{</span> send: <span class="tok-str">'infants'</span><span class="tok-pun">,</span> event: <span class="tok-str">'reset'</span> <span class="tok-pun">}</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">const</span> total = s <span class="tok-pun">=&gt;</span> Object.<span class="tok-fn">values</span><span class="tok-pun">(</span>s.values<span class="tok-pun">)</span>.<span class="tok-fn">reduce</span><span class="tok-pun">(</span><span class="tok-pun">(</span>sum<span class="tok-pun">,</span> n<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> sum + n<span class="tok-pun">,</span> <span class="tok-num">0</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
+  total: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> text: <span class="tok-fn">String</span><span class="tok-pun">(</span><span class="tok-fn">total</span><span class="tok-pun">(</span>s<span class="tok-pun">)</span><span class="tok-pun">)</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  summary: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> text: <span class="tok-str">`Adults ${s.values.adults} · Kids ${s.values.kids} · Infants ${s.values.infants}`</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure></div>
+<div role="tabpanel" data-ref="panel" data-key="html"><figure data-c="code" class="code ">
+<figcaption><span class="file">markup.html</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-tally&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-card&quot;</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-split&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span><span class="tok-tag">&gt;</span>Adults<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-stepper&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;adults&quot;</span> <span class="tok-attr">data-name</span>=<span class="tok-str">&quot;adults&quot;</span> <span class="tok-attr">data-min</span>=<span class="tok-str">&quot;1&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-stepper&quot;</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;dec&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;Fewer adults&quot;</span><span class="tok-tag">&gt;</span>&amp;minus;<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;output</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;value&quot;</span><span class="tok-tag">&gt;</span>2<span class="tok-tag">&lt;/output</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;inc&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;More adults&quot;</span><span class="tok-tag">&gt;</span>+<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-split&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span><span class="tok-tag">&gt;</span>Kids<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-stepper&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;kids&quot;</span> <span class="tok-attr">data-name</span>=<span class="tok-str">&quot;kids&quot;</span> <span class="tok-attr">data-min</span>=<span class="tok-str">&quot;0&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-stepper&quot;</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;dec&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;Fewer kids&quot;</span><span class="tok-tag">&gt;</span>&amp;minus;<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;output</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;value&quot;</span><span class="tok-tag">&gt;</span>1<span class="tok-tag">&lt;/output</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;inc&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;More kids&quot;</span><span class="tok-tag">&gt;</span>+<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-split&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span><span class="tok-tag">&gt;</span>Infants<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-stepper&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;infants&quot;</span> <span class="tok-attr">data-name</span>=<span class="tok-str">&quot;infants&quot;</span> <span class="tok-attr">data-min</span>=<span class="tok-str">&quot;0&quot;</span> <span class="tok-attr">data-max</span>=<span class="tok-str">&quot;2&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-stepper&quot;</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;dec&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;Fewer infants&quot;</span><span class="tok-tag">&gt;</span>&amp;minus;<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;output</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;value&quot;</span><span class="tok-tag">&gt;</span>0<span class="tok-tag">&lt;/output</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;inc&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;More infants&quot;</span><span class="tok-tag">&gt;</span>+<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-row&quot;</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-count&quot;</span><span class="tok-tag">&gt;</span>Travellers <span class="tok-tag">&lt;b</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;total&quot;</span><span class="tok-tag">&gt;</span>3<span class="tok-tag">&lt;/b</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/p</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;reset&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-btn&quot;</span><span class="tok-tag">&gt;</span>Reset all<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-meta&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;summary&quot;</span><span class="tok-tag">&gt;</span>Adults 2 · Kids 1 · Infants 0<span class="tok-tag">&lt;/p</span><span class="tok-tag">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span></code></pre>
+</figure></div>
+</div>
+</div>
+</figure>
+<h3 id="ex-tally-the-reusable-child"><a class="anchor" href="#ex-tally-the-reusable-child" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>The reusable child</h3>
+<p>The same <code>ex-stepper</code> module serves all three rows. Its limits come from <code>data-min</code> and <code>data-max</code>, and its name from <code>data-name</code>, so the parent can tell the changes apart.</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">components/ex-stepper.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-com">// A reusable child. It owns its value, reports changes upward with emit,</span>
+<span class="tok-com">// and returns to its minimum when a parent sends it `reset`.</span>
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">{</span> refs<span class="tok-pun">,</span> props <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
+  name: props.name ?? <span class="tok-str">''</span><span class="tok-pun">,</span>
+  value: <span class="tok-fn">Number</span><span class="tok-pun">(</span>refs.value.textContent<span class="tok-pun">)</span><span class="tok-pun">,</span>
+  min: <span class="tok-fn">Number</span><span class="tok-pun">(</span>props.min ?? <span class="tok-num">0</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  max: <span class="tok-fn">Number</span><span class="tok-pun">(</span>props.max ?? <span class="tok-num">99</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">const</span> moveTo = <span class="tok-pun">(</span>s<span class="tok-pun">,</span> value<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">{</span>
+  <span class="tok-kw">const</span> next = Math.<span class="tok-fn">min</span><span class="tok-pun">(</span>s.max<span class="tok-pun">,</span> Math.<span class="tok-fn">max</span><span class="tok-pun">(</span>s.min<span class="tok-pun">,</span> value<span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+  <span class="tok-kw">return</span> next === s.value
+    ? s
+    : <span class="tok-pun">[</span><span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> value: next <span class="tok-pun">}</span><span class="tok-pun">,</span> <span class="tok-pun">{</span> emit: <span class="tok-str">'stepper:change'</span><span class="tok-pun">,</span> detail: <span class="tok-pun">{</span> name: s.name<span class="tok-pun">,</span> value: next <span class="tok-pun">}</span> <span class="tok-pun">}</span><span class="tok-pun">]</span><span class="tok-pun">;</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> on = <span class="tok-pun">{</span>
+  <span class="tok-str">'click@inc'</span>: s <span class="tok-pun">=&gt;</span> <span class="tok-fn">moveTo</span><span class="tok-pun">(</span>s<span class="tok-pun">,</span> s.value + <span class="tok-num">1</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  <span class="tok-str">'click@dec'</span>: s <span class="tok-pun">=&gt;</span> <span class="tok-fn">moveTo</span><span class="tok-pun">(</span>s<span class="tok-pun">,</span> s.value - <span class="tok-num">1</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  reset: s <span class="tok-pun">=&gt;</span> <span class="tok-fn">moveTo</span><span class="tok-pun">(</span>s<span class="tok-pun">,</span> s.min<span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
+  value: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> text: <span class="tok-fn">String</span><span class="tok-pun">(</span>s.value<span class="tok-pun">)</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  dec: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> disabled: s.value &lt;= s.min <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  inc: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> disabled: s.value &gt;= s.max <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<h3 id="ex-tally-how-it-works"><a class="anchor" href="#ex-tally-how-it-works" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>How it works</h3>
+<ul>
+  <li>Each row is an independent instance with its own state. Nothing is shared between them.</li>
+  <li>The child returns <code>{ emit: 'stepper:change', detail }</code>. The event bubbles to the parent, whose <code>'stepper:change'</code> key picks it up.</li>
+  <li>The parent addresses children by ref: <code>{ send: 'kids', event: 'reset' }</code> reaches only the stepper on <code>data-ref="kids"</code>.</li>
+  <li>A child at its minimum returns the same state, so it emits nothing and the parent does no work.</li>
+</ul>
+</section>
+
+<section id="ex-sync" class="doc-section" aria-labelledby="ex-sync-title">
+<header class="section-head">
+<p class="crumb">Composition</p>
+<h2 id="ex-sync-title"><a class="anchor" href="#ex-sync" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Siblings through a store</h2>
+<p class="lead">Two components with no common parent, kept in step by a store.</p>
+</header>
+<p class="shows"><span>store</span><span>siblings</span><span>derived views</span></p>
+<p>Two components with no common parent can still stay in step. The filter chips dispatch to a <code>filters</code> store; the results list reads it. Neither knows the other exists, and a third component could read the same store tomorrow without touching either.</p>
+<figure class="example">
+<div class="example-live">
+<p class="example-tag"><span class="pulse"></span>Live</p>
+<div class="ex-col">
+  <div data-c="ex-chips" class="ex-card">
+    <div class="ex-row">
+      <div class="ex-seg" data-ref="chips" role="group" aria-label="Filter by tag">
+        <button type="button" data-ref="chip" data-key="hot" aria-pressed="false">hot</button>
+        <button type="button" data-ref="chip" data-key="cold" aria-pressed="false">cold</button>
+        <button type="button" data-ref="chip" data-key="coffee" aria-pressed="false">coffee</button>
+        <button type="button" data-ref="chip" data-key="tea" aria-pressed="false">tea</button>
+        <button type="button" data-ref="chip" data-key="milk" aria-pressed="false">milk</button>
+      </div>
+      <button data-ref="clear" type="button" class="ex-btn ghost" disabled>Clear</button>
+    </div>
+  </div>
+  <div data-c="ex-results" class="ex-card">
+    <ul class="ex-list" data-ref="items">
+      <li data-key="espresso" data-tags="hot coffee"><span data-ref="name">Espresso</span><small data-ref="tags">hot · coffee</small></li>
+      <li data-key="flat-white" data-tags="hot coffee milk"><span data-ref="name">Flat white</span><small data-ref="tags">hot · coffee · milk</small></li>
+      <li data-key="cold-brew" data-tags="cold coffee"><span data-ref="name">Cold brew</span><small data-ref="tags">cold · coffee</small></li>
+      <li data-key="matcha" data-tags="hot tea milk"><span data-ref="name">Matcha latte</span><small data-ref="tags">hot · tea · milk</small></li>
+      <li data-key="chai" data-tags="hot tea milk"><span data-ref="name">Chai</span><small data-ref="tags">hot · tea · milk</small></li>
+      <li data-key="iced-tea" data-tags="cold tea"><span data-ref="name">Iced tea</span><small data-ref="tags">cold · tea</small></li>
+      <li data-key="lemonade" data-tags="cold"><span data-ref="name">Lemonade</span><small data-ref="tags">cold</small></li>
+    </ul>
+    <p class="ex-empty" data-ref="empty" hidden>No drink has all of those tags.</p>
+    <p class="ex-meta" data-ref="count">7 of 7</p>
+    <template data-template="drink"><li><span data-ref="name"></span><small data-ref="tags"></small></li></template>
+  </div>
+</div>
+</div>
+<div data-c="tabs" data-load="eager" class="example-code">
+<div class="tabs" role="tablist" data-ref="tablist" hidden><button type="button" role="tab" data-ref="tab" data-key="js" aria-selected="true">components/ex-chips.js</button><button type="button" role="tab" data-ref="tab" data-key="html" aria-selected="false" tabindex="-1">markup.html</button></div>
+<div class="tab-panels" data-ref="panels">
+<div role="tabpanel" data-ref="panel" data-key="js"><figure data-c="code" class="code ">
+<figcaption><span class="file">components/ex-chips.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">import</span> * as filters <span class="tok-kw">from</span> <span class="tok-str">'../stores/ex-filters.js'</span><span class="tok-pun">;</span>
+
+<span class="tok-com">// Knows nothing about ex-results. It only dispatches to the store and</span>
+<span class="tok-com">// shows which chips are on.</span>
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> uses = <span class="tok-pun">[</span>filters<span class="tok-pun">]</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">const</span> TAGS = <span class="tok-pun">[</span><span class="tok-str">'hot'</span><span class="tok-pun">,</span> <span class="tok-str">'cold'</span><span class="tok-pun">,</span> <span class="tok-str">'coffee'</span><span class="tok-pun">,</span> <span class="tok-str">'tea'</span><span class="tok-pun">,</span> <span class="tok-str">'milk'</span><span class="tok-pun">]</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> on = <span class="tok-pun">{</span>
+  <span class="tok-str">'click@chip'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">[</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> dispatch: <span class="tok-str">'filters/toggle'</span><span class="tok-pun">,</span> detail: <span class="tok-pun">{</span> tag: e.itemKey <span class="tok-pun">}</span> <span class="tok-pun">}</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
+  <span class="tok-str">'click@clear'</span>: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">[</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> dispatch: <span class="tok-str">'filters/cleared'</span> <span class="tok-pun">}</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
+  chips: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> filters <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
+    list: <span class="tok-pun">{</span> items: TAGS<span class="tok-pun">,</span> key: t <span class="tok-pun">=&gt;</span> t<span class="tok-pun">,</span> item: t <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> chip: <span class="tok-pun">{</span> aria: <span class="tok-pun">{</span> pressed: filters.active.<span class="tok-fn">includes</span><span class="tok-pun">(</span>t<span class="tok-pun">)</span> <span class="tok-pun">}</span> <span class="tok-pun">}</span> <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">}</span><span class="tok-pun">,</span>
+  <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  clear: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> filters <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> disabled: filters.active.length === <span class="tok-num">0</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure></div>
+<div role="tabpanel" data-ref="panel" data-key="html"><figure data-c="code" class="code ">
+<figcaption><span class="file">markup.html</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-col&quot;</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-chips&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-card&quot;</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-row&quot;</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-seg&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;chips&quot;</span> <span class="tok-attr">role</span>=<span class="tok-str">&quot;group&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;Filter by tag&quot;</span><span class="tok-tag">&gt;</span>
+        <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;chip&quot;</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;hot&quot;</span> <span class="tok-attr">aria-pressed</span>=<span class="tok-str">&quot;false&quot;</span><span class="tok-tag">&gt;</span>hot<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+        <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;chip&quot;</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;cold&quot;</span> <span class="tok-attr">aria-pressed</span>=<span class="tok-str">&quot;false&quot;</span><span class="tok-tag">&gt;</span>cold<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+        <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;chip&quot;</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;coffee&quot;</span> <span class="tok-attr">aria-pressed</span>=<span class="tok-str">&quot;false&quot;</span><span class="tok-tag">&gt;</span>coffee<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+        <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;chip&quot;</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;tea&quot;</span> <span class="tok-attr">aria-pressed</span>=<span class="tok-str">&quot;false&quot;</span><span class="tok-tag">&gt;</span>tea<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+        <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;chip&quot;</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;milk&quot;</span> <span class="tok-attr">aria-pressed</span>=<span class="tok-str">&quot;false&quot;</span><span class="tok-tag">&gt;</span>milk<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;clear&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-btn ghost&quot;</span> disabled<span class="tok-tag">&gt;</span>Clear<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-results&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-card&quot;</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;ul</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-list&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;items&quot;</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;li</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;espresso&quot;</span> <span class="tok-attr">data-tags</span>=<span class="tok-str">&quot;hot coffee&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;name&quot;</span><span class="tok-tag">&gt;</span>Espresso<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;small</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;tags&quot;</span><span class="tok-tag">&gt;</span>hot · coffee<span class="tok-tag">&lt;/small</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/li</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;li</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;flat-white&quot;</span> <span class="tok-attr">data-tags</span>=<span class="tok-str">&quot;hot coffee milk&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;name&quot;</span><span class="tok-tag">&gt;</span>Flat white<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;small</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;tags&quot;</span><span class="tok-tag">&gt;</span>hot · coffee · milk<span class="tok-tag">&lt;/small</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/li</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;li</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;cold-brew&quot;</span> <span class="tok-attr">data-tags</span>=<span class="tok-str">&quot;cold coffee&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;name&quot;</span><span class="tok-tag">&gt;</span>Cold brew<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;small</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;tags&quot;</span><span class="tok-tag">&gt;</span>cold · coffee<span class="tok-tag">&lt;/small</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/li</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;li</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;matcha&quot;</span> <span class="tok-attr">data-tags</span>=<span class="tok-str">&quot;hot tea milk&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;name&quot;</span><span class="tok-tag">&gt;</span>Matcha latte<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;small</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;tags&quot;</span><span class="tok-tag">&gt;</span>hot · tea · milk<span class="tok-tag">&lt;/small</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/li</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;li</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;chai&quot;</span> <span class="tok-attr">data-tags</span>=<span class="tok-str">&quot;hot tea milk&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;name&quot;</span><span class="tok-tag">&gt;</span>Chai<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;small</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;tags&quot;</span><span class="tok-tag">&gt;</span>hot · tea · milk<span class="tok-tag">&lt;/small</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/li</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;li</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;iced-tea&quot;</span> <span class="tok-attr">data-tags</span>=<span class="tok-str">&quot;cold tea&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;name&quot;</span><span class="tok-tag">&gt;</span>Iced tea<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;small</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;tags&quot;</span><span class="tok-tag">&gt;</span>cold · tea<span class="tok-tag">&lt;/small</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/li</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;li</span> <span class="tok-attr">data-key</span>=<span class="tok-str">&quot;lemonade&quot;</span> <span class="tok-attr">data-tags</span>=<span class="tok-str">&quot;cold&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;name&quot;</span><span class="tok-tag">&gt;</span>Lemonade<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;small</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;tags&quot;</span><span class="tok-tag">&gt;</span>cold<span class="tok-tag">&lt;/small</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/li</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;/ul</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-empty&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;empty&quot;</span> hidden<span class="tok-tag">&gt;</span>No drink has all of those tags.<span class="tok-tag">&lt;/p</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-meta&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;count&quot;</span><span class="tok-tag">&gt;</span>7 of 7<span class="tok-tag">&lt;/p</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;template</span> <span class="tok-attr">data-template</span>=<span class="tok-str">&quot;drink&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;li</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;name&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;small</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;tags&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/small</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/li</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/template</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span></code></pre>
+</figure></div>
+</div>
+</div>
+</figure>
+<h3 id="ex-sync-the-other-half"><a class="anchor" href="#ex-sync-the-other-half" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>The other half</h3>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">components/ex-results.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">import</span> * as filters <span class="tok-kw">from</span> <span class="tok-str">'../stores/ex-filters.js'</span><span class="tok-pun">;</span>
+
+<span class="tok-com">// A sibling of ex-chips with no shared parent. The only thing they have in</span>
+<span class="tok-com">// common is the store.</span>
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> uses = <span class="tok-pun">[</span>filters<span class="tok-pun">]</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">{</span> refs <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
+  drinks: <span class="tok-pun">[</span>...refs.items.children<span class="tok-pun">]</span>.<span class="tok-fn">map</span><span class="tok-pun">(</span>li <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
+    id: li.dataset.key<span class="tok-pun">,</span>
+    name: li.<span class="tok-fn">querySelector</span><span class="tok-pun">(</span><span class="tok-str">'[data-ref=&quot;name&quot;]'</span><span class="tok-pun">)</span>.textContent<span class="tok-pun">,</span>
+    tags: li.dataset.tags.<span class="tok-fn">split</span><span class="tok-pun">(</span><span class="tok-str">' '</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">const</span> shown = <span class="tok-pun">(</span>s<span class="tok-pun">,</span> active<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> s.drinks.<span class="tok-fn">filter</span><span class="tok-pun">(</span>d <span class="tok-pun">=&gt;</span> active.<span class="tok-fn">every</span><span class="tok-pun">(</span>t <span class="tok-pun">=&gt;</span> d.tags.<span class="tok-fn">includes</span><span class="tok-pun">(</span>t<span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
+  items: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> filters <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
+    list: <span class="tok-pun">{</span>
+      items: <span class="tok-fn">shown</span><span class="tok-pun">(</span>s<span class="tok-pun">,</span> filters.active<span class="tok-pun">)</span><span class="tok-pun">,</span>
+      key: d <span class="tok-pun">=&gt;</span> d.id<span class="tok-pun">,</span>
+      template: <span class="tok-str">'drink'</span><span class="tok-pun">,</span>
+      item: d <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> name: <span class="tok-pun">{</span> text: d.name <span class="tok-pun">}</span><span class="tok-pun">,</span> tags: <span class="tok-pun">{</span> text: d.tags.<span class="tok-fn">join</span><span class="tok-pun">(</span><span class="tok-str">' · '</span><span class="tok-pun">)</span> <span class="tok-pun">}</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+    <span class="tok-pun">}</span><span class="tok-pun">,</span>
+  <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  count: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> filters <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> text: <span class="tok-str">`${shown(s, filters.active).length} of ${s.drinks.length}`</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  empty: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> filters <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> hidden: <span class="tok-fn">shown</span><span class="tok-pun">(</span>s<span class="tok-pun">,</span> filters.active<span class="tok-pun">)</span>.length &gt; <span class="tok-num">0</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">stores/ex-filters.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> name = <span class="tok-str">'filters'</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> active: <span class="tok-pun">[</span><span class="tok-pun">]</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> on = <span class="tok-pun">{</span>
+  toggle: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
+    ...s<span class="tok-pun">,</span>
+    active: s.active.<span class="tok-fn">includes</span><span class="tok-pun">(</span>e.detail.tag<span class="tok-pun">)</span> ? s.active.<span class="tok-fn">filter</span><span class="tok-pun">(</span>t <span class="tok-pun">=&gt;</span> t !== e.detail.tag<span class="tok-pun">)</span> : <span class="tok-pun">[</span>...s.active<span class="tok-pun">,</span> e.detail.tag<span class="tok-pun">]</span><span class="tok-pun">,</span>
+  <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  cleared: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> active: <span class="tok-pun">[</span><span class="tok-pun">]</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<h3 id="ex-sync-how-it-works"><a class="anchor" href="#ex-sync-how-it-works" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>How it works</h3>
+<ul>
+  <li><code>ex-chips</code> returns <code>{ dispatch: 'filters/toggle', detail }</code>. The part before the slash names the store.</li>
+  <li>The store's reducer is the only place that changes the active tags.</li>
+  <li><code>ex-results</code> lists the store in <code>uses</code> and reads <code>filters.active</code> in its views. The read is tracked, so these views re-run only when the active tags change.</li>
+  <li>Each component's own state stays private: results keeps its drinks, chips keeps nothing.</li>
+</ul>
+<div class="callout note"><p><strong>Parent or store?</strong> If the components already share a parent, let the parent relay with <code>send</code> and skip the store, as in the <a href="#ex-tally">tally</a>. Reach for a store when they are scattered, or when more than two need the same data.</p></div>
 </section>
 
 <section id="ex-cart" class="doc-section" aria-labelledby="ex-cart-title">
 <header class="section-head">
-<p class="crumb">Lifecycle &amp; composition</p>
-<h2 id="ex-cart-title"><a class="anchor" href="#ex-cart" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Stores &amp; messages</h2>
-<p class="lead">Cards, counters, a store and a badge, talking only in events.</p>
+<p class="crumb">Composition</p>
+<h2 id="ex-cart-title"><a class="anchor" href="#ex-cart" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>A small shop</h2>
+<p class="lead">Cards, steppers, a store, a badge and a summary, talking only in events.</p>
 </header>
 <p class="shows"><span>stores</span><span>child → parent</span><span>parent → child</span><span>persistence</span></p>
-<p>A shop can put these pieces together: product cards contain counter components, a cart store holds the items, and a badge elsewhere on the page shows the total. Nothing calls anything; everything is an event.</p>
+<p>A shop puts every piece together. Product cards contain stepper components, a cart store holds the items, a badge shows the count and a summary lists the lines. Nothing calls anything; everything is an event. Add a few things, then reload the page: the cart is still there.</p>
+<figure class="example">
+<div class="example-live">
+<p class="example-tag"><span class="pulse"></span>Live: a small shop</p>
+<div class="ex-col">
+  <div data-c="ex-cart-badge" class="ex-bar"><span>Cart</span><b class="ex-count-badge" data-ref="count">0</b></div>
+  <div class="ex-products">
+    <article data-c="ex-product" data-id="mug" data-name="Mug" data-price="12" class="ex-card">
+      <h4 class="ex-title">Mug</h4>
+      <p class="ex-meta">$12.00</p>
+      <div class="ex-row">
+        <div data-c="ex-stepper" data-ref="qty" data-name="qty" data-min="1" class="ex-stepper">
+          <button data-ref="dec" type="button" aria-label="Fewer" disabled>&minus;</button><output data-ref="value">1</output><button data-ref="inc" type="button" aria-label="More">+</button>
+        </div>
+        <button data-ref="add" type="button" class="ex-btn primary">Add</button>
+      </div>
+      <p class="ex-meta" data-ref="added" hidden></p>
+    </article>
+    <article data-c="ex-product" data-id="poster" data-name="Poster" data-price="8.5" class="ex-card">
+      <h4 class="ex-title">Poster</h4>
+      <p class="ex-meta">$8.50</p>
+      <div class="ex-row">
+        <div data-c="ex-stepper" data-ref="qty" data-name="qty" data-min="1" class="ex-stepper">
+          <button data-ref="dec" type="button" aria-label="Fewer" disabled>&minus;</button><output data-ref="value">1</output><button data-ref="inc" type="button" aria-label="More">+</button>
+        </div>
+        <button data-ref="add" type="button" class="ex-btn primary">Add</button>
+      </div>
+      <p class="ex-meta" data-ref="added" hidden></p>
+    </article>
+  </div>
+  <div data-c="ex-cart-summary" class="ex-card">
+    <ul class="ex-list ex-lines" data-ref="lines"></ul>
+    <p class="ex-empty" data-ref="empty">Your cart is empty.</p>
+    <template data-template="line"><li><span data-ref="name"></span><small data-ref="qty"></small><b data-ref="price"></b><button data-ref="remove" type="button" class="ex-btn ghost" aria-label="Remove">&times;</button></li></template>
+    <div class="ex-row">
+      <p class="ex-count">Total <b data-ref="total">$0.00</b></p>
+      <button data-ref="clear" type="button" class="ex-btn" disabled>Clear cart</button>
+    </div>
+  </div>
+</div>
+</div>
+<div data-c="tabs" data-load="eager" class="example-code">
+<div class="tabs" role="tablist" data-ref="tablist" hidden><button type="button" role="tab" data-ref="tab" data-key="js" aria-selected="true">components/ex-product.js</button><button type="button" role="tab" data-ref="tab" data-key="html" aria-selected="false" tabindex="-1">markup.html</button></div>
+<div class="tab-panels" data-ref="panels">
+<div role="tabpanel" data-ref="panel" data-key="js"><figure data-c="code" class="code ">
+<figcaption><span class="file">components/ex-product.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">import</span> * as cart <span class="tok-kw">from</span> <span class="tok-str">'../stores/ex-cart.js'</span><span class="tok-pun">;</span>
+
+<span class="tok-com">// One reducer, three destinations: the nested stepper told us the quantity</span>
+<span class="tok-com">// (child event), the cart store gets the item (dispatch), and the stepper is</span>
+<span class="tok-com">// sent back to 1 (send).</span>
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> uses = <span class="tok-pun">[</span>cart<span class="tok-pun">]</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">{</span> props <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> id: props.id<span class="tok-pun">,</span> name: props.name<span class="tok-pun">,</span> price: <span class="tok-fn">Number</span><span class="tok-pun">(</span>props.price<span class="tok-pun">)</span><span class="tok-pun">,</span> qty: <span class="tok-num">1</span><span class="tok-pun">,</span> added: <span class="tok-num">0</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> on = <span class="tok-pun">{</span>
+  <span class="tok-str">'stepper:change'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> qty: e.detail.value <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  <span class="tok-str">'click@add'</span>: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">[</span>
+    <span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> added: s.added + s.qty <span class="tok-pun">}</span><span class="tok-pun">,</span>
+    <span class="tok-pun">{</span> dispatch: <span class="tok-str">'cart/item-added'</span><span class="tok-pun">,</span> detail: <span class="tok-pun">{</span> id: s.id<span class="tok-pun">,</span> name: s.name<span class="tok-pun">,</span> price: s.price<span class="tok-pun">,</span> qty: s.qty <span class="tok-pun">}</span> <span class="tok-pun">}</span><span class="tok-pun">,</span>
+    <span class="tok-pun">{</span> send: <span class="tok-str">'qty'</span><span class="tok-pun">,</span> event: <span class="tok-str">'reset'</span> <span class="tok-pun">}</span><span class="tok-pun">,</span>
+  <span class="tok-pun">]</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
+  added: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> text: <span class="tok-str">`${s.added} added`</span><span class="tok-pun">,</span> hidden: s.added === <span class="tok-num">0</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure></div>
+<div role="tabpanel" data-ref="panel" data-key="html"><figure data-c="code" class="code ">
+<figcaption><span class="file">markup.html</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-col&quot;</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-cart-badge&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-bar&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span><span class="tok-tag">&gt;</span>Cart<span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;b</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-count-badge&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;count&quot;</span><span class="tok-tag">&gt;</span>0<span class="tok-tag">&lt;/b</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-products&quot;</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;article</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-product&quot;</span> <span class="tok-attr">data-id</span>=<span class="tok-str">&quot;mug&quot;</span> <span class="tok-attr">data-name</span>=<span class="tok-str">&quot;Mug&quot;</span> <span class="tok-attr">data-price</span>=<span class="tok-str">&quot;12&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-card&quot;</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;h4</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-title&quot;</span><span class="tok-tag">&gt;</span>Mug<span class="tok-tag">&lt;/h4</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-meta&quot;</span><span class="tok-tag">&gt;</span>$12.00<span class="tok-tag">&lt;/p</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-row&quot;</span><span class="tok-tag">&gt;</span>
+        <span class="tok-tag">&lt;div</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-stepper&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;qty&quot;</span> <span class="tok-attr">data-name</span>=<span class="tok-str">&quot;qty&quot;</span> <span class="tok-attr">data-min</span>=<span class="tok-str">&quot;1&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-stepper&quot;</span><span class="tok-tag">&gt;</span>
+          <span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;dec&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;Fewer&quot;</span> disabled<span class="tok-tag">&gt;</span>&amp;minus;<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;output</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;value&quot;</span><span class="tok-tag">&gt;</span>1<span class="tok-tag">&lt;/output</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;inc&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;More&quot;</span><span class="tok-tag">&gt;</span>+<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+        <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+        <span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;add&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-btn primary&quot;</span><span class="tok-tag">&gt;</span>Add<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-meta&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;added&quot;</span> hidden<span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/p</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;/article</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;article</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-product&quot;</span> <span class="tok-attr">data-id</span>=<span class="tok-str">&quot;poster&quot;</span> <span class="tok-attr">data-name</span>=<span class="tok-str">&quot;Poster&quot;</span> <span class="tok-attr">data-price</span>=<span class="tok-str">&quot;8.5&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-card&quot;</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;h4</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-title&quot;</span><span class="tok-tag">&gt;</span>Poster<span class="tok-tag">&lt;/h4</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-meta&quot;</span><span class="tok-tag">&gt;</span>$8.50<span class="tok-tag">&lt;/p</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-row&quot;</span><span class="tok-tag">&gt;</span>
+        <span class="tok-tag">&lt;div</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-stepper&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;qty&quot;</span> <span class="tok-attr">data-name</span>=<span class="tok-str">&quot;qty&quot;</span> <span class="tok-attr">data-min</span>=<span class="tok-str">&quot;1&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-stepper&quot;</span><span class="tok-tag">&gt;</span>
+          <span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;dec&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;Fewer&quot;</span> disabled<span class="tok-tag">&gt;</span>&amp;minus;<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;output</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;value&quot;</span><span class="tok-tag">&gt;</span>1<span class="tok-tag">&lt;/output</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;inc&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;More&quot;</span><span class="tok-tag">&gt;</span>+<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+        <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+        <span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;add&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-btn primary&quot;</span><span class="tok-tag">&gt;</span>Add<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-meta&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;added&quot;</span> hidden<span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/p</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;/article</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">data-c</span>=<span class="tok-str">&quot;ex-cart-summary&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-card&quot;</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;ul</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-list ex-lines&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;lines&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/ul</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-empty&quot;</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;empty&quot;</span><span class="tok-tag">&gt;</span>Your cart is empty.<span class="tok-tag">&lt;/p</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;template</span> <span class="tok-attr">data-template</span>=<span class="tok-str">&quot;line&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;li</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;name&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/span</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;small</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;qty&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/small</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;b</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;price&quot;</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/b</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;remove&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-btn ghost&quot;</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">&quot;Remove&quot;</span><span class="tok-tag">&gt;</span>&amp;times;<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/li</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/template</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-row&quot;</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-count&quot;</span><span class="tok-tag">&gt;</span>Total <span class="tok-tag">&lt;b</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;total&quot;</span><span class="tok-tag">&gt;</span>$0.00<span class="tok-tag">&lt;/b</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;/p</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;button</span> <span class="tok-attr">data-ref</span>=<span class="tok-str">&quot;clear&quot;</span> <span class="tok-attr">type</span>=<span class="tok-str">&quot;button&quot;</span> <span class="tok-attr">class</span>=<span class="tok-str">&quot;ex-btn&quot;</span> disabled<span class="tok-tag">&gt;</span>Clear cart<span class="tok-tag">&lt;/button</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-tag">&gt;</span></code></pre>
+</figure></div>
+</div>
+</div>
+</figure>
 <h3 id="ex-cart-how-the-pieces-talk"><a class="anchor" href="#ex-cart-how-the-pieces-talk" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>How the pieces talk</h3>
 <ol>
-  <li>A counter inside a card emits <code>counter:change</code>; the card handles it as a child event and stores the quantity.</li>
-  <li>"Add to cart" returns a <code>{ dispatch: 'cart/item-added' }</code> message; the store's reducer adds the item.</li>
-  <li>The same result carries <code>{ send: 'qty', event: 'reset' }</code>, which resets the card's counter.</li>
-  <li>The badge <code>uses</code> the cart store; its view reads <code>stores.cart</code> and re-runs only when the items change.</li>
-  <li>The store persists to IndexedDB with <code>persist(idb)</code>, so the cart survives a reload.</li>
+  <li>A stepper inside a card emits <code>stepper:change</code>; the card handles it as a child event and keeps the quantity.</li>
+  <li>"Add" returns a <code>{ dispatch: 'cart/item-added' }</code> message; the store's reducer adds the item or increases its quantity.</li>
+  <li>The same result carries <code>{ send: 'qty', event: 'reset' }</code>, which sends the card's stepper back to 1.</li>
+  <li>The badge and the summary both <code>use</code> the cart store. Their views read it, and re-run only when the part they read changes.</li>
+  <li>The summary's remove buttons use <code>e.itemKey</code> to say which line to drop, and dispatch <code>cart/item-removed</code>.</li>
+  <li>The store persists to <code>localStorage</code> with <code>persist(local)</code>, validated by the store's own reducers on restore.</li>
 </ol>
+<h3 id="ex-cart-the-store"><a class="anchor" href="#ex-cart-the-store" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>The store</h3>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">stores/ex-cart.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">import</span> <span class="tok-pun">{</span> persist<span class="tok-pun">,</span> local <span class="tok-pun">}</span> <span class="tok-kw">from</span> <span class="tok-str">'/node_modules/@traam0/glyphjs/src/persist.js'</span><span class="tok-pun">;</span>
+
+<span class="tok-com">// Shared state with reducers and no DOM. Components dispatch `cart/&lt;event&gt;`;</span>
+<span class="tok-com">// every component that lists this store in `uses` can read it.</span>
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> name = <span class="tok-str">'cart'</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> items: <span class="tok-pun">[</span><span class="tok-pun">]</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> on = <span class="tok-pun">{</span>
+  <span class="tok-str">'item-added'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
+    ...s<span class="tok-pun">,</span>
+    items: s.items.<span class="tok-fn">some</span><span class="tok-pun">(</span>i <span class="tok-pun">=&gt;</span> i.id === e.detail.id<span class="tok-pun">)</span>
+      ? s.items.<span class="tok-fn">map</span><span class="tok-pun">(</span>i <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span>i.id === e.detail.id ? <span class="tok-pun">{</span> ...i<span class="tok-pun">,</span> qty: i.qty + e.detail.qty <span class="tok-pun">}</span> : i<span class="tok-pun">)</span><span class="tok-pun">)</span>
+      : <span class="tok-pun">[</span>...s.items<span class="tok-pun">,</span> e.detail<span class="tok-pun">]</span><span class="tok-pun">,</span>
+  <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  <span class="tok-str">'item-removed'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> items: s.items.<span class="tok-fn">filter</span><span class="tok-pun">(</span>i <span class="tok-pun">=&gt;</span> i.id !== e.detail.id<span class="tok-pun">)</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  cleared: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> items: <span class="tok-pun">[</span><span class="tok-pun">]</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span><span class="tok-fn">persist</span><span class="tok-pun">(</span>local<span class="tok-pun">,</span> <span class="tok-pun">{</span> key: <span class="tok-str">'glyph-docs:cart'</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">]</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<h3 id="ex-cart-the-badge-and-the-summary"><a class="anchor" href="#ex-cart-the-badge-and-the-summary" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>The badge and the summary</h3>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">components/ex-cart-badge.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">import</span> * as cart <span class="tok-kw">from</span> <span class="tok-str">'../stores/ex-cart.js'</span><span class="tok-pun">;</span>
+
+<span class="tok-com">// No state of its own: a view over the store. It re-runs only when the</span>
+<span class="tok-com">// quantities it reads change.</span>
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> uses = <span class="tok-pun">[</span>cart<span class="tok-pun">]</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
+  count: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> cart <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> text: <span class="tok-fn">String</span><span class="tok-pun">(</span>cart.items.<span class="tok-fn">reduce</span><span class="tok-pun">(</span><span class="tok-pun">(</span>n<span class="tok-pun">,</span> i<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> n + i.qty<span class="tok-pun">,</span> <span class="tok-num">0</span><span class="tok-pun">)</span><span class="tok-pun">)</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">components/ex-cart-summary.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">import</span> * as cart <span class="tok-kw">from</span> <span class="tok-str">'../stores/ex-cart.js'</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> uses = <span class="tok-pun">[</span>cart<span class="tok-pun">]</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> on = <span class="tok-pun">{</span>
+  <span class="tok-str">'click@remove'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">[</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> dispatch: <span class="tok-str">'cart/item-removed'</span><span class="tok-pun">,</span> detail: <span class="tok-pun">{</span> id: e.itemKey <span class="tok-pun">}</span> <span class="tok-pun">}</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
+  <span class="tok-str">'click@clear'</span>: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">[</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> dispatch: <span class="tok-str">'cart/cleared'</span> <span class="tok-pun">}</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">const</span> money = n <span class="tok-pun">=&gt;</span> <span class="tok-str">`$${n.toFixed(2)}`</span><span class="tok-pun">;</span>
+<span class="tok-kw">const</span> total = items <span class="tok-pun">=&gt;</span> items.<span class="tok-fn">reduce</span><span class="tok-pun">(</span><span class="tok-pun">(</span>sum<span class="tok-pun">,</span> i<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> sum + i.price * i.qty<span class="tok-pun">,</span> <span class="tok-num">0</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
+  lines: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> cart <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
+    list: <span class="tok-pun">{</span>
+      items: cart.items<span class="tok-pun">,</span>
+      key: i <span class="tok-pun">=&gt;</span> i.id<span class="tok-pun">,</span>
+      template: <span class="tok-str">'line'</span><span class="tok-pun">,</span>
+      item: i <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> name: <span class="tok-pun">{</span> text: i.name <span class="tok-pun">}</span><span class="tok-pun">,</span> qty: <span class="tok-pun">{</span> text: <span class="tok-str">`x ${i.qty}`</span> <span class="tok-pun">}</span><span class="tok-pun">,</span> price: <span class="tok-pun">{</span> text: <span class="tok-fn">money</span><span class="tok-pun">(</span>i.price * i.qty<span class="tok-pun">)</span> <span class="tok-pun">}</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+    <span class="tok-pun">}</span><span class="tok-pun">,</span>
+  <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  empty: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> cart <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> hidden: cart.items.length &gt; <span class="tok-num">0</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  total: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> cart <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> text: <span class="tok-fn">money</span><span class="tok-pun">(</span><span class="tok-fn">total</span><span class="tok-pun">(</span>cart.items<span class="tok-pun">)</span><span class="tok-pun">)</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  clear: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> cart <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> disabled: cart.items.length === <span class="tok-num">0</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<h3 id="ex-cart-the-stepper"><a class="anchor" href="#ex-cart-the-stepper" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>The stepper</h3>
+<p>The same reusable <code>ex-stepper</code> from the <a href="#ex-tally">tally</a>, unchanged.</p>
 </section>
-<nav class="pager" aria-label="Pages"><a class="pager-prev" href="guide.html"><span><svg class="icon icon-arrow-left" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Previous</span>Guide</a><a class="pager-next" href="reference.html"><span>Next<svg class="icon icon-arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>Reference</a></nav>
+<nav class="pager" aria-label="Pages"><a class="pager-prev" href="/guide"><span><svg class="icon icon-arrow-left" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Previous</span>Guide</a><a class="pager-next" href="/reference"><span>Next<svg class="icon icon-arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>Reference</a></nav>
 </article>
 </main>
 <aside class="rail">
@@ -1376,6 +2040,9 @@
     <li data-key="ex-chars-how-it-works" data-section="ex-chars"><a data-ref="link" href="#ex-chars-how-it-works">How it works</a></li>
     <li data-key="ex-filter-ways-to-get-initial-data" data-section="ex-filter"><a data-ref="link" href="#ex-filter-ways-to-get-initial-data">Ways to get initial data</a></li>
     <li data-key="ex-filter-how-it-works" data-section="ex-filter"><a data-ref="link" href="#ex-filter-how-it-works">How it works</a></li>
+    <li data-key="ex-keys-what-each-key-matches" data-section="ex-keys"><a data-ref="link" href="#ex-keys-what-each-key-matches">What each key matches</a></li>
+    <li data-key="ex-keys-how-it-works" data-section="ex-keys"><a data-ref="link" href="#ex-keys-how-it-works">How it works</a></li>
+    <li data-key="ex-delegate-how-it-works" data-section="ex-delegate"><a data-ref="link" href="#ex-delegate-how-it-works">How it works</a></li>
     <li data-key="ex-clamp-how-it-works" data-section="ex-clamp"><a data-ref="link" href="#ex-clamp-how-it-works">How it works</a></li>
     <li data-key="ex-flow-how-it-works" data-section="ex-flow"><a data-ref="link" href="#ex-flow-how-it-works">How it works</a></li>
     <li data-key="ex-undo-how-it-works" data-section="ex-undo"><a data-ref="link" href="#ex-undo-how-it-works">How it works</a></li>
@@ -1384,7 +2051,14 @@
     <li data-key="ex-loader-how-it-works" data-section="ex-loader"><a data-ref="link" href="#ex-loader-how-it-works">How it works</a></li>
     <li data-key="ex-like-how-it-works" data-section="ex-like"><a data-ref="link" href="#ex-like-how-it-works">How it works</a></li>
     <li data-key="ex-lifecycle-how-it-works" data-section="ex-lifecycle"><a data-ref="link" href="#ex-lifecycle-how-it-works">How it works</a></li>
+    <li data-key="ex-tally-the-reusable-child" data-section="ex-tally"><a data-ref="link" href="#ex-tally-the-reusable-child">The reusable child</a></li>
+    <li data-key="ex-tally-how-it-works" data-section="ex-tally"><a data-ref="link" href="#ex-tally-how-it-works">How it works</a></li>
+    <li data-key="ex-sync-the-other-half" data-section="ex-sync"><a data-ref="link" href="#ex-sync-the-other-half">The other half</a></li>
+    <li data-key="ex-sync-how-it-works" data-section="ex-sync"><a data-ref="link" href="#ex-sync-how-it-works">How it works</a></li>
     <li data-key="ex-cart-how-the-pieces-talk" data-section="ex-cart"><a data-ref="link" href="#ex-cart-how-the-pieces-talk">How the pieces talk</a></li>
+    <li data-key="ex-cart-the-store" data-section="ex-cart"><a data-ref="link" href="#ex-cart-the-store">The store</a></li>
+    <li data-key="ex-cart-the-badge-and-the-summary" data-section="ex-cart"><a data-ref="link" href="#ex-cart-the-badge-and-the-summary">The badge and the summary</a></li>
+    <li data-key="ex-cart-the-stepper" data-section="ex-cart"><a data-ref="link" href="#ex-cart-the-stepper">The stepper</a></li>
   </ul>
   <template data-template="item"><li><a data-ref="link"></a></li></template>
 </nav>

@@ -1,10 +1,56 @@
 <p class="shows"><span>stores</span><span>child → parent</span><span>parent → child</span><span>persistence</span></p>
-<p>A shop can put these pieces together: product cards contain counter components, a cart store holds the items, and a badge elsewhere on the page shows the total. Nothing calls anything; everything is an event.</p>
+<p>A shop puts every piece together. Product cards contain stepper components, a cart store holds the items, a badge shows the count and a summary lists the lines. Nothing calls anything; everything is an event. Add a few things, then reload the page: the cart is still there.</p>
+<live-example name="ex-product" label="Live: a small shop">
+<div class="ex-col">
+  <div data-c="ex-cart-badge" class="ex-bar"><span>Cart</span><b class="ex-count-badge" data-ref="count">0</b></div>
+  <div class="ex-products">
+    <article data-c="ex-product" data-id="mug" data-name="Mug" data-price="12" class="ex-card">
+      <h4 class="ex-title">Mug</h4>
+      <p class="ex-meta">$12.00</p>
+      <div class="ex-row">
+        <div data-c="ex-stepper" data-ref="qty" data-name="qty" data-min="1" class="ex-stepper">
+          <button data-ref="dec" type="button" aria-label="Fewer" disabled>&minus;</button><output data-ref="value">1</output><button data-ref="inc" type="button" aria-label="More">+</button>
+        </div>
+        <button data-ref="add" type="button" class="ex-btn primary">Add</button>
+      </div>
+      <p class="ex-meta" data-ref="added" hidden></p>
+    </article>
+    <article data-c="ex-product" data-id="poster" data-name="Poster" data-price="8.5" class="ex-card">
+      <h4 class="ex-title">Poster</h4>
+      <p class="ex-meta">$8.50</p>
+      <div class="ex-row">
+        <div data-c="ex-stepper" data-ref="qty" data-name="qty" data-min="1" class="ex-stepper">
+          <button data-ref="dec" type="button" aria-label="Fewer" disabled>&minus;</button><output data-ref="value">1</output><button data-ref="inc" type="button" aria-label="More">+</button>
+        </div>
+        <button data-ref="add" type="button" class="ex-btn primary">Add</button>
+      </div>
+      <p class="ex-meta" data-ref="added" hidden></p>
+    </article>
+  </div>
+  <div data-c="ex-cart-summary" class="ex-card">
+    <ul class="ex-list ex-lines" data-ref="lines"></ul>
+    <p class="ex-empty" data-ref="empty">Your cart is empty.</p>
+    <template data-template="line"><li><span data-ref="name"></span><small data-ref="qty"></small><b data-ref="price"></b><button data-ref="remove" type="button" class="ex-btn ghost" aria-label="Remove">&times;</button></li></template>
+    <div class="ex-row">
+      <p class="ex-count">Total <b data-ref="total">$0.00</b></p>
+      <button data-ref="clear" type="button" class="ex-btn" disabled>Clear cart</button>
+    </div>
+  </div>
+</div>
+</live-example>
 <h2>How the pieces talk</h2>
 <ol>
-  <li>A counter inside a card emits <code>counter:change</code>; the card handles it as a child event and stores the quantity.</li>
-  <li>"Add to cart" returns a <code>{ dispatch: 'cart/item-added' }</code> message; the store's reducer adds the item.</li>
-  <li>The same result carries <code>{ send: 'qty', event: 'reset' }</code>, which resets the card's counter.</li>
-  <li>The badge <code>uses</code> the cart store; its view reads <code>stores.cart</code> and re-runs only when the items change.</li>
-  <li>The store persists to IndexedDB with <code>persist(idb)</code>, so the cart survives a reload.</li>
+  <li>A stepper inside a card emits <code>stepper:change</code>; the card handles it as a child event and keeps the quantity.</li>
+  <li>"Add" returns a <code>{ dispatch: 'cart/item-added' }</code> message; the store's reducer adds the item or increases its quantity.</li>
+  <li>The same result carries <code>{ send: 'qty', event: 'reset' }</code>, which sends the card's stepper back to 1.</li>
+  <li>The badge and the summary both <code>use</code> the cart store. Their views read it, and re-run only when the part they read changes.</li>
+  <li>The summary's remove buttons use <code>e.itemKey</code> to say which line to drop, and dispatch <code>cart/item-removed</code>.</li>
+  <li>The store persists to <code>localStorage</code> with <code>persist(local)</code>, validated by the store's own reducers on restore.</li>
 </ol>
+<h2>The store</h2>
+<code-block src="stores/ex-cart.js"></code-block>
+<h2>The badge and the summary</h2>
+<code-block src="components/ex-cart-badge.js"></code-block>
+<code-block src="components/ex-cart-summary.js"></code-block>
+<h2>The stepper</h2>
+<p>The same reusable <code>ex-stepper</code> from the <a href="ex-tally.html">tally</a>, unchanged.</p>

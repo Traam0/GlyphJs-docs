@@ -15,7 +15,7 @@ export const SITE = {
 export const PAGES = [
   {
     slug: 'index', home: true, nav: 'Home', title: 'GlyphJs',
-    seoTitle: 'GlyphJs — behavior for server-rendered HTML',
+    seoTitle: 'GlyphJs: behavior for server-rendered HTML',
     description: 'GlyphJs adds behavior to server-rendered HTML with events and pure functions. Zero dependencies, no build step, strict-CSP safe.',
   },
   {
@@ -62,12 +62,16 @@ export const PAGES = [
     slug: 'examples', nav: 'Examples', title: 'Examples',
     seoTitle: 'GlyphJs Examples: forms, middleware and requests',
     description: 'Live GlyphJs examples with full source: forms with and without validation, middleware, debounced search, loading states, optimistic updates and stores.',
-    lead: 'Live, complete components, from a one-line toggle to forms, requests and lifecycles. The code shown is the code running on this page.',
+    lead: 'Live, complete components, from a one-line toggle to events, forms, requests and whole pages made of cooperating parts. The code shown is the code running on this page.',
     groups: [
       { title: 'Basics', sections: [
         { slug: 'ex-disclosure', title: 'Disclosure', words: 'toggle show hide aria beginner', lead: 'One boolean, one event, two views.' },
         { slug: 'ex-chars', title: 'Derived values', words: 'textarea character count props meter', lead: 'Store the minimum; compute the rest in views.' },
         { slug: 'ex-filter', title: 'Initial data & filtering', words: 'json init list filter sort adopt', lead: 'Data embedded by the server, a keyed list that adopts the rendered items, filtering and sorting.' },
+      ] },
+      { title: 'Events', sections: [
+        { slug: 'ex-keys', title: 'Event keys & snapshot', words: 'events keys click input keydown change submit snapshot prevent target', lead: 'Every kind of key, and the snapshot field each one gives you.' },
+        { slug: 'ex-delegate', title: 'Delegation with itemKey', words: 'itemkey delegation list todo template form checkbox remove', lead: 'One handler per kind of event, however many items there are.' },
       ] },
       { title: 'Forms', sections: [
         { slug: 'ex-feedback', title: 'Form without validation', words: 'submit optional radio post drop form snapshot', lead: 'Send the fields; no double submits.' },
@@ -85,9 +89,13 @@ export const PAGES = [
         { slug: 'ex-loader', title: 'Loading after mount', words: 'fetch mount loading error retry skeleton', lead: 'Loading, error and retry states for data that isn’t in the page.' },
         { slug: 'ex-like', title: 'Optimistic updates', words: 'optimistic rollback queue like', lead: 'Update at once, save in order, roll back on failure.' },
       ] },
-      { title: 'Lifecycle & composition', sections: [
+      { title: 'Lifecycle', sections: [
         { slug: 'ex-lifecycle', title: 'Mount & unmount', words: 'lifecycle remove add abort timer', lead: 'Remove a component and its tasks stop; add it back and it picks up from the markup.' },
-        { slug: 'ex-cart', title: 'Stores & messages', words: 'store cart emit send dispatch compose', lead: 'Cards, counters, a store and a badge, talking only in events.' },
+      ] },
+      { title: 'Composition', sections: [
+        { slug: 'ex-tally', title: 'Parent and children', words: 'emit send child parent reusable stepper reset compose', lead: 'A reusable child reports up with emit; the parent resets each one with send.' },
+        { slug: 'ex-sync', title: 'Siblings through a store', words: 'store siblings filters dispatch uses compose shared', lead: 'Two components with no common parent, kept in step by a store.' },
+        { slug: 'ex-cart', title: 'A small shop', words: 'store cart emit send dispatch compose persist badge summary', lead: 'Cards, steppers, a store, a badge and a summary, talking only in events.' },
       ] },
     ],
   },

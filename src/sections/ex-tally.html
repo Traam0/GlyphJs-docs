@@ -1,0 +1,36 @@
+<p class="shows"><span>child to parent</span><span>parent to child</span><span>reusable child</span></p>
+<p>A parent and its children never call each other. Each stepper owns its value and announces changes with <code>emit</code>. The parent keeps the totals and, when you reset, <code>send</code>s an event to each child by ref. The children answer with their own change events, so the totals follow without the parent computing anything twice.</p>
+<live-example name="ex-tally">
+<div data-c="ex-tally" class="ex-card">
+  <div class="ex-split"><span>Adults</span>
+    <div data-c="ex-stepper" data-ref="adults" data-name="adults" data-min="1" class="ex-stepper">
+      <button data-ref="dec" type="button" aria-label="Fewer adults">&minus;</button><output data-ref="value">2</output><button data-ref="inc" type="button" aria-label="More adults">+</button>
+    </div>
+  </div>
+  <div class="ex-split"><span>Kids</span>
+    <div data-c="ex-stepper" data-ref="kids" data-name="kids" data-min="0" class="ex-stepper">
+      <button data-ref="dec" type="button" aria-label="Fewer kids">&minus;</button><output data-ref="value">1</output><button data-ref="inc" type="button" aria-label="More kids">+</button>
+    </div>
+  </div>
+  <div class="ex-split"><span>Infants</span>
+    <div data-c="ex-stepper" data-ref="infants" data-name="infants" data-min="0" data-max="2" class="ex-stepper">
+      <button data-ref="dec" type="button" aria-label="Fewer infants">&minus;</button><output data-ref="value">0</output><button data-ref="inc" type="button" aria-label="More infants">+</button>
+    </div>
+  </div>
+  <div class="ex-row">
+    <p class="ex-count">Travellers <b data-ref="total">3</b></p>
+    <button data-ref="reset" type="button" class="ex-btn">Reset all</button>
+  </div>
+  <p class="ex-meta" data-ref="summary">Adults 2 · Kids 1 · Infants 0</p>
+</div>
+</live-example>
+<h2>The reusable child</h2>
+<p>The same <code>ex-stepper</code> module serves all three rows. Its limits come from <code>data-min</code> and <code>data-max</code>, and its name from <code>data-name</code>, so the parent can tell the changes apart.</p>
+<code-block src="components/ex-stepper.js"></code-block>
+<h2>How it works</h2>
+<ul>
+  <li>Each row is an independent instance with its own state. Nothing is shared between them.</li>
+  <li>The child returns <code>{ emit: 'stepper:change', detail }</code>. The event bubbles to the parent, whose <code>'stepper:change'</code> key picks it up.</li>
+  <li>The parent addresses children by ref: <code>{ send: 'kids', event: 'reset' }</code> reaches only the stepper on <code>data-ref="kids"</code>.</li>
+  <li>A child at its minimum returns the same state, so it emits nothing and the parent does no work.</li>
+</ul>

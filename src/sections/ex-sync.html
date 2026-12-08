@@ -1,0 +1,43 @@
+<p class="shows"><span>store</span><span>siblings</span><span>derived views</span></p>
+<p>Two components with no common parent can still stay in step. The filter chips dispatch to a <code>filters</code> store; the results list reads it. Neither knows the other exists, and a third component could read the same store tomorrow without touching either.</p>
+<live-example name="ex-chips">
+<div class="ex-col">
+  <div data-c="ex-chips" class="ex-card">
+    <div class="ex-row">
+      <div class="ex-seg" data-ref="chips" role="group" aria-label="Filter by tag">
+        <button type="button" data-ref="chip" data-key="hot" aria-pressed="false">hot</button>
+        <button type="button" data-ref="chip" data-key="cold" aria-pressed="false">cold</button>
+        <button type="button" data-ref="chip" data-key="coffee" aria-pressed="false">coffee</button>
+        <button type="button" data-ref="chip" data-key="tea" aria-pressed="false">tea</button>
+        <button type="button" data-ref="chip" data-key="milk" aria-pressed="false">milk</button>
+      </div>
+      <button data-ref="clear" type="button" class="ex-btn ghost" disabled>Clear</button>
+    </div>
+  </div>
+  <div data-c="ex-results" class="ex-card">
+    <ul class="ex-list" data-ref="items">
+      <li data-key="espresso" data-tags="hot coffee"><span data-ref="name">Espresso</span><small data-ref="tags">hot · coffee</small></li>
+      <li data-key="flat-white" data-tags="hot coffee milk"><span data-ref="name">Flat white</span><small data-ref="tags">hot · coffee · milk</small></li>
+      <li data-key="cold-brew" data-tags="cold coffee"><span data-ref="name">Cold brew</span><small data-ref="tags">cold · coffee</small></li>
+      <li data-key="matcha" data-tags="hot tea milk"><span data-ref="name">Matcha latte</span><small data-ref="tags">hot · tea · milk</small></li>
+      <li data-key="chai" data-tags="hot tea milk"><span data-ref="name">Chai</span><small data-ref="tags">hot · tea · milk</small></li>
+      <li data-key="iced-tea" data-tags="cold tea"><span data-ref="name">Iced tea</span><small data-ref="tags">cold · tea</small></li>
+      <li data-key="lemonade" data-tags="cold"><span data-ref="name">Lemonade</span><small data-ref="tags">cold</small></li>
+    </ul>
+    <p class="ex-empty" data-ref="empty" hidden>No drink has all of those tags.</p>
+    <p class="ex-meta" data-ref="count">7 of 7</p>
+    <template data-template="drink"><li><span data-ref="name"></span><small data-ref="tags"></small></li></template>
+  </div>
+</div>
+</live-example>
+<h2>The other half</h2>
+<code-block src="components/ex-results.js"></code-block>
+<code-block src="stores/ex-filters.js"></code-block>
+<h2>How it works</h2>
+<ul>
+  <li><code>ex-chips</code> returns <code>{ dispatch: 'filters/toggle', detail }</code>. The part before the slash names the store.</li>
+  <li>The store's reducer is the only place that changes the active tags.</li>
+  <li><code>ex-results</code> lists the store in <code>uses</code> and reads <code>filters.active</code> in its views. The read is tracked, so these views re-run only when the active tags change.</li>
+  <li>Each component's own state stays private: results keeps its drinks, chips keeps nothing.</li>
+</ul>
+<div class="callout note"><p><strong>Parent or store?</strong> If the components already share a parent, let the parent relay with <code>send</code> and skip the store, as in the <a href="ex-tally.html">tally</a>. Reach for a store when they are scattered, or when more than two need the same data.</p></div>
