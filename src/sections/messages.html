@@ -9,6 +9,160 @@
   </tbody>
 </table></div>
 
+<figure class="msg-diagram">
+  <div class="msg-scroll">
+    <svg viewBox="0 0 720 260" role="img" aria-label="A reducer returns messages. emit goes to ancestors, send goes to one child, dispatch goes to a store.">
+      <defs><marker id="m-all" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z"/></marker></defs>
+      <rect class="chip pure" x="16" y="82" width="230" height="96" rx="10"/>
+      <text class="t b" x="32" y="112">reducer</text>
+      <text class="t dim" x="32" y="136">returns</text>
+      <text class="t" x="32" y="156">[nextState, ...messages]</text>
+      <path class="wire" marker-end="url(#m-all)" d="M246 130H320V48H398"/>
+      <path class="wire" marker-end="url(#m-all)" d="M246 130H398"/>
+      <path class="wire" marker-end="url(#m-all)" d="M320 130V212H398"/>
+      <path class="comet" pathLength="100" d="M246 130H320V48H398"/>
+      <path class="comet d2" pathLength="100" d="M246 130H398"/>
+      <path class="comet d3" pathLength="100" d="M246 130H320V212H398"/>
+      <rect class="chip" x="400" y="16" width="304" height="64" rx="10"/>
+      <text class="t b" x="416" y="42">{ emit }</text>
+      <text class="t dim" x="416" y="64">up to ancestor scopes</text>
+      <rect class="chip" x="400" y="98" width="304" height="64" rx="10"/>
+      <text class="t b" x="416" y="124">{ send }</text>
+      <text class="t dim" x="416" y="146">down to one child, by ref</text>
+      <rect class="chip" x="400" y="180" width="304" height="64" rx="10"/>
+      <text class="t b" x="416" y="206">{ dispatch }</text>
+      <text class="t dim" x="416" y="228">across to a store, by name</text>
+    </svg>
+  </div>
+  <figcaption>Every route starts in a reducer, and every message is delivered after the new state is committed.</figcaption>
+</figure>
+
+<h2>emit: child to ancestors</h2>
+<p><code>emit</code> is how a component announces something without knowing who listens. The event bubbles up through the DOM, so every ancestor scope with a matching key can react. Nothing else hears it.</p>
+<figure class="msg-diagram">
+  <div class="msg-scroll">
+    <svg viewBox="0 0 760 400" role="img" aria-label="counter A emits counter:change. It bubbles up through product-card, section and page. product-card and page receive it, section passes it on. counter B, other-card, sidebar and label never see it.">
+      <defs><marker id="m-emit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z"/></marker></defs>
+      <g class="tree">
+        <path d="M400 62V79H300V96"/><path d="M400 62V79H660V96"/>
+        <path d="M300 142V159H190V176"/><path d="M300 142V159H410V176"/>
+        <path d="M190 222V239H110V256"/><path d="M190 222V239H270V256"/>
+        <path d="M110 302V336"/>
+      </g>
+      <path class="wire" marker-end="url(#m-emit)" d="M110 256V239H190V224"/>
+      <path class="wire" marker-end="url(#m-emit)" d="M190 176V159H300V144"/>
+      <path class="wire" marker-end="url(#m-emit)" d="M300 96V79H400V64"/>
+      <path class="comet" pathLength="100" d="M110 256V239H190V224"/>
+      <path class="comet d2" pathLength="100" d="M190 176V159H300V144"/>
+      <path class="comet d3" pathLength="100" d="M300 96V79H400V64"/>
+      <g class="node"><rect class="chip hot" x="325" y="16" width="150" height="46" rx="8"/><text class="t b" x="339" y="35">page</text><text class="t sub" x="339" y="52">receives</text></g>
+      <g class="node"><rect class="chip pass" x="225" y="96" width="150" height="46" rx="8"/><text class="t b" x="239" y="115">section</text><text class="t sub" x="239" y="132">no key: passes on</text></g>
+      <g class="node no"><rect class="chip" x="585" y="96" width="150" height="46" rx="8"/><text class="t b" x="599" y="115">sidebar</text><text class="t sub" x="599" y="132">not an ancestor</text></g>
+      <g class="node"><rect class="chip hot" x="115" y="176" width="150" height="46" rx="8"/><text class="t b" x="129" y="195">product-card</text><text class="t sub" x="129" y="212">receives</text></g>
+      <g class="node no"><rect class="chip" x="335" y="176" width="150" height="46" rx="8"/><text class="t b" x="349" y="195">other-card</text><text class="t sub" x="349" y="212">sibling of parent</text></g>
+      <g class="node"><rect class="chip pure" x="35" y="256" width="150" height="46" rx="8"/><text class="t b" x="49" y="275">counter A</text><text class="t sub" x="49" y="292">emits</text></g>
+      <g class="node no"><rect class="chip" x="195" y="256" width="150" height="46" rx="8"/><text class="t b" x="209" y="275">counter B</text><text class="t sub" x="209" y="292">sibling</text></g>
+      <g class="node no"><rect class="chip" x="35" y="336" width="150" height="46" rx="8"/><text class="t b" x="49" y="355">label</text><text class="t sub" x="49" y="372">descendant</text></g>
+      <g class="legend">
+        <rect class="chip hot" x="520" y="186" width="18" height="14" rx="4"/><text class="t" x="548" y="198">receives the event</text>
+        <rect class="chip pass" x="520" y="214" width="18" height="14" rx="4"/><text class="t" x="548" y="226">bubbles past, no reducer</text>
+        <rect class="chip no" x="520" y="242" width="18" height="14" rx="4"/><text class="t" x="548" y="254">never sees it</text>
+        <rect class="chip pure" x="520" y="270" width="18" height="14" rx="4"/><text class="t" x="548" y="282">the emitter</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>
+    <ol>
+      <li>Counter A's reducer returns <code>{ emit: 'counter:change', detail }</code>.</li>
+      <li>A <code>CustomEvent</code> bubbles from its root through every ancestor: product-card, section, page.</li>
+      <li>Each ancestor with a matching key in <code>on</code> runs its reducer, and the event does not stop at the first one. Here that is product-card and page. The section has no such key, so the event passes through it.</li>
+      <li>Never reached: siblings (counter B, other-card), the emitter's own descendants (label) and unrelated branches (sidebar). An event only travels up.</li>
+    </ol>
+  </figcaption>
+</figure>
+
+<h2>send: parent to child</h2>
+<p><code>send</code> goes the other way and is aimed. The parent names a ref, and only the scope on that element receives the event. It does not go further down on its own.</p>
+<figure class="msg-diagram">
+  <div class="msg-scroll">
+    <svg viewBox="0 0 760 330" role="img" aria-label="product-card sends reset to its child on ref qty. gallery and reviews, the child's own child hint, the grandchild stars, the sibling cart and the ancestor page never receive it.">
+      <defs><marker id="m-send" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z"/></marker></defs>
+      <g class="tree">
+        <path d="M380 62V96"/><path d="M380 62V79H650V96"/>
+        <path d="M380 142V159H160V176"/><path d="M380 142V176"/><path d="M380 142V159H600V176"/>
+        <path d="M160 222V256"/><path d="M600 222V256"/>
+      </g>
+      <path class="wire" marker-end="url(#m-send)" d="M380 142V159H160V174"/>
+      <path class="comet" pathLength="100" d="M380 142V159H160V174"/>
+      <g class="node no"><rect class="chip" x="305" y="16" width="150" height="46" rx="8"/><text class="t b" x="319" y="35">page</text><text class="t sub" x="319" y="52">never goes up</text></g>
+      <g class="node"><rect class="chip pure" x="305" y="96" width="150" height="46" rx="8"/><text class="t b" x="319" y="115">product-card</text><text class="t sub" x="319" y="132">sends reset to qty</text></g>
+      <g class="node no"><rect class="chip" x="575" y="96" width="150" height="46" rx="8"/><text class="t b" x="589" y="115">cart</text><text class="t sub" x="589" y="132">sibling of parent</text></g>
+      <g class="node"><rect class="chip hot" x="85" y="176" width="150" height="46" rx="8"/><text class="t b" x="99" y="195">ref qty</text><text class="t sub" x="99" y="212">receives reset</text></g>
+      <g class="node no"><rect class="chip" x="305" y="176" width="150" height="46" rx="8"/><text class="t b" x="319" y="195">ref gallery</text><text class="t sub" x="319" y="212">other ref</text></g>
+      <g class="node no"><rect class="chip" x="525" y="176" width="150" height="46" rx="8"/><text class="t b" x="539" y="195">ref reviews</text><text class="t sub" x="539" y="212">other ref</text></g>
+      <g class="node no"><rect class="chip" x="85" y="256" width="150" height="46" rx="8"/><text class="t b" x="99" y="275">hint</text><text class="t sub" x="99" y="292">inside qty: no</text></g>
+      <g class="node no"><rect class="chip" x="525" y="256" width="150" height="46" rx="8"/><text class="t b" x="539" y="275">stars</text><text class="t sub" x="539" y="292">grandchild: no</text></g>
+      <text class="t sub" x="176" y="244">qty must forward it itself</text>
+      <g class="legend">
+        <rect class="chip hot" x="290" y="262" width="18" height="14" rx="4"/><text class="t" x="318" y="274">receives the event</text>
+        <rect class="chip no" x="290" y="286" width="18" height="14" rx="4"/><text class="t" x="318" y="298">never sees it</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>
+    <ol>
+      <li>The parent returns <code>{ send: 'qty', event: 'reset', detail }</code>.</li>
+      <li>GlyphJs looks <code>qty</code> up among the parent's own refs. It must be a <code>data-ref</code> on a direct child that has <code>data-c</code>, and its module is loaded first if needed. If two elements share the ref, the first wins.</li>
+      <li>Only that child gets <code>reset</code>, as an ordinary event. Its other siblings (gallery, reviews), the parent's sibling (cart) and every ancestor (page) never see it.</li>
+      <li>It does not drill down. Refs inside a child belong to the child, so the parent cannot reach hint or stars. If qty should wake hint, qty's own reducer returns <code>{ send: 'hint', event: 'reset' }</code>.</li>
+    </ol>
+  </figcaption>
+</figure>
+
+<h2>dispatch: component to store</h2>
+<p><code>dispatch</code> addresses a store by name. The store's reducer updates shared state, and every component that lists the store in <code>uses</code> re-runs the views that read it. Components that do not use the store are not touched.</p>
+<figure class="msg-diagram">
+  <div class="msg-scroll">
+    <svg viewBox="0 0 720 320" role="img" aria-label="product-card dispatches cart/item-added to the cart store. The store updates and the cart-badge and cart-summary views that read it re-run. faq-panel does not use the store and is unaffected.">
+      <defs><marker id="m-dispatch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z"/></marker></defs>
+      <rect class="box" x="16" y="96" width="296" height="128" rx="14"/>
+      <text class="label" x="36" y="124">product-card</text>
+      <rect class="chip pure" x="28" y="140" width="272" height="68" rx="8"/>
+      <text class="t dim" x="42" y="162">reducer returns</text>
+      <text class="t" x="42" y="184">{ dispatch: 'cart/item-added' }</text>
+      <rect class="box" x="342" y="104" width="172" height="112" rx="14"/>
+      <text class="label" x="358" y="130">store · cart</text>
+      <rect class="chip hot" x="354" y="146" width="148" height="56" rx="8"/>
+      <text class="t" x="366" y="169">on['item-added']</text>
+      <text class="t dim" x="366" y="189">→ next state</text>
+      <rect class="box" x="544" y="24" width="160" height="116" rx="14"/>
+      <text class="label" x="560" y="50">cart-badge</text>
+      <rect class="chip" x="556" y="66" width="136" height="60" rx="8"/>
+      <text class="t" x="566" y="88">uses: [cart]</text>
+      <text class="t dim" x="566" y="108">view re-runs</text>
+      <rect class="box" x="544" y="180" width="160" height="116" rx="14"/>
+      <text class="label" x="560" y="206">cart-summary</text>
+      <rect class="chip" x="556" y="222" width="136" height="60" rx="8"/>
+      <text class="t" x="566" y="244">uses: [cart]</text>
+      <text class="t dim" x="566" y="264">view re-runs</text>
+      <g class="node no"><rect class="chip" x="342" y="240" width="172" height="52" rx="8"/><text class="t b" x="356" y="262">faq-panel</text><text class="t sub" x="356" y="280">no uses: never notified</text></g>
+      <path class="wire" marker-end="url(#m-dispatch)" d="M300 174H352"/>
+      <path class="wire" marker-end="url(#m-dispatch)" d="M514 160H528V96H554"/>
+      <path class="wire" marker-end="url(#m-dispatch)" d="M514 160H528V252H554"/>
+      <path class="comet" pathLength="100" d="M300 174H352"/>
+      <path class="comet d2" pathLength="100" d="M514 160H528V96H554"/>
+      <path class="comet d3" pathLength="100" d="M514 160H528V252H554"/>
+    </svg>
+  </div>
+  <figcaption>
+    <ol>
+      <li>The component returns <code>{ dispatch: 'cart/item-added', detail }</code>. The part before the slash names the store.</li>
+      <li>The store's reducer for <code>item-added</code> produces the next store state.</li>
+      <li>Components with <code>uses: [cart]</code> re-run only the views whose store reads changed. A component that does not list the store, like faq-panel, never hears about it, wherever it sits on the page.</li>
+    </ol>
+  </figcaption>
+</figure>
+
 <h2>All three together</h2>
 <code-block file="components/product-card.js">
 export const on = {

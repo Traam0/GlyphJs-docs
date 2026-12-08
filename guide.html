@@ -7,17 +7,17 @@
 <meta name="description" content="Learn GlyphJs step by step: components that adopt server-rendered HTML, pure reducers and views, side effects in tasks, stores, middleware and testing.">
 <meta name="color-scheme" content="dark light">
 <title>GlyphJs Guide: components, events, tasks and stores</title>
-<link rel="canonical" href="https://glyphjs.vercel.app/guide.html">
+<link rel="canonical" href="https://glyphjs.vercel.app/guide">
 <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="GlyphJs">
 <meta property="og:title" content="GlyphJs Guide: components, events, tasks and stores">
 <meta property="og:description" content="Learn GlyphJs step by step: components that adopt server-rendered HTML, pure reducers and views, side effects in tasks, stores, middleware and testing.">
-<meta property="og:url" content="https://glyphjs.vercel.app/guide.html">
+<meta property="og:url" content="https://glyphjs.vercel.app/guide">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Guide","description":"Learn GlyphJs step by step: components that adopt server-rendered HTML, pure reducers and views, side effects in tasks, stores, middleware and testing.","isPartOf":{"@type":"WebSite","name":"GlyphJs","description":"Behavior for server-rendered HTML","url":"https://glyphjs.vercel.app/"},"url":"https://glyphjs.vercel.app/guide.html","about":{"@type":"SoftwareSourceCode","name":"GlyphJs","programmingLanguage":"JavaScript"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GlyphJs","item":"https://glyphjs.vercel.app/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://glyphjs.vercel.app/guide.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Guide","description":"Learn GlyphJs step by step: components that adopt server-rendered HTML, pure reducers and views, side effects in tasks, stores, middleware and testing.","isPartOf":{"@type":"WebSite","name":"GlyphJs","description":"Behavior for server-rendered HTML","url":"https://glyphjs.vercel.app/"},"url":"https://glyphjs.vercel.app/guide","about":{"@type":"SoftwareSourceCode","name":"GlyphJs","programmingLanguage":"JavaScript"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GlyphJs","item":"https://glyphjs.vercel.app/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://glyphjs.vercel.app/guide"}]}</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="docs.css">
 <script type="module" src="main.js"></script>
@@ -29,16 +29,16 @@
 <script src="boot.js"></script>
 <div class="backdrop" aria-hidden="true"></div>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="GlyphJs home"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg><span class="wordmark">GlyphJs</span></a>
+  <a class="brand" href="/" aria-label="GlyphJs home"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg><span class="wordmark">GlyphJs</span></a>
   <span class="version">v0.1.0 · prototype</span>
   <nav class="top-links" aria-label="Site">
-    <a href="guide.html" aria-current="page">Guide</a>
-    <a href="examples.html">Examples</a>
-    <a href="reference.html">Reference</a>
-    <a href="why.html">Why<span class="nav-extra"> GlyphJs</span></a>
+    <a href="/guide" aria-current="page">Guide</a>
+    <a href="/examples">Examples</a>
+    <a href="/reference">Reference</a>
+    <a href="/why">Why<span class="nav-extra"> GlyphJs</span></a>
   </nav>
   <button class="theme-toggle" data-ref="toggle" type="button" aria-label="Theme">
-    <span class="theme-icon" aria-hidden="true"><i></i></span>
+    <span class="theme-icon" aria-hidden="true"><svg class="icon icon-theme-auto" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg class="icon icon-theme-light" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.64 5.64l1.27 1.27M17.09 17.09l1.27 1.27M5.64 18.36l1.27-1.27M17.09 6.91l1.27-1.27"/></svg><svg class="icon icon-theme-dark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7z"/></svg></span>
     <span class="theme-label"><span class="l-auto">Auto</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
   </button>
 </header>
@@ -166,7 +166,7 @@
 <span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
 </figure>
 
-<div class="callout tip"><p><strong>See it all together.</strong> Run <code>npm run serve</code> and open the <a href="examples.html">live examples</a> for counters, forms, requests and component lifecycles.</p></div>
+<div class="callout tip"><p><strong>See it all together.</strong> Run <code>npm run serve</code> and open the <a href="/examples">live examples</a> for counters, forms, requests and component lifecycles.</p></div>
 
 <h3 id="quick-start-next"><a class="anchor" href="#quick-start-next" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Next</h3>
 <p>Read <a href="#model">the model</a> for the big picture, or jump to <a href="#components">Components</a>.</p>
@@ -390,7 +390,7 @@
   mount: <span class="tok-kw">async</span> <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">,</span> io<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> io.<span class="tok-fn">emit</span><span class="tok-pun">(</span><span class="tok-str">'loaded'</span><span class="tok-pun">,</span> <span class="tok-kw">await</span> <span class="tok-pun">(</span><span class="tok-kw">await</span> io.<span class="tok-fn">fetch</span><span class="tok-pun">(</span>s.url<span class="tok-pun">)</span><span class="tok-pun">)</span>.<span class="tok-fn">json</span><span class="tok-pun">(</span><span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
 <span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
 </figure>
-<div class="callout tip"><p><strong>Live versions</strong> of each pattern are on the examples page: <a href="examples.html#ex-filter">initial data &amp; filtering</a> and <a href="examples.html#ex-loader">loading after mount</a>.</p></div>
+<div class="callout tip"><p><strong>Live versions</strong> of each pattern are on the examples page: <a href="/examples#ex-filter">initial data &amp; filtering</a> and <a href="/examples#ex-loader">loading after mount</a>.</p></div>
 
 <h3 id="initial-data-restored-state"><a class="anchor" href="#initial-data-restored-state" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Restored state</h3>
 <p>With <a href="#persistence"><code>persist</code></a>, saved fields are merged over <code>init</code>'s result before the first render (for synchronous backends), and pass through your middleware first.</p>
@@ -429,7 +429,7 @@
 </figure>
 
 <h3 id="events-snapshots-not-dom-events"><a class="anchor" href="#events-snapshots-not-dom-events" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Snapshots, not DOM events</h3>
-<p>Reducers receive a frozen <a href="reference.html#api-snapshot">event snapshot</a>: <code>type</code>, <code>value</code>, <code>checked</code>, <code>key</code>, <code>itemKey</code>, <code>form</code> and a few more. They can't reach the DOM through it, and they can't call <code>preventDefault</code>.</p>
+<p>Reducers receive a frozen <a href="/reference#api-snapshot">event snapshot</a>: <code>type</code>, <code>value</code>, <code>checked</code>, <code>key</code>, <code>itemKey</code>, <code>form</code> and a few more. They can't reach the DOM through it, and they can't call <code>preventDefault</code>.</p>
 
 <h3 id="events-preventing-defaults"><a class="anchor" href="#events-preventing-defaults" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Preventing defaults</h3>
 <p>Declare the keys or event types whose default should be prevented:</p>
@@ -462,7 +462,7 @@
 <p>The same proxy records which paths a view reads, which is how <a href="#views">views</a> re-run precisely. After a component unmounts, reading its state throws too, so forgotten async work fails visibly.</p>
 
 <h3 id="state-helpers"><a class="anchor" href="#state-helpers" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Helpers</h3>
-<p>Spread syntax covers most cases. For deeper paths, the <a href="reference.html#api-helpers">helpers</a> return a new object, or the same one when nothing changed:</p>
+<p>Spread syntax covers most cases. For deeper paths, the <a href="/reference#api-helpers">helpers</a> return a new object, or the same one when nothing changed:</p>
 <figure data-c="code" class="code ">
 <figcaption><span class="file">js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
 <pre data-ref="src"><code class="lang-js"><span class="tok-kw">import</span> <span class="tok-pun">{</span> set<span class="tok-pun">,</span> update<span class="tok-pun">,</span> merge<span class="tok-pun">,</span> push<span class="tok-pun">,</span> remove<span class="tok-pun">,</span> toggle <span class="tok-pun">}</span> <span class="tok-kw">from</span> <span class="tok-str">'./glyph/index.js'</span><span class="tok-pun">;</span>
@@ -486,7 +486,7 @@
 <p class="lead">A view describes what one element should show. GlyphJs knows what each view reads and re-runs only those that need it.</p>
 </header>
 <h3 id="views-patches"><a class="anchor" href="#views-patches" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Patches</h3>
-<p>A view is keyed by ref name and returns a <a href="reference.html#api-patch">patch</a>: a small object that says what that element should show. GlyphJs compares it with the last patch for that ref and writes only the difference.</p>
+<p>A view is keyed by ref name and returns a <a href="/reference#api-patch">patch</a>: a small object that says what that element should show. GlyphJs compares it with the last patch for that ref and writes only the difference.</p>
 <figure data-c="code" class="code ">
 <figcaption><span class="file">components/price-calculator.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
 <pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
@@ -598,6 +598,160 @@
     <tr><td><code>{ dispatch: 'cart/item-added', detail }</code></td><td>Delivers to the store <code>cart</code></td></tr>
   </tbody>
 </table></div>
+
+<figure class="msg-diagram">
+  <div class="msg-scroll">
+    <svg viewBox="0 0 720 260" role="img" aria-label="A reducer returns messages. emit goes to ancestors, send goes to one child, dispatch goes to a store.">
+      <defs><marker id="m-all" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z"/></marker></defs>
+      <rect class="chip pure" x="16" y="82" width="230" height="96" rx="10"/>
+      <text class="t b" x="32" y="112">reducer</text>
+      <text class="t dim" x="32" y="136">returns</text>
+      <text class="t" x="32" y="156">[nextState, ...messages]</text>
+      <path class="wire" marker-end="url(#m-all)" d="M246 130H320V48H398"/>
+      <path class="wire" marker-end="url(#m-all)" d="M246 130H398"/>
+      <path class="wire" marker-end="url(#m-all)" d="M320 130V212H398"/>
+      <path class="comet" pathLength="100" d="M246 130H320V48H398"/>
+      <path class="comet d2" pathLength="100" d="M246 130H398"/>
+      <path class="comet d3" pathLength="100" d="M246 130H320V212H398"/>
+      <rect class="chip" x="400" y="16" width="304" height="64" rx="10"/>
+      <text class="t b" x="416" y="42">{ emit }</text>
+      <text class="t dim" x="416" y="64">up to ancestor scopes</text>
+      <rect class="chip" x="400" y="98" width="304" height="64" rx="10"/>
+      <text class="t b" x="416" y="124">{ send }</text>
+      <text class="t dim" x="416" y="146">down to one child, by ref</text>
+      <rect class="chip" x="400" y="180" width="304" height="64" rx="10"/>
+      <text class="t b" x="416" y="206">{ dispatch }</text>
+      <text class="t dim" x="416" y="228">across to a store, by name</text>
+    </svg>
+  </div>
+  <figcaption>Every route starts in a reducer, and every message is delivered after the new state is committed.</figcaption>
+</figure>
+
+<h3 id="messages-emit-child-to-ancestors"><a class="anchor" href="#messages-emit-child-to-ancestors" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>emit: child to ancestors</h3>
+<p><code>emit</code> is how a component announces something without knowing who listens. The event bubbles up through the DOM, so every ancestor scope with a matching key can react. Nothing else hears it.</p>
+<figure class="msg-diagram">
+  <div class="msg-scroll">
+    <svg viewBox="0 0 760 400" role="img" aria-label="counter A emits counter:change. It bubbles up through product-card, section and page. product-card and page receive it, section passes it on. counter B, other-card, sidebar and label never see it.">
+      <defs><marker id="m-emit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z"/></marker></defs>
+      <g class="tree">
+        <path d="M400 62V79H300V96"/><path d="M400 62V79H660V96"/>
+        <path d="M300 142V159H190V176"/><path d="M300 142V159H410V176"/>
+        <path d="M190 222V239H110V256"/><path d="M190 222V239H270V256"/>
+        <path d="M110 302V336"/>
+      </g>
+      <path class="wire" marker-end="url(#m-emit)" d="M110 256V239H190V224"/>
+      <path class="wire" marker-end="url(#m-emit)" d="M190 176V159H300V144"/>
+      <path class="wire" marker-end="url(#m-emit)" d="M300 96V79H400V64"/>
+      <path class="comet" pathLength="100" d="M110 256V239H190V224"/>
+      <path class="comet d2" pathLength="100" d="M190 176V159H300V144"/>
+      <path class="comet d3" pathLength="100" d="M300 96V79H400V64"/>
+      <g class="node"><rect class="chip hot" x="325" y="16" width="150" height="46" rx="8"/><text class="t b" x="339" y="35">page</text><text class="t sub" x="339" y="52">receives</text></g>
+      <g class="node"><rect class="chip pass" x="225" y="96" width="150" height="46" rx="8"/><text class="t b" x="239" y="115">section</text><text class="t sub" x="239" y="132">no key: passes on</text></g>
+      <g class="node no"><rect class="chip" x="585" y="96" width="150" height="46" rx="8"/><text class="t b" x="599" y="115">sidebar</text><text class="t sub" x="599" y="132">not an ancestor</text></g>
+      <g class="node"><rect class="chip hot" x="115" y="176" width="150" height="46" rx="8"/><text class="t b" x="129" y="195">product-card</text><text class="t sub" x="129" y="212">receives</text></g>
+      <g class="node no"><rect class="chip" x="335" y="176" width="150" height="46" rx="8"/><text class="t b" x="349" y="195">other-card</text><text class="t sub" x="349" y="212">sibling of parent</text></g>
+      <g class="node"><rect class="chip pure" x="35" y="256" width="150" height="46" rx="8"/><text class="t b" x="49" y="275">counter A</text><text class="t sub" x="49" y="292">emits</text></g>
+      <g class="node no"><rect class="chip" x="195" y="256" width="150" height="46" rx="8"/><text class="t b" x="209" y="275">counter B</text><text class="t sub" x="209" y="292">sibling</text></g>
+      <g class="node no"><rect class="chip" x="35" y="336" width="150" height="46" rx="8"/><text class="t b" x="49" y="355">label</text><text class="t sub" x="49" y="372">descendant</text></g>
+      <g class="legend">
+        <rect class="chip hot" x="520" y="186" width="18" height="14" rx="4"/><text class="t" x="548" y="198">receives the event</text>
+        <rect class="chip pass" x="520" y="214" width="18" height="14" rx="4"/><text class="t" x="548" y="226">bubbles past, no reducer</text>
+        <rect class="chip no" x="520" y="242" width="18" height="14" rx="4"/><text class="t" x="548" y="254">never sees it</text>
+        <rect class="chip pure" x="520" y="270" width="18" height="14" rx="4"/><text class="t" x="548" y="282">the emitter</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>
+    <ol>
+      <li>Counter A's reducer returns <code>{ emit: 'counter:change', detail }</code>.</li>
+      <li>A <code>CustomEvent</code> bubbles from its root through every ancestor: product-card, section, page.</li>
+      <li>Each ancestor with a matching key in <code>on</code> runs its reducer, and the event does not stop at the first one. Here that is product-card and page. The section has no such key, so the event passes through it.</li>
+      <li>Never reached: siblings (counter B, other-card), the emitter's own descendants (label) and unrelated branches (sidebar). An event only travels up.</li>
+    </ol>
+  </figcaption>
+</figure>
+
+<h3 id="messages-send-parent-to-child"><a class="anchor" href="#messages-send-parent-to-child" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>send: parent to child</h3>
+<p><code>send</code> goes the other way and is aimed. The parent names a ref, and only the scope on that element receives the event. It does not go further down on its own.</p>
+<figure class="msg-diagram">
+  <div class="msg-scroll">
+    <svg viewBox="0 0 760 330" role="img" aria-label="product-card sends reset to its child on ref qty. gallery and reviews, the child's own child hint, the grandchild stars, the sibling cart and the ancestor page never receive it.">
+      <defs><marker id="m-send" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z"/></marker></defs>
+      <g class="tree">
+        <path d="M380 62V96"/><path d="M380 62V79H650V96"/>
+        <path d="M380 142V159H160V176"/><path d="M380 142V176"/><path d="M380 142V159H600V176"/>
+        <path d="M160 222V256"/><path d="M600 222V256"/>
+      </g>
+      <path class="wire" marker-end="url(#m-send)" d="M380 142V159H160V174"/>
+      <path class="comet" pathLength="100" d="M380 142V159H160V174"/>
+      <g class="node no"><rect class="chip" x="305" y="16" width="150" height="46" rx="8"/><text class="t b" x="319" y="35">page</text><text class="t sub" x="319" y="52">never goes up</text></g>
+      <g class="node"><rect class="chip pure" x="305" y="96" width="150" height="46" rx="8"/><text class="t b" x="319" y="115">product-card</text><text class="t sub" x="319" y="132">sends reset to qty</text></g>
+      <g class="node no"><rect class="chip" x="575" y="96" width="150" height="46" rx="8"/><text class="t b" x="589" y="115">cart</text><text class="t sub" x="589" y="132">sibling of parent</text></g>
+      <g class="node"><rect class="chip hot" x="85" y="176" width="150" height="46" rx="8"/><text class="t b" x="99" y="195">ref qty</text><text class="t sub" x="99" y="212">receives reset</text></g>
+      <g class="node no"><rect class="chip" x="305" y="176" width="150" height="46" rx="8"/><text class="t b" x="319" y="195">ref gallery</text><text class="t sub" x="319" y="212">other ref</text></g>
+      <g class="node no"><rect class="chip" x="525" y="176" width="150" height="46" rx="8"/><text class="t b" x="539" y="195">ref reviews</text><text class="t sub" x="539" y="212">other ref</text></g>
+      <g class="node no"><rect class="chip" x="85" y="256" width="150" height="46" rx="8"/><text class="t b" x="99" y="275">hint</text><text class="t sub" x="99" y="292">inside qty: no</text></g>
+      <g class="node no"><rect class="chip" x="525" y="256" width="150" height="46" rx="8"/><text class="t b" x="539" y="275">stars</text><text class="t sub" x="539" y="292">grandchild: no</text></g>
+      <text class="t sub" x="176" y="244">qty must forward it itself</text>
+      <g class="legend">
+        <rect class="chip hot" x="290" y="262" width="18" height="14" rx="4"/><text class="t" x="318" y="274">receives the event</text>
+        <rect class="chip no" x="290" y="286" width="18" height="14" rx="4"/><text class="t" x="318" y="298">never sees it</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>
+    <ol>
+      <li>The parent returns <code>{ send: 'qty', event: 'reset', detail }</code>.</li>
+      <li>GlyphJs looks <code>qty</code> up among the parent's own refs. It must be a <code>data-ref</code> on a direct child that has <code>data-c</code>, and its module is loaded first if needed. If two elements share the ref, the first wins.</li>
+      <li>Only that child gets <code>reset</code>, as an ordinary event. Its other siblings (gallery, reviews), the parent's sibling (cart) and every ancestor (page) never see it.</li>
+      <li>It does not drill down. Refs inside a child belong to the child, so the parent cannot reach hint or stars. If qty should wake hint, qty's own reducer returns <code>{ send: 'hint', event: 'reset' }</code>.</li>
+    </ol>
+  </figcaption>
+</figure>
+
+<h3 id="messages-dispatch-component-to-store"><a class="anchor" href="#messages-dispatch-component-to-store" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>dispatch: component to store</h3>
+<p><code>dispatch</code> addresses a store by name. The store's reducer updates shared state, and every component that lists the store in <code>uses</code> re-runs the views that read it. Components that do not use the store are not touched.</p>
+<figure class="msg-diagram">
+  <div class="msg-scroll">
+    <svg viewBox="0 0 720 320" role="img" aria-label="product-card dispatches cart/item-added to the cart store. The store updates and the cart-badge and cart-summary views that read it re-run. faq-panel does not use the store and is unaffected.">
+      <defs><marker id="m-dispatch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z"/></marker></defs>
+      <rect class="box" x="16" y="96" width="296" height="128" rx="14"/>
+      <text class="label" x="36" y="124">product-card</text>
+      <rect class="chip pure" x="28" y="140" width="272" height="68" rx="8"/>
+      <text class="t dim" x="42" y="162">reducer returns</text>
+      <text class="t" x="42" y="184">{ dispatch: 'cart/item-added' }</text>
+      <rect class="box" x="342" y="104" width="172" height="112" rx="14"/>
+      <text class="label" x="358" y="130">store · cart</text>
+      <rect class="chip hot" x="354" y="146" width="148" height="56" rx="8"/>
+      <text class="t" x="366" y="169">on['item-added']</text>
+      <text class="t dim" x="366" y="189">→ next state</text>
+      <rect class="box" x="544" y="24" width="160" height="116" rx="14"/>
+      <text class="label" x="560" y="50">cart-badge</text>
+      <rect class="chip" x="556" y="66" width="136" height="60" rx="8"/>
+      <text class="t" x="566" y="88">uses: [cart]</text>
+      <text class="t dim" x="566" y="108">view re-runs</text>
+      <rect class="box" x="544" y="180" width="160" height="116" rx="14"/>
+      <text class="label" x="560" y="206">cart-summary</text>
+      <rect class="chip" x="556" y="222" width="136" height="60" rx="8"/>
+      <text class="t" x="566" y="244">uses: [cart]</text>
+      <text class="t dim" x="566" y="264">view re-runs</text>
+      <g class="node no"><rect class="chip" x="342" y="240" width="172" height="52" rx="8"/><text class="t b" x="356" y="262">faq-panel</text><text class="t sub" x="356" y="280">no uses: never notified</text></g>
+      <path class="wire" marker-end="url(#m-dispatch)" d="M300 174H352"/>
+      <path class="wire" marker-end="url(#m-dispatch)" d="M514 160H528V96H554"/>
+      <path class="wire" marker-end="url(#m-dispatch)" d="M514 160H528V252H554"/>
+      <path class="comet" pathLength="100" d="M300 174H352"/>
+      <path class="comet d2" pathLength="100" d="M514 160H528V96H554"/>
+      <path class="comet d3" pathLength="100" d="M514 160H528V252H554"/>
+    </svg>
+  </div>
+  <figcaption>
+    <ol>
+      <li>The component returns <code>{ dispatch: 'cart/item-added', detail }</code>. The part before the slash names the store.</li>
+      <li>The store's reducer for <code>item-added</code> produces the next store state.</li>
+      <li>Components with <code>uses: [cart]</code> re-run only the views whose store reads changed. A component that does not list the store, like faq-panel, never hears about it, wherever it sits on the page.</li>
+    </ol>
+  </figcaption>
+</figure>
 
 <h3 id="messages-all-three-together"><a class="anchor" href="#messages-all-three-together" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>All three together</h3>
 <figure data-c="code" class="code ">
@@ -798,8 +952,8 @@
 <p>Combining <code>io.signal</code> with <code>AbortSignal.timeout</code> keeps cancellation on unmount while adding a time limit.</p>
 
 <h3 id="requests-optimistic-updates"><a class="anchor" href="#requests-optimistic-updates" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Optimistic updates</h3>
-<p>Change state in the reducer as if the request succeeded, send it in a <code>queue</code> task, and undo with an event if it fails. See <a href="examples.html#ex-like">the live example</a>.</p>
-<div class="callout tip"><p><strong>See them run:</strong> <a href="examples.html#ex-search">debounced search</a>, <a href="examples.html#ex-feedback">form submit</a> and <a href="examples.html#ex-loader">loading with retry</a>.</p></div>
+<p>Change state in the reducer as if the request succeeded, send it in a <code>queue</code> task, and undo with an event if it fails. See <a href="/examples#ex-like">the live example</a>.</p>
+<div class="callout tip"><p><strong>See them run:</strong> <a href="/examples#ex-search">debounced search</a>, <a href="/examples#ex-feedback">form submit</a> and <a href="/examples#ex-loader">loading with retry</a>.</p></div>
 </section>
 
 <section id="stores" class="doc-section" aria-labelledby="stores-title">
@@ -900,7 +1054,7 @@
   </tbody>
 </table></div>
 <p><code>ctl</code> has <code>name</code>, <code>props</code>, <code>signal</code> and <code>update(fn)</code>. An update queued with <code>ctl.update</code> still passes through the pure hooks, so restored or external data is validated like any other change. <a href="#persistence">Persistence</a> is built this way.</p>
-<div class="callout tip"><p><strong>See them run:</strong> middleware that <a href="examples.html#ex-clamp">adjusts</a>, <a href="examples.html#ex-flow">rejects</a>, <a href="examples.html#ex-undo">keeps history</a> and <a href="examples.html#ex-draft">persists</a>.</p></div>
+<div class="callout tip"><p><strong>See them run:</strong> middleware that <a href="/examples#ex-clamp">adjusts</a>, <a href="/examples#ex-flow">rejects</a>, <a href="/examples#ex-undo">keeps history</a> and <a href="/examples#ex-draft">persists</a>.</p></div>
 </section>
 
 <section id="persistence" class="doc-section" aria-labelledby="persistence-title">
@@ -1018,7 +1172,7 @@
 <p>A <code>mount</code> task that waits on <code>io.signal</code> lives exactly as long as the component. Anything tied to the signal (<code>io.fetch</code>, <code>io.timer</code>, listeners added with <code>{ signal: io.signal }</code>) is cleaned up for you.</p>
 
 <h3 id="lifecycle-mount-again"><a class="anchor" href="#lifecycle-mount-again" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Mount again</h3>
-<p>If an element is removed and inserted again, or the server swaps in new markup, it mounts from scratch: <code>init</code> reads the DOM again. Keep the DOM truthful (views write what state says) and a remount continues where it left off. Try it in <a href="examples.html#ex-lifecycle">the live example</a>.</p>
+<p>If an element is removed and inserted again, or the server swaps in new markup, it mounts from scratch: <code>init</code> reads the DOM again. Keep the DOM truthful (views write what state says) and a remount continues where it left off. Try it in <a href="/examples#ex-lifecycle">the live example</a>.</p>
 
 <h3 id="lifecycle-several-instances"><a class="anchor" href="#lifecycle-several-instances" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Several instances</h3>
 <p>Each element is its own instance with its own state, tasks and listeners. Two counters on a page never share anything. When they should, use a <a href="#stores">store</a>.</p>
@@ -1041,7 +1195,7 @@
 <h2 id="forms-title"><a class="anchor" href="#forms" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Forms</h2>
 <p class="lead">Validation as middleware, submission as a task, and a form that still posts without JavaScript.</p>
 </header>
-<p>A form is where the model pays off most: the server renders a working form, middleware turns input into messages, and a task submits it. The <a href="examples.html">live form examples</a> show these patterns in action.</p>
+<p>A form is where the model pays off most: the server renders a working form, middleware turns input into messages, and a task submits it. The <a href="/examples">live form examples</a> show these patterns in action.</p>
 
 <h3 id="forms-start-from-a-form-that-works"><a class="anchor" href="#forms-start-from-a-form-that-works" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Start from a form that works</h3>
 <p>Render a real <code>&lt;form method="post"&gt;</code> with real fields. Without JavaScript it posts to the server; with GlyphJs it validates as you type and submits in the background.</p>
@@ -1108,7 +1262,7 @@
 <span class="tok-kw">const</span> flow = <span class="tok-pun">(</span>next<span class="tok-pun">,</span> prev<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span>FLOW<span class="tok-pun">[</span>prev.status<span class="tok-pun">]</span>.<span class="tok-fn">includes</span><span class="tok-pun">(</span>next.status<span class="tok-pun">)</span> ? next : prev<span class="tok-pun">)</span><span class="tok-pun">;</span></code></pre>
 </figure>
 <div class="callout tip"><p><strong>Keep drafts.</strong> Add <code>persist(local, { key: 'contact', pick: ['name', 'email', 'message'] })</code> and an unfinished message survives a reload. See <a href="#persistence">Persistence</a>.</p></div>
-<div class="callout tip"><p><strong>Three forms, side by side:</strong> <a href="examples.html#ex-feedback">no validation</a>, <a href="examples.html#ex-signup">validation on submit</a> and <a href="examples.html#ex-register">validation as you type</a>.</p></div>
+<div class="callout tip"><p><strong>Three forms, side by side:</strong> <a href="/examples#ex-feedback">no validation</a>, <a href="/examples#ex-signup">validation on submit</a> and <a href="/examples#ex-register">validation as you type</a>.</p></div>
 </section>
 
 <section id="recipes" class="doc-section" aria-labelledby="recipes-title">
@@ -1371,7 +1525,7 @@
 <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span></code></pre>
 </figure>
 </section>
-<nav class="pager" aria-label="Pages"><span></span><a class="pager-next" href="examples.html"><span>Next<svg class="icon icon-arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>Examples</a></nav>
+<nav class="pager" aria-label="Pages"><span></span><a class="pager-next" href="/examples"><span>Next<svg class="icon icon-arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>Examples</a></nav>
 </article>
 </main>
 <aside class="rail">
@@ -1414,6 +1568,9 @@
     <li data-key="lists-events-from-items" data-section="lists"><a data-ref="link" href="#lists-events-from-items">Events from items</a></li>
     <li data-key="lists-rules" data-section="lists"><a data-ref="link" href="#lists-rules">Rules</a></li>
     <li data-key="messages-returning-messages" data-section="messages"><a data-ref="link" href="#messages-returning-messages">Returning messages</a></li>
+    <li data-key="messages-emit-child-to-ancestors" data-section="messages"><a data-ref="link" href="#messages-emit-child-to-ancestors">emit: child to ancestors</a></li>
+    <li data-key="messages-send-parent-to-child" data-section="messages"><a data-ref="link" href="#messages-send-parent-to-child">send: parent to child</a></li>
+    <li data-key="messages-dispatch-component-to-store" data-section="messages"><a data-ref="link" href="#messages-dispatch-component-to-store">dispatch: component to store</a></li>
     <li data-key="messages-all-three-together" data-section="messages"><a data-ref="link" href="#messages-all-three-together">All three together</a></li>
     <li data-key="messages-naming" data-section="messages"><a data-ref="link" href="#messages-naming">Naming</a></li>
     <li data-key="tasks-declaring-a-task" data-section="tasks"><a data-ref="link" href="#tasks-declaring-a-task">Declaring a task</a></li>
