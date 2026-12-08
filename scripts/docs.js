@@ -111,22 +111,22 @@ const slugify = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g
 /** Section links written as "views.html" or "views.html#x" point at the page that holds the section. */
 const relink = (html, here) => html.replace(/href="([a-z0-9-]+)\.html(?:#([a-z0-9-]+))?"/g, (all, slug, frag) => {
   const page = pageOf[slug];
-  if (!page) return all;
+  if (!page) return PAGES.some(p => p.slug === slug) ? `href="${slug === 'index' ? '/' : `/${slug}`}${frag ? `#${frag}` : ''}"` : all;
   const target = frag ? `${slug}-${frag}` : slug;
-  return `href="${page === here ? '' : `${page}.html`}#${target}"`;
+  return `href="${page === here ? '' : `/${page}`}#${target}"`;
 });
 
 // On phones only the start of a long label shows ("Why"); the rest stays for screen readers.
 const navLabel = p => (p.navShort ? `${p.navShort}<span class="nav-extra">${p.nav.slice(p.navShort.length)}</span>` : p.nav);
 
 const header = page => `<header class="topbar">
-  <a class="brand" href="index.html" aria-label="GlyphJs home">${mark}<span class="wordmark">GlyphJs</span></a>
+  <a class="brand" href="/" aria-label="GlyphJs home">${mark}<span class="wordmark">GlyphJs</span></a>
   <span class="version">v0.1.0 · prototype</span>
   <nav class="top-links" aria-label="Site">
-${PAGES.filter(p => !p.home).map(p => `    <a href="${p.slug}.html"${p === page ? ' aria-current="page"' : ''}>${navLabel(p)}</a>`).join('\n')}
+${PAGES.filter(p => !p.home).map(p => `    <a href="/${p.slug}"${p === page ? ' aria-current="page"' : ''}>${navLabel(p)}</a>`).join('\n')}
   </nav>
   <button class="theme-toggle" data-ref="toggle" type="button" aria-label="Theme">
-    <span class="theme-icon" aria-hidden="true"><i></i></span>
+    <span class="theme-icon" aria-hidden="true">${icon('theme-auto')}${icon('theme-light')}${icon('theme-dark')}</span>
     <span class="theme-label"><span class="l-auto">Auto</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
   </button>
 </header>`;
@@ -183,7 +183,7 @@ ${items.map(h => `    <li data-key="${h.id}" data-section="${h.section.slug}"><a
 function pager(page) {
   const i = longPages.indexOf(page);
   const prev = longPages[i - 1], next = longPages[i + 1];
-  const link = (p, dir) => p ? `<a class="pager-${dir}" href="${p.slug}.html"><span>${dir === 'prev' ? `${icon('arrow-left')}Previous` : `Next${icon('arrow-right')}`}</span>${esc(p.title)}</a>` : '<span></span>';
+  const link = (p, dir) => p ? `<a class="pager-${dir}" href="/${p.slug}"><span>${dir === 'prev' ? `${icon('arrow-left')}Previous` : `Next${icon('arrow-right')}`}</span>${esc(p.title)}</a>` : '<span></span>';
   return `<nav class="pager" aria-label="Pages">${link(prev, 'prev')}${link(next, 'next')}</nav>`;
 }
 
@@ -225,10 +225,10 @@ ${outline(all)}
 
 // ------------------------------------------------------------------- SEO
 
-const pageFile = page => (page.home ? '' : `${page.slug}.html`);
+const pageFile = page => (page.home ? '' : page.slug);
 /** Absolute URL for a docs path, or null when SITE.url isn't set. */
 const abs = path => (SITE.url ? new URL(path, SITE.url).href : null);
-const titleOf = page => page.seoTitle ?? (page.home ? `${SITE.name} — ${SITE.tagline}` : `${page.title} · ${SITE.name}`);
+const titleOf = page => page.seoTitle ?? (page.home ? `${SITE.name}: ${SITE.tagline}` : `${page.title} · ${SITE.name}`);
 const descOf = page => page.description ?? page.lead;
 // JSON inside <script> must not be able to close the element.
 const ldJson = data => JSON.stringify(data).replace(/</g, '\u003c');

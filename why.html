@@ -7,17 +7,17 @@
 <meta name="description" content="What GlyphJs does differently from other tools for server-rendered HTML, how it compares, and when another tool is the better choice.">
 <meta name="color-scheme" content="dark light">
 <title>Why GlyphJs? Compared with htmx, Alpine and Stimulus</title>
-<link rel="canonical" href="https://glyphjs.vercel.app/why.html">
+<link rel="canonical" href="https://glyphjs.vercel.app/why">
 <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="GlyphJs">
 <meta property="og:title" content="Why GlyphJs? Compared with htmx, Alpine and Stimulus">
 <meta property="og:description" content="What GlyphJs does differently from other tools for server-rendered HTML, how it compares, and when another tool is the better choice.">
-<meta property="og:url" content="https://glyphjs.vercel.app/why.html">
+<meta property="og:url" content="https://glyphjs.vercel.app/why">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Why GlyphJs","description":"What GlyphJs does differently from other tools for server-rendered HTML, how it compares, and when another tool is the better choice.","isPartOf":{"@type":"WebSite","name":"GlyphJs","description":"Behavior for server-rendered HTML","url":"https://glyphjs.vercel.app/"},"url":"https://glyphjs.vercel.app/why.html","about":{"@type":"SoftwareSourceCode","name":"GlyphJs","programmingLanguage":"JavaScript"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GlyphJs","item":"https://glyphjs.vercel.app/"},{"@type":"ListItem","position":2,"name":"Why GlyphJs","item":"https://glyphjs.vercel.app/why.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Why GlyphJs","description":"What GlyphJs does differently from other tools for server-rendered HTML, how it compares, and when another tool is the better choice.","isPartOf":{"@type":"WebSite","name":"GlyphJs","description":"Behavior for server-rendered HTML","url":"https://glyphjs.vercel.app/"},"url":"https://glyphjs.vercel.app/why","about":{"@type":"SoftwareSourceCode","name":"GlyphJs","programmingLanguage":"JavaScript"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GlyphJs","item":"https://glyphjs.vercel.app/"},{"@type":"ListItem","position":2,"name":"Why GlyphJs","item":"https://glyphjs.vercel.app/why"}]}</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="docs.css">
 <script type="module" src="main.js"></script>
@@ -29,16 +29,16 @@
 <script src="boot.js"></script>
 <div class="backdrop" aria-hidden="true"></div>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="GlyphJs home"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg><span class="wordmark">GlyphJs</span></a>
+  <a class="brand" href="/" aria-label="GlyphJs home"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg><span class="wordmark">GlyphJs</span></a>
   <span class="version">v0.1.0 · prototype</span>
   <nav class="top-links" aria-label="Site">
-    <a href="guide.html">Guide</a>
-    <a href="examples.html">Examples</a>
-    <a href="reference.html">Reference</a>
-    <a href="why.html" aria-current="page">Why<span class="nav-extra"> GlyphJs</span></a>
+    <a href="/guide">Guide</a>
+    <a href="/examples">Examples</a>
+    <a href="/reference">Reference</a>
+    <a href="/why" aria-current="page">Why<span class="nav-extra"> GlyphJs</span></a>
   </nav>
   <button class="theme-toggle" data-ref="toggle" type="button" aria-label="Theme">
-    <span class="theme-icon" aria-hidden="true"><i></i></span>
+    <span class="theme-icon" aria-hidden="true"><svg class="icon icon-theme-auto" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg class="icon icon-theme-light" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.64 5.64l1.27 1.27M17.09 17.09l1.27 1.27M5.64 18.36l1.27-1.27M17.09 6.91l1.27-1.27"/></svg><svg class="icon icon-theme-dark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7z"/></svg></span>
     <span class="theme-label"><span class="l-auto">Auto</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
   </button>
 </header>
@@ -171,11 +171,11 @@
   <li><strong>Application shells</strong> with client-side routing, offline-first data and screens built entirely in the browser. A client framework fits better.</li>
   <li><strong>Markup created on the client</strong> from data with no server template. GlyphJs can add list items from templates, but it does not create components from scratch (yet).</li>
   <li><strong>A large ecosystem</strong> of ready-made widgets and integrations. GlyphJs is new and has none.</li>
-  <li><strong>Production today.</strong> This is a prototype; the API will change. See <a href="reference.html#status">status</a>.</li>
+  <li><strong>Production today.</strong> This is a prototype; the API will change. See <a href="/reference#status">status</a>.</li>
 </ul>
 <div class="callout note"><p><strong>Mixing is fine.</strong> GlyphJs only touches elements with <code>data-c</code>. It can live beside htmx, a React island or plain scripts on the same page.</p></div>
 </section>
-<nav class="pager" aria-label="Pages"><a class="pager-prev" href="reference.html"><span><svg class="icon icon-arrow-left" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Previous</span>Reference</a><span></span></nav>
+<nav class="pager" aria-label="Pages"><a class="pager-prev" href="/reference"><span><svg class="icon icon-arrow-left" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Previous</span>Reference</a><span></span></nav>
 </article>
 </main>
 <aside class="rail">

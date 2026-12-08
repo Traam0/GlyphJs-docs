@@ -25,7 +25,9 @@ const locate = path => {
 
 createServer(async (req, res) => {
   let path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  if (path.endsWith('.html')) return res.writeHead(308, { location: path.replace(/(?:^|\/)index\.html$/, '/').replace(/\.html$/, '') }).end();
   if (path.endsWith('/')) path += 'index.html';
+  else if (!extname(path)) path += '.html';
   const file = locate(path);
   if (!file) return res.writeHead(403).end('Forbidden');
   try {
