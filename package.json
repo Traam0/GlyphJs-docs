@@ -10,6 +10,6 @@
     "test": "node --test test/"
   },
   "dependencies": {
-    "@traam0/glyphjs": "^0.1.0"
+    "@traam0/glyphjs": "^0.2.0"
   }
 }

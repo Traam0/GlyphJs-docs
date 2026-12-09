@@ -1,5 +1,6 @@
-// Debounced requests: `latest` aborts the previous run, including its
-// delay, so the delay is the debounce. Counters show keystrokes vs requests.
+// Debounced requests: `debounce` starts one run after a pause in typing, and
+// `latest` aborts a request still in flight when the next one starts.
+// Counters show keystrokes vs requests.
 export const init = ({ refs }) => ({ q: refs.q.value, results: [], status: 'idle', keys: 0, requests: 0 });
 
 export const on = {
@@ -10,19 +11,22 @@ export const on = {
 };
 
 export const tasks = {
-  'input@q': async (s, e, io) => {
-    const q = s.q.trim().toLowerCase();
-    if (!q) return;
-    await io.timer.delay(300);
-    io.emit('requested');
-    try {
-      // A real search endpoint would filter on the server: `/search?q=${encodeURIComponent(q)}`.
-      const res = await io.fetch('/data/fruits.json');
-      const all = await res.json();
-      io.emit('results', all.filter(f => f.name.toLowerCase().includes(q)));
-    } catch {
-      if (!io.signal.aborted) io.emit('failed');
-    }
+  'input@q': {
+    mode: 'latest',
+    debounce: 300,
+    run: async (s, e, io) => {
+      const q = s.q.trim().toLowerCase();
+      if (!q) return;
+      io.emit('requested');
+      try {
+        // A real search endpoint would filter on the server: `/search?q=${encodeURIComponent(q)}`.
+        const res = await io.fetch('/data/fruits.json');
+        const all = await res.json();
+        io.emit('results', all.filter(f => f.name.toLowerCase().includes(q)));
+      } catch {
+        if (!io.signal.aborted) io.emit('failed');
+      }
+    },
   },
 };
 

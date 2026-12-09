@@ -1,5 +1,5 @@
 <p class="shows"><span>child to parent</span><span>parent to child</span><span>reusable child</span></p>
-<p>A parent and its children never call each other. Each stepper owns its value and announces changes with <code>emit</code>. The parent keeps the totals and, when you reset, <code>send</code>s an event to each child by ref. The children answer with their own change events, so the totals follow without the parent computing anything twice.</p>
+<p>A parent and its children never call each other. Each stepper owns its value and announces changes with <code>emit</code>. The parent keeps the totals and, when you reset, <code>send</code>s one event to all three children by ref. The children answer with their own change events, so the totals follow without the parent computing anything twice.</p>
 <live-example name="ex-tally">
 <div data-c="ex-tally" class="ex-card">
   <div class="ex-split"><span>Adults</span>
@@ -31,6 +31,6 @@
 <ul>
   <li>Each row is an independent instance with its own state. Nothing is shared between them.</li>
   <li>The child returns <code>{ emit: 'stepper:change', detail }</code>. The event bubbles to the parent, whose <code>'stepper:change'</code> key picks it up.</li>
-  <li>The parent addresses children by ref: <code>{ send: 'kids', event: 'reset' }</code> reaches only the stepper on <code>data-ref="kids"</code>.</li>
+  <li>The parent addresses children by ref: <code>{ send: 'kids', event: 'reset' }</code> reaches only the stepper on <code>data-ref="kids"</code>. Reset uses an array, <code>{ send: ['adults', 'kids', 'infants'], event: 'reset' }</code>, to reach all three with one message.</li>
   <li>A child at its minimum returns the same state, so it emits nothing and the parent does no work.</li>
 </ul>

@@ -26,3 +26,11 @@
   <li>Returning <code>prev</code> rejects outright (messages and tasks are dropped too). Returning <code>{ ...prev, note }</code> rejects the change but still records why.</li>
   <li>Buttons stay clickable on purpose, to show the guard working. In a real UI you would also disable them: the <code>allowed</code> class is already computed from the same table.</li>
 </ul>
+<h2>The built-in version</h2>
+<p>When a silent refusal is enough, the shipped <code>allow</code> middleware takes the same table. Reset jumps straight back to <code>cart</code>, which no transition allows, so <code>except</code> lets that one key bypass the guard:</p>
+<code-block>
+import { allow, except } from './glyph/middleware.js';
+
+export const middleware = [except('click@reset', allow(FLOW))];
+</code-block>
+<p>The custom <code>guard</code> above exists only to explain the refusal with a note. <code>allow</code> returns <code>prev</code>, so a refused update changes nothing and sends nothing.</p>

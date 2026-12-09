@@ -1,6 +1,7 @@
 // A parent that knows its children only through events. Steppers emit
 // `stepper:change`; the parent keeps the totals, and "Reset all" sends `reset`
-// to each child by ref. The children answer with their own change events.
+// to all three children by ref in one message. The children answer with their
+// own change events.
 export const init = ({ root }) => ({
   values: Object.fromEntries(
     [...root.querySelectorAll('[data-name]')].map(n => [n.dataset.name, Number(n.querySelector('output').textContent)]),
@@ -9,7 +10,7 @@ export const init = ({ root }) => ({
 
 export const on = {
   'stepper:change': (s, e) => ({ ...s, values: { ...s.values, [e.detail.name]: e.detail.value } }),
-  'click@reset': s => [s, { send: 'adults', event: 'reset' }, { send: 'kids', event: 'reset' }, { send: 'infants', event: 'reset' }],
+  'click@reset': s => [s, { send: ['adults', 'kids', 'infants'], event: 'reset' }],
 };
 
 const total = s => Object.values(s.values).reduce((sum, n) => sum + n, 0);
