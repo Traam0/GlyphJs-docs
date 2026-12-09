@@ -3,7 +3,7 @@
   <thead><tr><th>Member</th><th>Behaviour</th></tr></thead>
   <tbody>
     <tr><td><code>emit(name, detail)</code></td><td>Bubble an event from the scope root. Your own component sees it first</td></tr>
-    <tr><td><code>send(ref, event, detail)</code></td><td>Deliver to a child scope</td></tr>
+    <tr><td><code>send(ref, event, detail)</code></td><td>Deliver to a child scope; <code>ref</code> may be an array of refs</td></tr>
     <tr><td><code>dispatch('store/event', detail)</code></td><td>Deliver to a store</td></tr>
     <tr><td><code>fetch(url, init)</code></td><td><code>fetch</code> with the run's signal attached</td></tr>
     <tr><td><code>timer.delay(ms)</code></td><td>Resolves after <code>ms</code>; rejects when aborted</td></tr>

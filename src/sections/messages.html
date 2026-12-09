@@ -4,7 +4,7 @@
   <thead><tr><th>Message</th><th>Effect</th></tr></thead>
   <tbody>
     <tr><td><code>{ emit: 'counter:change', detail }</code></td><td>Bubbles a <code>CustomEvent</code> from this scope's root to its ancestors</td></tr>
-    <tr><td><code>{ send: 'qty', event: 'reset', detail }</code></td><td>Delivers <code>reset</code> to the child scope whose root is ref <code>qty</code>, loading it first if needed</td></tr>
+    <tr><td><code>{ send: 'qty', event: 'reset', detail }</code></td><td>Delivers <code>reset</code> to the child scope whose root is ref <code>qty</code>, loading it first if needed. <code>send: ['qty', 'size']</code> delivers the same event to each listed ref</td></tr>
     <tr><td><code>{ dispatch: 'cart/item-added', detail }</code></td><td>Delivers to the store <code>cart</code></td></tr>
   </tbody>
 </table></div>
@@ -115,6 +115,7 @@
       <li>GlyphJs looks <code>qty</code> up among the parent's own refs. It must be a <code>data-ref</code> on a direct child that has <code>data-c</code>, and its module is loaded first if needed. If two elements share the ref, the first wins.</li>
       <li>Only that child gets <code>reset</code>, as an ordinary event. Its other siblings (gallery, reviews), the parent's sibling (cart) and every ancestor (page) never see it.</li>
       <li>It does not drill down. Refs inside a child belong to the child, so the parent cannot reach hint or stars. If qty should wake hint, qty's own reducer returns <code>{ send: 'hint', event: 'reset' }</code>.</li>
+      <li>To reach several children with the same event, list their refs: <code>{ send: ['qty', 'gallery'], event: 'reset' }</code>. Every ref is checked first, so a typo delivers to none of them; duplicates are delivered once.</li>
     </ol>
   </figcaption>
 </figure>

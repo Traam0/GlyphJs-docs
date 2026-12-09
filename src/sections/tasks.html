@@ -8,16 +8,16 @@ export const on = {
 
 export const tasks = {
   'input@query': {
-    mode: 'latest', // a new keystroke aborts the previous search
+    mode: 'latest', // a new search aborts the one in flight
+    debounce: 250,  // start only after 250 ms without a keystroke
     run: async (s, e, io) => {
-      await io.timer.delay(250);
       const all = await (await io.fetch('data/fruits.json')).json();
       io.emit('results', matches(all, s.query));
     },
   },
 };
 </code-block>
-<p>A task is a function (mode <code>latest</code>) or <code>{ mode, run }</code>. Its state argument is the state when it started and doesn't change afterwards, which is why results come back as events: the reducer merges them into whatever the state is by then.</p>
+<p>A task is a function (mode <code>latest</code>) or <code>{ mode, debounce, throttle, run }</code>. Its state argument is the state when it started and doesn't change afterwards, which is why results come back as events: the reducer merges them into whatever the state is by then.</p>
 
 <h2>Concurrency modes</h2>
 <p>What happens when the same key fires while a run is still busy:</p>
@@ -27,6 +27,24 @@ export const tasks = {
   <div class="mode"><code>queue</code><p>Run one after another, in order. Right for ordered saves.</p><div class="lane"><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div>
   <div class="mode"><code>parallel</code><p>Run everything at once.</p><div class="lane par"><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div>
 </div>
+<p>Modes are set per task, so one component can mix them: <code>latest</code> for its search, <code>drop</code> for its submit button. Each key keeps its own runs, per component instance.</p>
+
+<h2>Debounce and throttle</h2>
+<p>Two optional fields decide <em>when</em> a run starts; the mode still decides what happens to a run already busy.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Field</th><th>Behaviour</th><th>Right for</th></tr></thead>
+  <tbody>
+    <tr><td><code>debounce: ms</code></td><td>Each event restarts a timer. One run starts after <code>ms</code> of quiet, with the state and event of the last one</td><td>Search as you type, autosave</td></tr>
+    <tr><td><code>throttle: ms</code></td><td>Runs on the first event, then ignores events for <code>ms</code>. No trailing run</td><td>Scroll and resize tracking</td></tr>
+  </tbody>
+</table></div>
+<code-block>
+export const tasks = {
+  'input@query': { debounce: 250, run: search },
+  scroll: { throttle: 100, run: track },
+};
+</code-block>
+<p>A task can't have both. The reducer still runs on every event, so the UI responds at once; only the side effect waits. A pending debounced run is cancelled when the component unmounts.</p>
 
 <h2>Cancellation</h2>
 <p>Each run has its own <code>io.signal</code>. It aborts when:</p>

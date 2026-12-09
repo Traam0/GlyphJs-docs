@@ -1,0 +1,51 @@
+<code-block>
+import { validate, reject, log, slice, history, allow, derive, when, only, except } from './glyph/middleware.js';
+</code-block>
+
+<h2>Annotate</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Call</th><th>Behaviour</th></tr></thead>
+  <tbody>
+    <tr><td><code>validate(rules, { into, valid })</code></td><td><code>rules</code> maps a field path to a check or an array of checks <code>(value, state) → true | undefined | string | false</code>. A string is the message, <code>false</code> means <code>'Invalid'</code>, and the first failing check of a field wins. Writes <code>{ [path]: message }</code> to <code>into</code> (default <code>'errors'</code>) and a boolean to <code>valid</code> (default <code>'valid'</code>, <code>false</code> to skip). Runs on mount too. Never rejects</td></tr>
+    <tr><td><code>derive(fields)</code></td><td><code>fields</code> maps a field name to <code>state → value</code>, computed in order; each sees the fields before it. An equal value (or a shallow-equal array or object) keeps the current one. Runs on mount too. Never rejects</td></tr>
+    <tr><td><code>log({ label, filter, logger })</code></td><td>One line per update: key, verdict (<code>changed</code>, <code>no change</code>, <code>rejected</code>) and the changed top-level fields. <code>label</code> defaults to the component name, <code>filter(key, event)</code> returning <code>false</code> skips a line, <code>logger</code> defaults to <code>console</code>. Never throws</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Reject</h2>
+<div class="table-wrap"><table>
+  <tbody>
+    <tr><td><code>reject(when)</code></td><td>Rejects when <code>when(next, prev, event, key)</code> is truthy. The update's messages and task are dropped</td></tr>
+    <tr><td><code>allow(transitions, { field })</code></td><td><code>transitions</code> maps a value to the values it may change to; a value not in the map may not change. Rejects any other change of <code>field</code> (a dot path, default <code>'status'</code>)</td></tr>
+  </tbody>
+</table></div>
+
+<h2>History</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>undo</code></td><td><code>'undo'</code></td><td>Event key, or array of keys, that undoes. Owned: needs no reducer</td></tr>
+    <tr><td><code>redo</code></td><td><code>'redo'</code></td><td>Event key, or array of keys, that redoes. Owned: needs no reducer</td></tr>
+    <tr><td><code>limit</code></td><td><code>50</code></td><td>Most undo steps kept</td></tr>
+    <tr><td><code>field</code></td><td><code>'history'</code></td><td>Top-level field holding <code>{ past, future }</code>; each snapshot is the state without it</td></tr>
+    <tr><td><code>skip</code></td><td><code>[]</code></td><td>Event keys whose changes apply without an undo step</td></tr>
+  </tbody>
+</table></div>
+<p>Updates from <code>ctl.update</code> (restored or external data) never become undo steps. Put <code>history</code> after hooks that may reject.</p>
+
+<h2>Scope</h2>
+<p>These wrap other middleware entries. Inner rejection rejects the whole update; inner <code>start</code> and <code>commit</code> hooks keep running; inner owned <code>keys</code> carry through.</p>
+<div class="table-wrap"><table>
+  <tbody>
+    <tr><td><code>slice(path, ...entries)</code></td><td>Inner hooks see only the branch at <code>path</code> and run only when it changed. Their <code>ctl</code> is named <code>name:path</code> and its <code>update</code> changes only the branch</td></tr>
+    <tr><td><code>when(test, ...entries)</code></td><td>Runs the entries only for updates where <code>test(next, prev, event, key)</code> is truthy</td></tr>
+    <tr><td><code>only(keys, ...entries)</code></td><td>Runs the entries only for the listed event keys</td></tr>
+    <tr><td><code>except(keys, ...entries)</code></td><td>Runs the entries for every event key but the listed ones</td></tr>
+  </tbody>
+</table></div>
+<code-block>
+export const middleware = [
+  slice('form', validate({ email: v => v.includes('@') || 'Enter an email.' })),
+  only('click@save', reject(s => !s.form.valid)),
+];
+</code-block>

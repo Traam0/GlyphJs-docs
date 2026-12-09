@@ -5,9 +5,9 @@
     <tr><td><code>init</code></td><td><code>({ root, refs, props }) → state</code></td></tr>
     <tr><td><code>on</code></td><td><code>{ [key]: (state, event) → state | [state, ...messages] }</code></td></tr>
     <tr><td><code>view</code></td><td><code>{ [ref]: (state, stores) → patch }</code></td></tr>
-    <tr><td><code>tasks</code></td><td><code>{ [key]: run | { mode, run } }</code>, where <code>run(state, event, io)</code></td></tr>
+    <tr><td><code>tasks</code></td><td><code>{ [key]: run | { mode, debounce, throttle, run } }</code>, where <code>run(state, event, io)</code></td></tr>
     <tr><td><code>uses</code></td><td>Array of store modules</td></tr>
-    <tr><td><code>middleware</code></td><td>Array of <code>(next, prev, event, key) → state</code> or <code>{ update, start, commit }</code></td></tr>
+    <tr><td><code>middleware</code></td><td>Array of <code>(next, prev, event, key) → state</code> or <code>{ keys, update, start, commit }</code></td></tr>
     <tr><td><code>prevent</code></td><td>Event keys or types whose DOM default is prevented</td></tr>
   </tbody>
 </table></div>
@@ -26,10 +26,10 @@
 <div class="table-wrap"><table>
   <tbody>
     <tr><td><code>{ emit, detail }</code></td><td>Bubble a public event from the scope root</td></tr>
-    <tr><td><code>{ send, event, detail }</code></td><td>Deliver to a child scope's ref</td></tr>
+    <tr><td><code>{ send, event, detail }</code></td><td>Deliver to a child scope's ref, or to each ref of an array</td></tr>
     <tr><td><code>{ dispatch, detail }</code></td><td>Deliver to a store</td></tr>
   </tbody>
 </table></div>
 
 <h2>Types</h2>
-<p>Full TypeScript declarations are in <code>src/index.d.ts</code> and <code>src/persist.d.ts</code>. The source itself is plain JavaScript.</p>
+<p>Full TypeScript declarations are in <code>src/index.d.ts</code>, <code>src/persist.d.ts</code> and <code>src/middleware.d.ts</code>. The source itself is plain JavaScript.</p>

@@ -1,4 +1,4 @@
-<p>This is the first prototype. It proves the model in a real browser; it isn't a finished library, and the API may change.</p>
+<p>GlyphJs is at 0.2: past the prototype, usable on real pages, and still before 1.0, so the API may change between minor versions. Every change is listed in the <a href="changelog.html">changelog</a>.</p>
 
 <h2>Overview</h2>
 <div class="status-grid">
@@ -11,6 +11,8 @@
       <li>Tasks, io, concurrency modes</li>
       <li>Messages and stores</li>
       <li>Middleware and persistence</li>
+      <li>Built-in middleware (validate, history, allow…)</li>
+      <li>Debounce and throttle</li>
     </ul>
   </div>
   <div class="status later">
@@ -26,7 +28,7 @@
   <div class="status size">
     <h3>Size</h3>
     <p class="big-number">≈ 9 KB</p>
-    <p>Core, gzipped with comments stripped. The target is 3 KB min+gzip; there is no minifier yet. <code>npm run size</code> reports it.</p>
+    <p>Core, gzipped with comments stripped, not minified. The middleware library (≈ 3 KB) and <code>persist</code> (≈ 1 KB) load only if you import them.</p>
   </div>
 </div>
 

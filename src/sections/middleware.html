@@ -37,10 +37,23 @@ export const withErrors = s => {
 <div class="table-wrap"><table>
   <thead><tr><th>Hook</th><th>When</th></tr></thead>
   <tbody>
+    <tr><td><code>keys</code></td><td>Optional. Event keys this middleware handles without a reducer (see below)</td></tr>
     <tr><td><code>update(next, prev, event, key)</code></td><td>Pure. Every update, as above</td></tr>
     <tr><td><code>start(ctl)</code></td><td>On mount (components) or first use (stores)</td></tr>
     <tr><td><code>commit(state, prev, ctl)</code></td><td>After each committed change</td></tr>
   </tbody>
 </table></div>
 <p><code>ctl</code> has <code>name</code>, <code>props</code>, <code>signal</code> and <code>update(fn)</code>. An update queued with <code>ctl.update</code> still passes through the pure hooks, so restored or external data is validated like any other change. <a href="persistence.html">Persistence</a> is built this way.</p>
+
+<h2>Owned keys</h2>
+<p>An object middleware can list event <code>keys</code> it handles itself. Those keys work with no reducer: the component listens for them, and the update goes straight to the middleware. This is how <code>history()</code> answers <code>undo</code> without a reducer that pretends to change something.</p>
+<code-block>
+const clear = {
+  keys: ['click@clear'],
+  update: (next, prev, e, key) => (key === 'click@clear' ? { ...next, items: [] } : next),
+};
+</code-block>
+
+<h2>Built-in middleware</h2>
+<p>Ten common patterns ship ready to use: <code>validate</code>, <code>derive</code>, <code>reject</code>, <code>allow</code>, <code>history</code>, <code>log</code>, and <code>slice</code>, <code>when</code>, <code>only</code> and <code>except</code> to scope them. <a href="middleware-library.html">Built-in middleware</a> shows each one with an example and when to reach for it.</p>
 <div class="callout tip"><p><strong>See them run:</strong> middleware that <a href="ex-clamp.html">adjusts</a>, <a href="ex-flow.html">rejects</a>, <a href="ex-undo.html">keeps history</a> and <a href="ex-draft.html">persists</a>.</p></div>

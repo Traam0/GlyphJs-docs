@@ -1,0 +1,190 @@
+<p>Import them from <code>glyph/middleware.js</code>. Each call returns an ordinary middleware entry, so they mix freely with your own functions in the same <code>middleware</code> array.</p>
+<code-block>
+import { validate, derive, reject, allow, history, log, slice, when, only, except } from './glyph/middleware.js';
+</code-block>
+<div class="table-wrap"><table>
+  <thead><tr><th>Middleware</th><th>Kind</th><th>In one line</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#middleware-library-validate"><code>validate</code></a></td><td>annotate</td><td>Error messages in state, never a blocked keystroke</td></tr>
+    <tr><td><a href="#middleware-library-derive"><code>derive</code></a></td><td>annotate</td><td>Computed fields that can't go stale</td></tr>
+    <tr><td><a href="#middleware-library-reject"><code>reject</code></a></td><td>guard</td><td>Refuse updates that break a rule</td></tr>
+    <tr><td><a href="#middleware-library-allow"><code>allow</code></a></td><td>guard</td><td>A field that moves only along listed transitions</td></tr>
+    <tr><td><a href="#middleware-library-history"><code>history</code></a></td><td>feature</td><td>Undo and redo, with no reducer</td></tr>
+    <tr><td><a href="#middleware-library-log"><code>log</code></a></td><td>debug</td><td>One console line per update</td></tr>
+    <tr><td><a href="#middleware-library-slice"><code>slice</code></a></td><td>scope</td><td>Middleware for one branch of the state</td></tr>
+    <tr><td><a href="#middleware-library-when"><code>when</code></a></td><td>scope</td><td>Middleware that runs only on some updates</td></tr>
+    <tr><td><a href="#middleware-library-only-and-except"><code>only</code>, <code>except</code></a></td><td>scope</td><td>Middleware for, or for all but, some event keys</td></tr>
+  </tbody>
+</table></div>
+
+<h2>validate</h2>
+<p>Checks fields after every update and on mount, and writes the result into state: <code>errors</code> maps each failing field to its message, <code>valid</code> is <code>true</code> when none fail. It never rejects, so typing is never blocked; views decide when to show a message.</p>
+<code-block file="components/signup.js">
+const rules = {
+  email: v => /^\S+@\S+\.\S+$/.test(v) || 'Enter a valid email.',
+  password: [
+    v => v.length >= 8 || 'Use at least 8 characters.',
+    v => /\d/.test(v) || 'Add a number.',
+  ],
+};
+
+export const middleware = [validate(rules)];
+
+export const view = {
+  emailError: s => ({ text: s.touched.email ? s.errors.email ?? '' : '' }),
+  submit: s => ({ disabled: !s.valid }),
+};
+</code-block>
+<p>A check returns <code>true</code> (or nothing) to pass, a string to fail with that message, or <code>false</code> to fail with <code>'Invalid'</code>. Several checks run in order and the first failure wins. Keys are paths, so <code>'address.zip'</code> works; <code>into</code> and <code>valid</code> rename the two fields.</p>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>A form shows messages as people type or on blur</li><li>A submit button should follow validity</li><li>Rules must also hold for restored or server data</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>A bad value must never be stored: use <a href="#middleware-library-reject"><code>reject</code></a></li><li>The check needs the server: run it in a <a href="tasks.html">task</a></li></ul></div>
+</div>
+
+<h2>derive</h2>
+<p>Writes computed fields after every update and once on mount. Reducers stop maintaining totals and counts by hand, so those fields can never disagree with the data they come from. A value equal to the current one (shallowly, for arrays and objects) keeps the old reference, so views that read it don't re-run.</p>
+<code-block file="components/cart.js">
+export const middleware = [
+  derive({
+    count: s => s.items.reduce((n, i) => n + i.qty, 0),
+    subtotal: s => s.items.reduce((sum, i) => sum + i.qty * i.price, 0),
+    shipping: s => (s.subtotal >= 50 ? 0 : 4.9), // sees subtotal, derived just above
+  }),
+];
+</code-block>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>Several reducers would otherwise update the same total</li><li>Other middleware (<code>validate</code>, <code>allow</code>) needs to read a computed value</li><li>A store exposes a summary many components read</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>Only one view needs the value: compute it in the view</li><li>The computation is async: use a task and an event</li></ul></div>
+</div>
+
+<h2>reject</h2>
+<p>Refuses an update when a predicate <code>(next, prev, event, key)</code> is true. The state stays as it was, and the update's messages and task are dropped with it, as for any rejection.</p>
+<code-block file="components/seats.js">
+export const middleware = [
+  reject(next => next.selected.length > next.max),         // never more seats than allowed
+  reject((next, prev) => prev.locked && next !== prev),    // nothing changes once booked
+];
+</code-block>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>A state must be impossible, whatever the reducer returns</li><li>A rule spans several fields or several reducers</li><li>A refused update must also not send messages or start its task</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>People are typing: refusing input feels broken, annotate with <a href="#middleware-library-validate"><code>validate</code></a></li><li>The user should see why: return <code>{ ...prev, note }</code> from your own hook, as in <a href="ex-flow.html">this example</a></li></ul></div>
+</div>
+
+<h2>allow</h2>
+<p>A state machine for one field. The table maps each value to the values it may change to; any other change to that field is rejected. A value missing from the table may not change at all.</p>
+<code-block file="components/order.js">
+export const FLOW = {
+  cart: ['paid', 'cancelled'],
+  paid: ['shipped', 'refunded'],
+  shipped: ['delivered'],
+  delivered: ['refunded'],
+};
+
+export const middleware = [
+  except('click@reset', allow(FLOW)), // reset may jump back to cart from anywhere
+];
+
+export const view = {
+  ship: s => ({ disabled: !FLOW[s.status]?.includes('shipped') }), // the same table drives the UI
+};
+</code-block>
+<p>The field defaults to <code>status</code>; <code>allow(FLOW, { field: 'order.stage' })</code> guards another one.</p>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>A field is a lifecycle: order status, upload state, wizard step</li><li>Several events can move it and you want one table, not checks in each reducer</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>The rule depends on more than the old and new value: use <a href="#middleware-library-reject"><code>reject</code></a></li><li>Some events must bypass it: wrap it in <a href="#middleware-library-only-and-except"><code>except</code></a></li></ul></div>
+</div>
+
+<h2>history</h2>
+<p>Undo and redo as a feature of the component, not of its reducers. Every committed change pushes the previous state onto <code>past</code>; the undo and redo keys are <a href="#middleware-owned-keys">owned</a> by the middleware, so they need no reducer.</p>
+<code-block file="components/editor.js">
+export const middleware = [
+  history({ undo: 'click@undo', redo: 'click@redo', skip: ['input@draft'], limit: 100 }),
+];
+
+export const init = () => ({ shapes: [], draft: '', history: { past: [], future: [] } });
+
+export const view = {
+  undo: s => ({ disabled: !s.history.past.length }),
+  redo: s => ({ disabled: !s.history.future.length }),
+};
+</code-block>
+<p>History lives in state under <code>history</code> (rename it with <code>field</code>), so views can read it. Keys in <code>skip</code> change state without adding a step, which keeps one undo per meaningful change instead of one per keystroke. Restored or external data (<code>ctl.update</code>) never becomes a step. Snapshots share structure, so 50 of them cost little.</p>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>An editor, a drawing, a list people rearrange</li><li>Destructive actions should be reversible instead of confirmed</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>Changes are already saved to a server: undo there needs a request</li><li>State is huge and changes often: limit it, or keep history of a <a href="#middleware-library-slice"><code>slice</code></a></li></ul></div>
+</div>
+<div class="callout tip"><p><strong>Order:</strong> put <code>history</code> after any middleware that may reject, so a refused change never becomes an undo step. <a href="ex-undo.html">See it run.</a></p></div>
+
+<h2>log</h2>
+<p>Prints one line per update: the component, the event key, the verdict and the fields that changed. It never alters the decision and never throws.</p>
+<code-block>
+export const middleware = [
+  allow(FLOW),
+  log({ filter: key => key !== 'input@search' }), // last: logs the final verdict
+];
+// [glyph] order click@go changed { status: ['cart', 'paid'] }
+// [glyph] order click@go rejected
+</code-block>
+<p>Put it last to see what was finally committed, first to see what the reducer returned. <code>label</code> replaces the component name; <code>logger</code> sends lines somewhere other than <code>console</code>.</p>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>Debugging why an update was refused or did nothing</li><li>Learning how events flow through a page</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>Shipping to production: leave it out, or pass a <code>filter</code></li></ul></div>
+</div>
+
+<h2>slice</h2>
+<p>Runs middleware on one branch of the state as if it were the whole state. Inner hooks see only that branch, run only when it changed, and write back only to it. A rejection inside rejects the whole update.</p>
+<code-block file="components/checkout.js">
+export const init = () => ({ shipping: { name: '', zip: '' }, billing: { card: '' }, step: 'shipping' });
+
+export const middleware = [
+  slice('shipping', validate({ name: v => !!v.trim() || 'Required.', zip: v => /^\d{5}$/.test(v) || '5 digits.' })),
+  slice('billing', validate({ card: v => v.length === 16 || '16 digits.' })),
+];
+// state.shipping.errors, state.shipping.valid, state.billing.errors, state.billing.valid
+</code-block>
+<p>Inner <code>start</code> and <code>commit</code> hooks get a <code>ctl</code> whose <code>update</code> changes only the branch, so <code>slice('prefs', persist(local, { key: 'prefs' }))</code> saves and restores just that part.</p>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>One component holds several independent parts, like the steps of a form</li><li>A reusable middleware expects a smaller shape than your state</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>The parts are really separate widgets: make them separate components</li></ul></div>
+</div>
+
+<h2>when</h2>
+<p>Runs middleware only for updates where a test <code>(next, prev, event, key)</code> is true; every other update passes straight through. Inner <code>start</code> and <code>commit</code> hooks still always run.</p>
+<code-block file="components/profile.js">
+export const middleware = [
+  // While saving, the form is frozen: edits are refused, the save's own events are not.
+  when(next => next.status === 'saving', reject((next, prev) => next.form !== prev.form)),
+];
+</code-block>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>A rule applies only in some modes or states</li><li>An expensive hook should skip most updates</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>The condition is just the event key: <a href="#middleware-library-only-and-except"><code>only</code> and <code>except</code></a> read better</li></ul></div>
+</div>
+
+<h2>only and except</h2>
+<p>Shorthands for <code>when</code> that test the event key. <code>only</code> runs its middleware for the listed keys; <code>except</code> runs it for every key but those.</p>
+<code-block>
+export const middleware = [
+  only('submit@form', reject(s => !s.valid)),      // the guard applies to submitting, not typing
+  except('click@reset', allow(FLOW)),              // reset may jump back to the start
+  except(['input@q', 'section'], log()),           // log everything but the noisy keys
+];
+</code-block>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>One event needs to bypass a guard, or be the only one it checks</li><li>A debugging hook should ignore noisy events</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>The rule depends on state, not on the key: use <a href="#middleware-library-when"><code>when</code></a></li></ul></div>
+</div>
+
+<h2>Putting them together</h2>
+<p>Hooks run top to bottom, and each sees what the previous one returned. A working order:</p>
+<code-block>
+export const middleware = [
+  except('click@reset', allow(FLOW)),   // 1. guards: refuse impossible states first
+  derive({ total: sumOf }),             // 2. computed fields
+  validate(rules),                      // 3. annotations that may read them
+  history({ skip: ['input@note'] }),    // 4. features that record what survived
+  persist(local, { key: 'order' }),     // 5. side effects on commit
+  log(),                                // 6. the final verdict
+];
+</code-block>
+<p>Every option is listed in the <a href="reference.html#api-middleware">reference</a>.</p>

@@ -56,7 +56,7 @@ export const tasks = {
 </code-block>
 
 <h2>Disclosure</h2>
-<p>Built-in behaviors are out of scope for the prototype, but most are a few lines. Start from a native <code>&lt;details&gt;</code> when you can; when you can't:</p>
+<p>Built-in behaviors are out of scope for now, but most are a few lines. Start from a native <code>&lt;details&gt;</code> when you can; when you can't:</p>
 <code-block file="components/disclosure.js">
 export const init = ({ refs }) => ({ open: !refs.panel.hidden });
 export const on = { 'click@button': s => ({ open: !s.open }) };

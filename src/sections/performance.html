@@ -21,7 +21,7 @@
 </table></div>
 
 <h2>Freezing</h2>
-<p>State is deep-frozen on every commit. Freezing skips objects that are already frozen, so unchanged branches of the tree cost nothing. The prototype always freezes; measuring the cost on large states is on the list.</p>
+<p>State is deep-frozen on every commit. Freezing skips objects that are already frozen, so unchanged branches of the tree cost nothing. GlyphJs always freezes; measuring the cost on large states is on the list.</p>
 
 <h2>Measure</h2>
 <p><code>start()</code> returns <code>stats.views</code>, a run count per <code>component.ref</code>. The <a href="views.html">Views</a> section shows it live. If a view runs more than you expect, it probably reads something broad (like a whole array) where a narrower path would do.</p>

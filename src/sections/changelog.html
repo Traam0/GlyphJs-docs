@@ -1,0 +1,27 @@
+<p>Every release is on <a href="https://www.npmjs.com/package/@traam0/glyphjs">npm</a> with provenance, and tagged on <a href="https://github.com/Traam0/GlyphJs/releases">GitHub</a>. Older docs stay online, frozen as they were for that release.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Version</th><th>Released</th><th>Docs</th></tr></thead>
+  <tbody>
+    <tr><td><code>0.2.0</code></td><td>2026-12-08</td><td>This site</td></tr>
+    <tr><td><code>0.1.0</code></td><td>2026-12-07</td><td><a href="/v/0.1.0">v0.1.0 docs</a></td></tr>
+  </tbody>
+</table></div>
+
+<h2>0.2.0</h2>
+<p>Everything from 0.1 keeps working; nothing was removed or renamed.</p>
+<h3>Added</h3>
+<ul>
+  <li><strong>Built-in middleware</strong> in <code>glyph/middleware.js</code>: <code>validate</code>, <code>derive</code>, <code>reject</code>, <code>allow</code>, <code>history</code>, <code>log</code>, and <code>slice</code>, <code>when</code>, <code>only</code>, <code>except</code> to scope them. See <a href="middleware-library.html">Built-in middleware</a>.</li>
+  <li><strong>Owned keys.</strong> An object middleware may list <code>keys</code> it handles without a reducer. <a href="middleware.html#owned-keys">Details</a>.</li>
+  <li><strong><code>send</code> to several children.</strong> <code>{ send: ['a', 'b'], event }</code> and <code>io.send(['a', 'b'], event)</code> deliver one event to each ref; all refs are checked before any delivery.</li>
+  <li><strong>Debounce and throttle</strong> for tasks: <code>{ debounce: ms, run }</code> and <code>{ throttle: ms, run }</code>. <a href="tasks.html#debounce-and-throttle">Details</a>.</li>
+  <li>TypeScript declarations for all of the above, including <code>src/middleware.d.ts</code>.</li>
+</ul>
+<h3>Upgrading</h3>
+<p>Bump the dependency. If you wrote your own debounce with <code>io.timer.delay</code> in a <code>latest</code> task, or your own undo middleware, the built-ins can replace them, but both old patterns still work.</p>
+<code-block lang="sh">
+npm install @traam0/glyphjs@^0.2.0
+</code-block>
+
+<h2>0.1.0</h2>
+<p>The first public release: discovery and lazy loading with event replay, reducers and tracked views, keyed lists that adopt server markup, tasks with <code>io</code> and concurrency modes, <code>emit</code>, <code>send</code> and <code>dispatch</code>, stores, middleware, and <code>persist</code> with local, cookie and IndexedDB backends. <a href="/v/0.1.0">Read the v0.1.0 docs</a>.</p>
