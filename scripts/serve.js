@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,6 +14,7 @@ const types = {
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
   '.txt': 'text/plain; charset=utf-8',
 };
 const csp = "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'";
@@ -27,6 +29,7 @@ createServer(async (req, res) => {
   let path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   if (path.endsWith('.html')) return res.writeHead(308, { location: path.replace(/(?:^|\/)index\.html$/, '/').replace(/\.html$/, '') }).end();
   if (path.endsWith('/')) path += 'index.html';
+  else if (existsSync(join(site, path, 'index.html'))) path += '/index.html'; // /v/0.1.0 is a directory, though it looks like it has an extension
   else if (!extname(path)) path += '.html';
   const file = locate(path);
   if (!file) return res.writeHead(403).end('Forbidden');

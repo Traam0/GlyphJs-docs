@@ -9,8 +9,9 @@ const dist = path('dist/');
 
 const site = [
   'index.html', 'guide.html', 'reference.html', 'examples.html', 'why.html',
-  'docs.css', 'main.js', 'boot.js', 'logo.svg', 'grain.svg', 'robots.txt', 'sitemap.xml', 'social.png',
+  'docs.css', 'versions.css', 'main.js', 'boot.js', 'logo.svg', 'grain.svg', 'robots.txt', 'sitemap.xml', 'social.png',
   'components', 'stores', 'data', 'icons',
+  'v', // frozen copies of older versions, made by scripts/archive.js
 ];
 const library = 'node_modules/@traam0/glyphjs/src';
 
