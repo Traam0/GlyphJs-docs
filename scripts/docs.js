@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PAGES, SECTIONS, SITE } from '../src/site.js';
+import { versionMenu } from './versions.js';
 
 const docs = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, docs), 'utf8').replace(/\r\n?/g, '\n');
@@ -121,19 +122,19 @@ const navLabel = p => (p.navShort ? `${p.navShort}<span class="nav-extra">${p.na
 
 const header = page => `<header class="topbar">
   <a class="brand" href="/" aria-label="GlyphJs home">${mark}<span class="wordmark">GlyphJs</span></a>
-  <span class="version">v0.1.0 · prototype</span>
+  ${versionMenu(SITE.version, icon('chevron-down'))}
   <nav class="top-links" aria-label="Site">
 ${PAGES.filter(p => !p.home).map(p => `    <a href="/${p.slug}"${p === page ? ' aria-current="page"' : ''}>${navLabel(p)}</a>`).join('\n')}
   </nav>
   <button class="theme-toggle" data-ref="toggle" type="button" aria-label="Theme">
-    <span class="theme-icon" aria-hidden="true">${icon('theme-auto')}${icon('theme-light')}${icon('theme-dark')}</span>
-    <span class="theme-label"><span class="l-auto">Auto</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
+    <span class="theme-icon" aria-hidden="true">${icon('theme-twilight')}${icon('theme-light')}${icon('theme-dark')}</span>
+    <span class="theme-label"><span class="l-twilight">Twilight</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
   </button>
 </header>`;
 
 const sidebar = page => `<nav data-c="toc" data-load="eager" class="toc" aria-label="${esc(page.title)} sections">
   <button class="menu-toggle" data-ref="menu" type="button" aria-expanded="false"><span data-ref="menuLabel">Sections</span>${icon('chevron-down')}</button>
-  <div class="toc-body" data-ref="panel">
+  <div class="toc-body collapsed" data-ref="panel">
     <label class="search">
       <span class="sr-only">Filter sections</span>
       <span class="search-field">
@@ -261,8 +262,7 @@ function seoHead(page) {
   const image = SITE.image && (abs(SITE.image) ?? SITE.image);
   const tags = [
     url && `<link rel="canonical" href="${esc(url)}">`,
-    `<meta name="theme-color" content="${SITE.themeColor.light}" media="(prefers-color-scheme: light)">`,
-    `<meta name="theme-color" content="${SITE.themeColor.dark}" media="(prefers-color-scheme: dark)">`,
+    `<meta name="theme-color" content="${SITE.themeColor}">`,
     `<meta property="og:type" content="${page.home ? 'website' : 'article'}">`,
     `<meta property="og:site_name" content="${esc(SITE.name)}">`,
     `<meta property="og:title" content="${esc(titleOf(page))}">`,
@@ -302,6 +302,7 @@ const layout = (page, content) => `<!doctype html>
 ${seoHead(page)}
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="versions.css">
 <script type="module" src="main.js"></script>
 </head>
 <body class="${page.home ? 'is-home' : 'is-doc'}">
@@ -314,7 +315,8 @@ ${header(page)}
 ${content}
 <footer class="foot">
   <span class="foot-mark">${mark}</span>
-  <p>GlyphJs prototype. Zero dependencies, no build step for the library. This site is built with GlyphJs.</p>
+  <p>GlyphJs. Zero dependencies, no build step for the library. This site is built with GlyphJs.</p>
+  <p class="foot-versions">Docs for v${SITE.version} · <a href="/reference#changelog">Changelog</a>${SITE.archives.map(v => ` · <a href="/v/${v}">v${v}</a>`).join('')}</p>
 </footer>
 </div>
 </div>

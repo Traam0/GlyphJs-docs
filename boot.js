@@ -5,8 +5,8 @@
 (() => {
   const shell = document.currentScript.parentElement;
   shell.classList.add('js');
-  let mode = 'auto';
-  try { mode = JSON.parse(localStorage.getItem('glyph-docs:theme'))?.mode ?? 'auto'; } catch {}
+  let mode = 'twilight';
+  try { mode = JSON.parse(localStorage.getItem('glyph-docs:theme'))?.mode ?? 'twilight'; } catch {}
   if (mode === 'light' || mode === 'dark') shell.dataset.theme = mode;
-  shell.dataset.mode = mode in { auto: 1, light: 1, dark: 1 } ? mode : 'auto';
+  shell.dataset.mode = mode in { twilight: 1, light: 1, dark: 1 } ? mode : 'twilight';
 })();

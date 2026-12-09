@@ -92,36 +92,42 @@
   --shadow-3: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 2px 6px rgb(0 0 0 / 0.35), 0 24px 56px -24px rgb(0 0 0 / 0.7);
   color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  .shell:not([data-theme="light"]) {
-    --bg: #0b0b0c;
-    --bg-glow: rgb(255 106 31 / 0.09);
-    --surface: #121214;
-    --surface-2: #17171a;
-    --raised: #1c1c20;
-    --line: rgb(239 235 230 / 0.08);
-    --line-strong: rgb(239 235 230 / 0.15);
-    --ink: #efebe6;
-    --ink-2: #b4afa8;
-    --ink-3: #807b75;
-    --accent: #ff7a33;
-    --lime: #c6f65a;
-    --lime-bg: rgb(198 246 90 / 0.1);
-    --mark-ink: #efebe6;
-    --lime-glow: rgb(198 246 90 / 0.05);
-    --vignette: rgb(0 0 0 / 0.55);
-    --dots: rgb(239 235 230 / 0.07);
-    --grain: 0.35;
-    --panel: rgb(22 22 25 / 0.6);
-    --panel-solid: rgb(21 21 24 / 0.97);
-    --hl: rgb(255 106 31 / 0.12);
-    --shadow-1: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(0 0 0 / 0.35), 0 3px 8px -3px rgb(0 0 0 / 0.4);
-    --shadow-2: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 2px 4px rgb(0 0 0 / 0.3), 0 12px 28px -12px rgb(0 0 0 / 0.55);
-    --shadow-3: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 2px 6px rgb(0 0 0 / 0.35), 0 24px 56px -24px rgb(0 0 0 / 0.7);
-    color-scheme: dark;
-  }
-  html:not(:has(.shell[data-theme="light"])) { background: #0b0b0c; }
+/* Twilight: the hour between light and dark, the same on every device.
+   A dusty violet sky, an ember sunset glowing from the top corner and the
+   first lime star low on the other side. It is the default before a choice
+   is made, and without JS. */
+.shell:not([data-theme="light"]):not([data-theme="dark"]) {
+  --bg: #36304d;
+  --bg-glow: rgb(255 128 102 / 0.22);
+  --surface: #3e3857;
+  --surface-2: #443e5e;
+  --raised: #4a4365;
+  --line: rgb(236 228 255 / 0.11);
+  --line-strong: rgb(236 228 255 / 0.2);
+  --ink: #f7f2ff;
+  --ink-2: #d8cfec;
+  --ink-3: #aea3c8;
+  --accent: #ffa064;
+  --lime: #d4f57f;
+  --lime-bg: rgb(212 245 127 / 0.14);
+  --mark-ink: #f7f2ff;
+  --lime-glow: rgb(120 230 200 / 0.10);
+  --vignette: rgb(16 10 36 / 0.45);
+  --dots: rgb(236 228 255 / 0.09);
+  --grain: 0.4;
+  --panel: rgb(66 59 94 / 0.6);
+  --panel-solid: rgb(62 56 87 / 0.98);
+  --hl: rgb(255 150 110 / 0.17);
+  --shadow-1: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 1px 2px rgb(14 8 32 / 0.3), 0 3px 8px -3px rgb(14 8 32 / 0.35);
+  --shadow-2: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 2px 4px rgb(14 8 32 / 0.25), 0 12px 28px -12px rgb(14 8 32 / 0.5);
+  --shadow-3: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 2px 6px rgb(14 8 32 / 0.3), 0 24px 56px -24px rgb(14 8 32 / 0.6);
+  color-scheme: dark;
 }
+/* The sky: deeper at the top, warming toward the horizon. */
+.shell:not([data-theme="light"]):not([data-theme="dark"]) .backdrop {
+  background: linear-gradient(180deg, #2c2644 0%, #36304d 42%, #43344f 78%, #4d3850 100%);
+}
+html { background: #36304d; }
 html:has(.shell[data-theme="dark"]) { background: #0b0b0c; }
 html:has(.shell[data-theme="light"]) { background: #f4f2ee; }
 
@@ -248,10 +254,10 @@ kbd {
 .theme-toggle:hover { color: var(--ink); }
 .theme-toggle:active { transform: scale(0.94); }
 .theme-label > span { display: none; }
-.shell:not([data-mode]) .l-auto, .shell[data-mode="auto"] .l-auto, .shell[data-mode="light"] .l-light, .shell[data-mode="dark"] .l-dark { display: inline; }
+.shell:not([data-mode]) .l-twilight, .shell[data-mode="twilight"] .l-twilight, .shell[data-mode="light"] .l-light, .shell[data-mode="dark"] .l-dark { display: inline; }
 .theme-icon { display: grid; place-items: center; width: 18px; height: 18px; }
 .theme-icon .icon { grid-area: 1 / 1; width: 18px; height: 18px; display: none; vertical-align: baseline; }
-.shell:not([data-mode]) .icon-theme-auto, .shell[data-mode="auto"] .icon-theme-auto,
+.shell:not([data-mode]) .icon-theme-twilight, .shell[data-mode="twilight"] .icon-theme-twilight,
 .shell[data-mode="light"] .icon-theme-light, .shell[data-mode="dark"] .icon-theme-dark { display: block; animation: theme-pop var(--t-spring) var(--spring) both; }
 @keyframes theme-pop { from { transform: rotate(-60deg) scale(0.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .theme-icon .icon { animation: none !important; } }
@@ -299,8 +305,13 @@ kbd {
 /* sidebar */
 .menu-toggle { display: none; }
 .search {
-  position: sticky; top: -16px; z-index: 1; display: flex; align-items: center; margin: -16px -12px 8px; padding: 16px 12px 10px;
-  background: linear-gradient(var(--panel-solid) 70%, transparent);
+  position: sticky; top: -16px; z-index: 3; display: flex; align-items: center; margin: -16px -12px 8px; padding: 16px 12px 10px;
+  background: var(--panel-solid);
+}
+/* Links scroll under the filter: a short fade below it, not a see-through box. */
+.search::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; pointer-events: none;
+  background: linear-gradient(var(--panel-solid), transparent);
 }
 .search-field { position: relative; display: flex; align-items: center; width: 100%; }
 .search svg { position: absolute; left: 12px; width: 15px; height: 15px; fill: none; stroke: var(--ink-3); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
@@ -1009,6 +1020,7 @@ tbody tr:hover { background: var(--hl); }
   .sidebar { position: sticky; top: calc(var(--top) + 8px); z-index: 10; max-height: none; padding: 8px; overflow: visible; }
   .toc-body { max-height: min(62vh, 520px); overflow: auto; overscroll-behavior: contain; padding: 12px 4px 4px; }
   .search { position: static; margin: 0 0 8px; padding: 0; background: none; }
+  .search::after { display: none; }
   .js .menu-toggle {
     display: flex; align-items: center; justify-content: space-between; width: 100%; height: 42px; padding: 0 14px;
     border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink);
@@ -1017,7 +1029,9 @@ tbody tr:hover { background: var(--hl); }
   .menu-toggle .icon { width: 18px; height: 18px; color: var(--ink-3); transition: transform var(--t-spring) var(--spring); }
   .js .menu-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
   .toc-body { transform-origin: top; animation: drop var(--t-spring) var(--spring); }
-  .toc-body.collapsed { display: none; }
+  /* Rendered collapsed, and hidden only once boot.js has added .js before first
+     paint: no open-then-close flash, and without JS the list stays visible. */
+  .js .toc-body.collapsed { display: none; }
   @keyframes drop { from { opacity: 0; transform: translateY(-8px) scaleY(0.96); } }
   .page { padding-top: 28px; }
   .doc-section { scroll-margin-top: 64px; }
@@ -1110,3 +1124,15 @@ tbody tr:hover { background: var(--hl); }
   .ex-steps li { font-size: 11.5px; }
   .ex-steps li::before { content: none; }
 }
+
+/* ------------------------------------------------------------ use it when / look elsewhere */
+
+.fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.fit > div { padding: 14px 16px 12px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); }
+.fit-yes { box-shadow: inset 3px 0 0 var(--lime); }
+.fit-no { box-shadow: inset 3px 0 0 var(--line-strong); }
+.fit .fit-title { margin: 0 0 6px; font: 600 11px/1.4 var(--sans); text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-3); }
+.fit-yes .fit-title { color: var(--lime); }
+.fit ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.fit li + li { margin-top: 3px; }
+@media (max-width: 640px) { .fit { grid-template-columns: minmax(0, 1fr); } }

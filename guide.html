@@ -8,8 +8,7 @@
 <meta name="color-scheme" content="dark light">
 <title>GlyphJs Guide: components, events, tasks and stores</title>
 <link rel="canonical" href="https://glyphjs.vercel.app/guide">
-<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#36304d">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="GlyphJs">
 <meta property="og:title" content="GlyphJs Guide: components, events, tasks and stores">
@@ -25,6 +24,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GlyphJs","item":"https://glyphjs.vercel.app/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://glyphjs.vercel.app/guide"}]}</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="versions.css">
 <script type="module" src="main.js"></script>
 </head>
 <body class="is-doc">
@@ -35,7 +35,14 @@
 <div class="backdrop" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="/" aria-label="GlyphJs home"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg><span class="wordmark">GlyphJs</span></a>
-  <span class="version">v0.1.0 · prototype</span>
+  <details class="versions">
+    <summary class="version" aria-label="Version 0.2.0. Other versions">v0.2.0<svg class="icon icon-chevron-down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></summary>
+    <div class="versions-menu">
+      <a href="/" aria-current="true"><span>v0.2.0</span><span class="tag">latest</span></a>
+      <a href="/v/0.1.0"><span>v0.1.0</span></a>
+      <a class="versions-all" href="/reference#changelog"><span>Changelog and all versions</span></a>
+    </div>
+  </details>
   <nav class="top-links" aria-label="Site">
     <a href="/guide" aria-current="page">Guide</a>
     <a href="/examples">Examples</a>
@@ -43,15 +50,15 @@
     <a href="/why">Why<span class="nav-extra"> GlyphJs</span></a>
   </nav>
   <button class="theme-toggle" data-ref="toggle" type="button" aria-label="Theme">
-    <span class="theme-icon" aria-hidden="true"><svg class="icon icon-theme-auto" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg class="icon icon-theme-light" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.64 5.64l1.27 1.27M17.09 17.09l1.27 1.27M5.64 18.36l1.27-1.27M17.09 6.91l1.27-1.27"/></svg><svg class="icon icon-theme-dark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7z"/></svg></span>
-    <span class="theme-label"><span class="l-auto">Auto</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
+    <span class="theme-icon" aria-hidden="true"><svg class="icon icon-theme-twilight" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16.5a4.5 4.5 0 0 1 9 0z" fill="currentColor"/><path d="M12 6.5v2M5.8 10.3l1.4 1.4M18.2 10.3l-1.4 1.4M3 16.5h18M7 20h10"/></svg><svg class="icon icon-theme-light" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.64 5.64l1.27 1.27M17.09 17.09l1.27 1.27M5.64 18.36l1.27-1.27M17.09 6.91l1.27-1.27"/></svg><svg class="icon icon-theme-dark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7z"/></svg></span>
+    <span class="theme-label"><span class="l-twilight">Twilight</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
   </button>
 </header>
 <div class="layout">
 <aside class="sidebar">
 <nav data-c="toc" data-load="eager" class="toc" aria-label="Guide sections">
   <button class="menu-toggle" data-ref="menu" type="button" aria-expanded="false"><span data-ref="menuLabel">Sections</span><svg class="icon icon-chevron-down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button>
-  <div class="toc-body" data-ref="panel">
+  <div class="toc-body collapsed" data-ref="panel">
     <label class="search">
       <span class="sr-only">Filter sections</span>
       <span class="search-field">
@@ -85,7 +92,7 @@
         <p class="toc-title" data-ref="title">Working together</p>
         <ul data-ref="links">
           <li data-key="messages" data-words="emit send dispatch child parent"><a data-ref="link" href="#messages">Messages</a></li>
-          <li data-key="tasks" data-words="io fetch async side effects modes latest drop queue parallel"><a data-ref="link" href="#tasks">Tasks</a></li>
+          <li data-key="tasks" data-words="io fetch async side effects modes latest drop queue parallel debounce throttle"><a data-ref="link" href="#tasks">Tasks</a></li>
           <li data-key="requests" data-words="fetch http post api debounce throttle retry timeout abort optimistic"><a data-ref="link" href="#requests">Requests</a></li>
           <li data-key="stores" data-words="shared global cart uses"><a data-ref="link" href="#stores">Stores</a></li>
         </ul>
@@ -93,7 +100,8 @@
       <div class="toc-group" data-ref="group" data-key="g3">
         <p class="toc-title" data-ref="title">Going further</p>
         <ul data-ref="links">
-          <li data-key="middleware" data-words="validate guard reject approve adjust"><a data-ref="link" href="#middleware">Middleware</a></li>
+          <li data-key="middleware" data-words="validate guard reject approve adjust history undo allow derive log slice when only except keys"><a data-ref="link" href="#middleware">Middleware</a></li>
+          <li data-key="middleware-library" data-words="validate derive reject allow history undo redo log slice when only except state machine"><a data-ref="link" href="#middleware-library">Built-in middleware</a></li>
           <li data-key="persistence" data-words="localstorage cookie indexeddb idb save restore"><a data-ref="link" href="#persistence">Persistence</a></li>
           <li data-key="loading" data-words="data-load lazy visible idle eager interaction replay mutationobserver"><a data-ref="link" href="#loading">Loading</a></li>
           <li data-key="lifecycle" data-words="mount unmount remount phases cleanup errors"><a data-ref="link" href="#lifecycle">Lifecycle</a></li>
@@ -599,7 +607,7 @@
   <thead><tr><th>Message</th><th>Effect</th></tr></thead>
   <tbody>
     <tr><td><code>{ emit: 'counter:change', detail }</code></td><td>Bubbles a <code>CustomEvent</code> from this scope's root to its ancestors</td></tr>
-    <tr><td><code>{ send: 'qty', event: 'reset', detail }</code></td><td>Delivers <code>reset</code> to the child scope whose root is ref <code>qty</code>, loading it first if needed</td></tr>
+    <tr><td><code>{ send: 'qty', event: 'reset', detail }</code></td><td>Delivers <code>reset</code> to the child scope whose root is ref <code>qty</code>, loading it first if needed. <code>send: ['qty', 'size']</code> delivers the same event to each listed ref</td></tr>
     <tr><td><code>{ dispatch: 'cart/item-added', detail }</code></td><td>Delivers to the store <code>cart</code></td></tr>
   </tbody>
 </table></div>
@@ -710,6 +718,7 @@
       <li>GlyphJs looks <code>qty</code> up among the parent's own refs. It must be a <code>data-ref</code> on a direct child that has <code>data-c</code>, and its module is loaded first if needed. If two elements share the ref, the first wins.</li>
       <li>Only that child gets <code>reset</code>, as an ordinary event. Its other siblings (gallery, reviews), the parent's sibling (cart) and every ancestor (page) never see it.</li>
       <li>It does not drill down. Refs inside a child belong to the child, so the parent cannot reach hint or stars. If qty should wake hint, qty's own reducer returns <code>{ send: 'hint', event: 'reset' }</code>.</li>
+      <li>To reach several children with the same event, list their refs: <code>{ send: ['qty', 'gallery'], event: 'reset' }</code>. Every ref is checked first, so a typo delivers to none of them; duplicates are delivered once.</li>
     </ol>
   </figcaption>
 </figure>
@@ -801,16 +810,16 @@
 
 <span class="tok-kw">export</span> <span class="tok-kw">const</span> tasks = <span class="tok-pun">{</span>
   <span class="tok-str">'input@query'</span>: <span class="tok-pun">{</span>
-    mode: <span class="tok-str">'latest'</span><span class="tok-pun">,</span> <span class="tok-com">// a new keystroke aborts the previous search</span>
+    mode: <span class="tok-str">'latest'</span><span class="tok-pun">,</span> <span class="tok-com">// a new search aborts the one in flight</span>
+    debounce: <span class="tok-num">250</span><span class="tok-pun">,</span>  <span class="tok-com">// start only after 250 ms without a keystroke</span>
     run: <span class="tok-kw">async</span> <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">,</span> io<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">{</span>
-      <span class="tok-kw">await</span> io.timer.<span class="tok-fn">delay</span><span class="tok-pun">(</span><span class="tok-num">250</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
       <span class="tok-kw">const</span> all = <span class="tok-kw">await</span> <span class="tok-pun">(</span><span class="tok-kw">await</span> io.<span class="tok-fn">fetch</span><span class="tok-pun">(</span><span class="tok-str">'data/fruits.json'</span><span class="tok-pun">)</span><span class="tok-pun">)</span>.<span class="tok-fn">json</span><span class="tok-pun">(</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
       io.<span class="tok-fn">emit</span><span class="tok-pun">(</span><span class="tok-str">'results'</span><span class="tok-pun">,</span> <span class="tok-fn">matches</span><span class="tok-pun">(</span>all<span class="tok-pun">,</span> s.query<span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
     <span class="tok-pun">}</span><span class="tok-pun">,</span>
   <span class="tok-pun">}</span><span class="tok-pun">,</span>
 <span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
 </figure>
-<p>A task is a function (mode <code>latest</code>) or <code>{ mode, run }</code>. Its state argument is the state when it started and doesn't change afterwards, which is why results come back as events: the reducer merges them into whatever the state is by then.</p>
+<p>A task is a function (mode <code>latest</code>) or <code>{ mode, debounce, throttle, run }</code>. Its state argument is the state when it started and doesn't change afterwards, which is why results come back as events: the reducer merges them into whatever the state is by then.</p>
 
 <h3 id="tasks-concurrency-modes"><a class="anchor" href="#tasks-concurrency-modes" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Concurrency modes</h3>
 <p>What happens when the same key fires while a run is still busy:</p>
@@ -820,6 +829,25 @@
   <div class="mode"><code>queue</code><p>Run one after another, in order. Right for ordered saves.</p><div class="lane"><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div>
   <div class="mode"><code>parallel</code><p>Run everything at once.</p><div class="lane par"><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div>
 </div>
+<p>Modes are set per task, so one component can mix them: <code>latest</code> for its search, <code>drop</code> for its submit button. Each key keeps its own runs, per component instance.</p>
+
+<h3 id="tasks-debounce-and-throttle"><a class="anchor" href="#tasks-debounce-and-throttle" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Debounce and throttle</h3>
+<p>Two optional fields decide <em>when</em> a run starts; the mode still decides what happens to a run already busy.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Field</th><th>Behaviour</th><th>Right for</th></tr></thead>
+  <tbody>
+    <tr><td><code>debounce: ms</code></td><td>Each event restarts a timer. One run starts after <code>ms</code> of quiet, with the state and event of the last one</td><td>Search as you type, autosave</td></tr>
+    <tr><td><code>throttle: ms</code></td><td>Runs on the first event, then ignores events for <code>ms</code>. No trailing run</td><td>Scroll and resize tracking</td></tr>
+  </tbody>
+</table></div>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> tasks = <span class="tok-pun">{</span>
+  <span class="tok-str">'input@query'</span>: <span class="tok-pun">{</span> debounce: <span class="tok-num">250</span><span class="tok-pun">,</span> run: search <span class="tok-pun">}</span><span class="tok-pun">,</span>
+  scroll: <span class="tok-pun">{</span> throttle: <span class="tok-num">100</span><span class="tok-pun">,</span> run: track <span class="tok-pun">}</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<p>A task can't have both. The reducer still runs on every event, so the UI responds at once; only the side effect waits. A pending debounced run is cancelled when the component unmounts.</p>
 
 <h3 id="tasks-cancellation"><a class="anchor" href="#tasks-cancellation" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Cancellation</h3>
 <p>Each run has its own <code>io.signal</code>. It aborts when:</p>
@@ -1053,13 +1081,236 @@
 <div class="table-wrap"><table>
   <thead><tr><th>Hook</th><th>When</th></tr></thead>
   <tbody>
+    <tr><td><code>keys</code></td><td>Optional. Event keys this middleware handles without a reducer (see below)</td></tr>
     <tr><td><code>update(next, prev, event, key)</code></td><td>Pure. Every update, as above</td></tr>
     <tr><td><code>start(ctl)</code></td><td>On mount (components) or first use (stores)</td></tr>
     <tr><td><code>commit(state, prev, ctl)</code></td><td>After each committed change</td></tr>
   </tbody>
 </table></div>
 <p><code>ctl</code> has <code>name</code>, <code>props</code>, <code>signal</code> and <code>update(fn)</code>. An update queued with <code>ctl.update</code> still passes through the pure hooks, so restored or external data is validated like any other change. <a href="#persistence">Persistence</a> is built this way.</p>
+
+<h3 id="middleware-owned-keys"><a class="anchor" href="#middleware-owned-keys" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Owned keys</h3>
+<p>An object middleware can list event <code>keys</code> it handles itself. Those keys work with no reducer: the component listens for them, and the update goes straight to the middleware. This is how <code>history()</code> answers <code>undo</code> without a reducer that pretends to change something.</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">const</span> clear = <span class="tok-pun">{</span>
+  keys: <span class="tok-pun">[</span><span class="tok-str">'click@clear'</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
+  update: <span class="tok-pun">(</span>next<span class="tok-pun">,</span> prev<span class="tok-pun">,</span> e<span class="tok-pun">,</span> key<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span>key === <span class="tok-str">'click@clear'</span> ? <span class="tok-pun">{</span> ...next<span class="tok-pun">,</span> items: <span class="tok-pun">[</span><span class="tok-pun">]</span> <span class="tok-pun">}</span> : next<span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure>
+
+<h3 id="middleware-built-in-middleware"><a class="anchor" href="#middleware-built-in-middleware" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Built-in middleware</h3>
+<p>Ten common patterns ship ready to use: <code>validate</code>, <code>derive</code>, <code>reject</code>, <code>allow</code>, <code>history</code>, <code>log</code>, and <code>slice</code>, <code>when</code>, <code>only</code> and <code>except</code> to scope them. <a href="#middleware-library">Built-in middleware</a> shows each one with an example and when to reach for it.</p>
 <div class="callout tip"><p><strong>See them run:</strong> middleware that <a href="/examples#ex-clamp">adjusts</a>, <a href="/examples#ex-flow">rejects</a>, <a href="/examples#ex-undo">keeps history</a> and <a href="/examples#ex-draft">persists</a>.</p></div>
+</section>
+
+<section id="middleware-library" class="doc-section" aria-labelledby="middleware-library-title">
+<header class="section-head">
+<p class="crumb">Going further</p>
+<h2 id="middleware-library-title"><a class="anchor" href="#middleware-library" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Built-in middleware</h2>
+<p class="lead">Ten ready-made middleware, each with an example and when to use it.</p>
+</header>
+<p>Import them from <code>glyph/middleware.js</code>. Each call returns an ordinary middleware entry, so they mix freely with your own functions in the same <code>middleware</code> array.</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">import</span> <span class="tok-pun">{</span> validate<span class="tok-pun">,</span> derive<span class="tok-pun">,</span> reject<span class="tok-pun">,</span> allow<span class="tok-pun">,</span> history<span class="tok-pun">,</span> log<span class="tok-pun">,</span> slice<span class="tok-pun">,</span> when<span class="tok-pun">,</span> only<span class="tok-pun">,</span> except <span class="tok-pun">}</span> <span class="tok-kw">from</span> <span class="tok-str">'./glyph/middleware.js'</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>Middleware</th><th>Kind</th><th>In one line</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#middleware-library-validate"><code>validate</code></a></td><td>annotate</td><td>Error messages in state, never a blocked keystroke</td></tr>
+    <tr><td><a href="#middleware-library-derive"><code>derive</code></a></td><td>annotate</td><td>Computed fields that can't go stale</td></tr>
+    <tr><td><a href="#middleware-library-reject"><code>reject</code></a></td><td>guard</td><td>Refuse updates that break a rule</td></tr>
+    <tr><td><a href="#middleware-library-allow"><code>allow</code></a></td><td>guard</td><td>A field that moves only along listed transitions</td></tr>
+    <tr><td><a href="#middleware-library-history"><code>history</code></a></td><td>feature</td><td>Undo and redo, with no reducer</td></tr>
+    <tr><td><a href="#middleware-library-log"><code>log</code></a></td><td>debug</td><td>One console line per update</td></tr>
+    <tr><td><a href="#middleware-library-slice"><code>slice</code></a></td><td>scope</td><td>Middleware for one branch of the state</td></tr>
+    <tr><td><a href="#middleware-library-when"><code>when</code></a></td><td>scope</td><td>Middleware that runs only on some updates</td></tr>
+    <tr><td><a href="#middleware-library-only-and-except"><code>only</code>, <code>except</code></a></td><td>scope</td><td>Middleware for, or for all but, some event keys</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="middleware-library-validate"><a class="anchor" href="#middleware-library-validate" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>validate</h3>
+<p>Checks fields after every update and on mount, and writes the result into state: <code>errors</code> maps each failing field to its message, <code>valid</code> is <code>true</code> when none fail. It never rejects, so typing is never blocked; views decide when to show a message.</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">components/signup.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">const</span> rules = <span class="tok-pun">{</span>
+  email: v <span class="tok-pun">=&gt;</span> /^\S+@\S+\.\S+$/.<span class="tok-fn">test</span><span class="tok-pun">(</span>v<span class="tok-pun">)</span> || <span class="tok-str">'Enter a valid email.'</span><span class="tok-pun">,</span>
+  password: <span class="tok-pun">[</span>
+    v <span class="tok-pun">=&gt;</span> v.length &gt;= <span class="tok-num">8</span> || <span class="tok-str">'Use at least 8 characters.'</span><span class="tok-pun">,</span>
+    v <span class="tok-pun">=&gt;</span> /\d/.<span class="tok-fn">test</span><span class="tok-pun">(</span>v<span class="tok-pun">)</span> || <span class="tok-str">'Add a number.'</span><span class="tok-pun">,</span>
+  <span class="tok-pun">]</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span><span class="tok-fn">validate</span><span class="tok-pun">(</span>rules<span class="tok-pun">)</span><span class="tok-pun">]</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
+  emailError: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> text: s.touched.email ? s.errors.email ?? <span class="tok-str">''</span> : <span class="tok-str">''</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  submit: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> disabled: !s.valid <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<p>A check returns <code>true</code> (or nothing) to pass, a string to fail with that message, or <code>false</code> to fail with <code>'Invalid'</code>. Several checks run in order and the first failure wins. Keys are paths, so <code>'address.zip'</code> works; <code>into</code> and <code>valid</code> rename the two fields.</p>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>A form shows messages as people type or on blur</li><li>A submit button should follow validity</li><li>Rules must also hold for restored or server data</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>A bad value must never be stored: use <a href="#middleware-library-reject"><code>reject</code></a></li><li>The check needs the server: run it in a <a href="#tasks">task</a></li></ul></div>
+</div>
+
+<h3 id="middleware-library-derive"><a class="anchor" href="#middleware-library-derive" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>derive</h3>
+<p>Writes computed fields after every update and once on mount. Reducers stop maintaining totals and counts by hand, so those fields can never disagree with the data they come from. A value equal to the current one (shallowly, for arrays and objects) keeps the old reference, so views that read it don't re-run.</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">components/cart.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span>
+  <span class="tok-fn">derive</span><span class="tok-pun">(</span><span class="tok-pun">{</span>
+    count: s <span class="tok-pun">=&gt;</span> s.items.<span class="tok-fn">reduce</span><span class="tok-pun">(</span><span class="tok-pun">(</span>n<span class="tok-pun">,</span> i<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> n + i.qty<span class="tok-pun">,</span> <span class="tok-num">0</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+    subtotal: s <span class="tok-pun">=&gt;</span> s.items.<span class="tok-fn">reduce</span><span class="tok-pun">(</span><span class="tok-pun">(</span>sum<span class="tok-pun">,</span> i<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> sum + i.qty * i.price<span class="tok-pun">,</span> <span class="tok-num">0</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+    shipping: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span>s.subtotal &gt;= <span class="tok-num">50</span> ? <span class="tok-num">0</span> : <span class="tok-num">4.9</span><span class="tok-pun">)</span><span class="tok-pun">,</span> <span class="tok-com">// sees subtotal, derived just above</span>
+  <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">]</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>Several reducers would otherwise update the same total</li><li>Other middleware (<code>validate</code>, <code>allow</code>) needs to read a computed value</li><li>A store exposes a summary many components read</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>Only one view needs the value: compute it in the view</li><li>The computation is async: use a task and an event</li></ul></div>
+</div>
+
+<h3 id="middleware-library-reject"><a class="anchor" href="#middleware-library-reject" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>reject</h3>
+<p>Refuses an update when a predicate <code>(next, prev, event, key)</code> is true. The state stays as it was, and the update's messages and task are dropped with it, as for any rejection.</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">components/seats.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span>
+  <span class="tok-fn">reject</span><span class="tok-pun">(</span>next <span class="tok-pun">=&gt;</span> next.selected.length &gt; next.max<span class="tok-pun">)</span><span class="tok-pun">,</span>         <span class="tok-com">// never more seats than allowed</span>
+  <span class="tok-fn">reject</span><span class="tok-pun">(</span><span class="tok-pun">(</span>next<span class="tok-pun">,</span> prev<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> prev.locked &amp;&amp; next !== prev<span class="tok-pun">)</span><span class="tok-pun">,</span>    <span class="tok-com">// nothing changes once booked</span>
+<span class="tok-pun">]</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>A state must be impossible, whatever the reducer returns</li><li>A rule spans several fields or several reducers</li><li>A refused update must also not send messages or start its task</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>People are typing: refusing input feels broken, annotate with <a href="#middleware-library-validate"><code>validate</code></a></li><li>The user should see why: return <code>{ ...prev, note }</code> from your own hook, as in <a href="/examples#ex-flow">this example</a></li></ul></div>
+</div>
+
+<h3 id="middleware-library-allow"><a class="anchor" href="#middleware-library-allow" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>allow</h3>
+<p>A state machine for one field. The table maps each value to the values it may change to; any other change to that field is rejected. A value missing from the table may not change at all.</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">components/order.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> FLOW = <span class="tok-pun">{</span>
+  cart: <span class="tok-pun">[</span><span class="tok-str">'paid'</span><span class="tok-pun">,</span> <span class="tok-str">'cancelled'</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
+  paid: <span class="tok-pun">[</span><span class="tok-str">'shipped'</span><span class="tok-pun">,</span> <span class="tok-str">'refunded'</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
+  shipped: <span class="tok-pun">[</span><span class="tok-str">'delivered'</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
+  delivered: <span class="tok-pun">[</span><span class="tok-str">'refunded'</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span>
+  <span class="tok-fn">except</span><span class="tok-pun">(</span><span class="tok-str">'click@reset'</span><span class="tok-pun">,</span> <span class="tok-fn">allow</span><span class="tok-pun">(</span>FLOW<span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">,</span> <span class="tok-com">// reset may jump back to cart from anywhere</span>
+<span class="tok-pun">]</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
+  ship: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> disabled: !FLOW<span class="tok-pun">[</span>s.status<span class="tok-pun">]</span>?.<span class="tok-fn">includes</span><span class="tok-pun">(</span><span class="tok-str">'shipped'</span><span class="tok-pun">)</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span> <span class="tok-com">// the same table drives the UI</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<p>The field defaults to <code>status</code>; <code>allow(FLOW, { field: 'order.stage' })</code> guards another one.</p>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>A field is a lifecycle: order status, upload state, wizard step</li><li>Several events can move it and you want one table, not checks in each reducer</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>The rule depends on more than the old and new value: use <a href="#middleware-library-reject"><code>reject</code></a></li><li>Some events must bypass it: wrap it in <a href="#middleware-library-only-and-except"><code>except</code></a></li></ul></div>
+</div>
+
+<h3 id="middleware-library-history"><a class="anchor" href="#middleware-library-history" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>history</h3>
+<p>Undo and redo as a feature of the component, not of its reducers. Every committed change pushes the previous state onto <code>past</code>; the undo and redo keys are <a href="#middleware-owned-keys">owned</a> by the middleware, so they need no reducer.</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">components/editor.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span>
+  <span class="tok-fn">history</span><span class="tok-pun">(</span><span class="tok-pun">{</span> undo: <span class="tok-str">'click@undo'</span><span class="tok-pun">,</span> redo: <span class="tok-str">'click@redo'</span><span class="tok-pun">,</span> skip: <span class="tok-pun">[</span><span class="tok-str">'input@draft'</span><span class="tok-pun">]</span><span class="tok-pun">,</span> limit: <span class="tok-num">100</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">]</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> shapes: <span class="tok-pun">[</span><span class="tok-pun">]</span><span class="tok-pun">,</span> draft: <span class="tok-str">''</span><span class="tok-pun">,</span> history: <span class="tok-pun">{</span> past: <span class="tok-pun">[</span><span class="tok-pun">]</span><span class="tok-pun">,</span> future: <span class="tok-pun">[</span><span class="tok-pun">]</span> <span class="tok-pun">}</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
+  undo: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> disabled: !s.history.past.length <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  redo: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> disabled: !s.history.future.length <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<p>History lives in state under <code>history</code> (rename it with <code>field</code>), so views can read it. Keys in <code>skip</code> change state without adding a step, which keeps one undo per meaningful change instead of one per keystroke. Restored or external data (<code>ctl.update</code>) never becomes a step. Snapshots share structure, so 50 of them cost little.</p>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>An editor, a drawing, a list people rearrange</li><li>Destructive actions should be reversible instead of confirmed</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>Changes are already saved to a server: undo there needs a request</li><li>State is huge and changes often: limit it, or keep history of a <a href="#middleware-library-slice"><code>slice</code></a></li></ul></div>
+</div>
+<div class="callout tip"><p><strong>Order:</strong> put <code>history</code> after any middleware that may reject, so a refused change never becomes an undo step. <a href="/examples#ex-undo">See it run.</a></p></div>
+
+<h3 id="middleware-library-log"><a class="anchor" href="#middleware-library-log" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>log</h3>
+<p>Prints one line per update: the component, the event key, the verdict and the fields that changed. It never alters the decision and never throws.</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span>
+  <span class="tok-fn">allow</span><span class="tok-pun">(</span>FLOW<span class="tok-pun">)</span><span class="tok-pun">,</span>
+  <span class="tok-fn">log</span><span class="tok-pun">(</span><span class="tok-pun">{</span> filter: key <span class="tok-pun">=&gt;</span> key !== <span class="tok-str">'input@search'</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span> <span class="tok-com">// last: logs the final verdict</span>
+<span class="tok-pun">]</span><span class="tok-pun">;</span>
+<span class="tok-com">// [glyph] order click@go changed { status: ['cart', 'paid'] }</span>
+<span class="tok-com">// [glyph] order click@go rejected</span></code></pre>
+</figure>
+<p>Put it last to see what was finally committed, first to see what the reducer returned. <code>label</code> replaces the component name; <code>logger</code> sends lines somewhere other than <code>console</code>.</p>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>Debugging why an update was refused or did nothing</li><li>Learning how events flow through a page</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>Shipping to production: leave it out, or pass a <code>filter</code></li></ul></div>
+</div>
+
+<h3 id="middleware-library-slice"><a class="anchor" href="#middleware-library-slice" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>slice</h3>
+<p>Runs middleware on one branch of the state as if it were the whole state. Inner hooks see only that branch, run only when it changed, and write back only to it. A rejection inside rejects the whole update.</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">components/checkout.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> shipping: <span class="tok-pun">{</span> name: <span class="tok-str">''</span><span class="tok-pun">,</span> zip: <span class="tok-str">''</span> <span class="tok-pun">}</span><span class="tok-pun">,</span> billing: <span class="tok-pun">{</span> card: <span class="tok-str">''</span> <span class="tok-pun">}</span><span class="tok-pun">,</span> step: <span class="tok-str">'shipping'</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span>
+  <span class="tok-fn">slice</span><span class="tok-pun">(</span><span class="tok-str">'shipping'</span><span class="tok-pun">,</span> <span class="tok-fn">validate</span><span class="tok-pun">(</span><span class="tok-pun">{</span> name: v <span class="tok-pun">=&gt;</span> !!v.<span class="tok-fn">trim</span><span class="tok-pun">(</span><span class="tok-pun">)</span> || <span class="tok-str">'Required.'</span><span class="tok-pun">,</span> zip: v <span class="tok-pun">=&gt;</span> /^\d<span class="tok-pun">{</span><span class="tok-num">5</span><span class="tok-pun">}</span>$/.<span class="tok-fn">test</span><span class="tok-pun">(</span>v<span class="tok-pun">)</span> || <span class="tok-str">'5 digits.'</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  <span class="tok-fn">slice</span><span class="tok-pun">(</span><span class="tok-str">'billing'</span><span class="tok-pun">,</span> <span class="tok-fn">validate</span><span class="tok-pun">(</span><span class="tok-pun">{</span> card: v <span class="tok-pun">=&gt;</span> v.length === <span class="tok-num">16</span> || <span class="tok-str">'16 digits.'</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">]</span><span class="tok-pun">;</span>
+<span class="tok-com">// state.shipping.errors, state.shipping.valid, state.billing.errors, state.billing.valid</span></code></pre>
+</figure>
+<p>Inner <code>start</code> and <code>commit</code> hooks get a <code>ctl</code> whose <code>update</code> changes only the branch, so <code>slice('prefs', persist(local, { key: 'prefs' }))</code> saves and restores just that part.</p>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>One component holds several independent parts, like the steps of a form</li><li>A reusable middleware expects a smaller shape than your state</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>The parts are really separate widgets: make them separate components</li></ul></div>
+</div>
+
+<h3 id="middleware-library-when"><a class="anchor" href="#middleware-library-when" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>when</h3>
+<p>Runs middleware only for updates where a test <code>(next, prev, event, key)</code> is true; every other update passes straight through. Inner <code>start</code> and <code>commit</code> hooks still always run.</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">components/profile.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span>
+  <span class="tok-com">// While saving, the form is frozen: edits are refused, the save's own events are not.</span>
+  <span class="tok-fn">when</span><span class="tok-pun">(</span>next <span class="tok-pun">=&gt;</span> next.status === <span class="tok-str">'saving'</span><span class="tok-pun">,</span> <span class="tok-fn">reject</span><span class="tok-pun">(</span><span class="tok-pun">(</span>next<span class="tok-pun">,</span> prev<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> next.form !== prev.form<span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">]</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>A rule applies only in some modes or states</li><li>An expensive hook should skip most updates</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>The condition is just the event key: <a href="#middleware-library-only-and-except"><code>only</code> and <code>except</code></a> read better</li></ul></div>
+</div>
+
+<h3 id="middleware-library-only-and-except"><a class="anchor" href="#middleware-library-only-and-except" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>only and except</h3>
+<p>Shorthands for <code>when</code> that test the event key. <code>only</code> runs its middleware for the listed keys; <code>except</code> runs it for every key but those.</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span>
+  <span class="tok-fn">only</span><span class="tok-pun">(</span><span class="tok-str">'submit@form'</span><span class="tok-pun">,</span> <span class="tok-fn">reject</span><span class="tok-pun">(</span>s <span class="tok-pun">=&gt;</span> !s.valid<span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">,</span>      <span class="tok-com">// the guard applies to submitting, not typing</span>
+  <span class="tok-fn">except</span><span class="tok-pun">(</span><span class="tok-str">'click@reset'</span><span class="tok-pun">,</span> <span class="tok-fn">allow</span><span class="tok-pun">(</span>FLOW<span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">,</span>              <span class="tok-com">// reset may jump back to the start</span>
+  <span class="tok-fn">except</span><span class="tok-pun">(</span><span class="tok-pun">[</span><span class="tok-str">'input@q'</span><span class="tok-pun">,</span> <span class="tok-str">'section'</span><span class="tok-pun">]</span><span class="tok-pun">,</span> <span class="tok-fn">log</span><span class="tok-pun">(</span><span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">,</span>           <span class="tok-com">// log everything but the noisy keys</span>
+<span class="tok-pun">]</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<div class="fit">
+  <div class="fit-yes"><p class="fit-title">Use it when</p><ul><li>One event needs to bypass a guard, or be the only one it checks</li><li>A debugging hook should ignore noisy events</li></ul></div>
+  <div class="fit-no"><p class="fit-title">Look elsewhere when</p><ul><li>The rule depends on state, not on the key: use <a href="#middleware-library-when"><code>when</code></a></li></ul></div>
+</div>
+
+<h3 id="middleware-library-putting-them-together"><a class="anchor" href="#middleware-library-putting-them-together" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Putting them together</h3>
+<p>Hooks run top to bottom, and each sees what the previous one returned. A working order:</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span>
+  <span class="tok-fn">except</span><span class="tok-pun">(</span><span class="tok-str">'click@reset'</span><span class="tok-pun">,</span> <span class="tok-fn">allow</span><span class="tok-pun">(</span>FLOW<span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">,</span>   <span class="tok-com">// 1. guards: refuse impossible states first</span>
+  <span class="tok-fn">derive</span><span class="tok-pun">(</span><span class="tok-pun">{</span> total: sumOf <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>             <span class="tok-com">// 2. computed fields</span>
+  <span class="tok-fn">validate</span><span class="tok-pun">(</span>rules<span class="tok-pun">)</span><span class="tok-pun">,</span>                      <span class="tok-com">// 3. annotations that may read them</span>
+  <span class="tok-fn">history</span><span class="tok-pun">(</span><span class="tok-pun">{</span> skip: <span class="tok-pun">[</span><span class="tok-str">'input@note'</span><span class="tok-pun">]</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>    <span class="tok-com">// 4. features that record what survived</span>
+  <span class="tok-fn">persist</span><span class="tok-pun">(</span>local<span class="tok-pun">,</span> <span class="tok-pun">{</span> key: <span class="tok-str">'order'</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>     <span class="tok-com">// 5. side effects on commit</span>
+  <span class="tok-fn">log</span><span class="tok-pun">(</span><span class="tok-pun">)</span><span class="tok-pun">,</span>                                <span class="tok-com">// 6. the final verdict</span>
+<span class="tok-pun">]</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<p>Every option is listed in the <a href="/reference#api-middleware">reference</a>.</p>
 </section>
 
 <section id="persistence" class="doc-section" aria-labelledby="persistence-title">
@@ -1337,7 +1588,7 @@
 </figure>
 
 <h3 id="recipes-disclosure"><a class="anchor" href="#recipes-disclosure" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Disclosure</h3>
-<p>Built-in behaviors are out of scope for the prototype, but most are a few lines. Start from a native <code>&lt;details&gt;</code> when you can; when you can't:</p>
+<p>Built-in behaviors are out of scope for now, but most are a few lines. Start from a native <code>&lt;details&gt;</code> when you can; when you can't:</p>
 <figure data-c="code" class="code ">
 <figcaption><span class="file">components/disclosure.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
 <pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">{</span> refs <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> open: !refs.panel.hidden <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
@@ -1470,7 +1721,7 @@
 </table></div>
 
 <h3 id="performance-freezing"><a class="anchor" href="#performance-freezing" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Freezing</h3>
-<p>State is deep-frozen on every commit. Freezing skips objects that are already frozen, so unchanged branches of the tree cost nothing. The prototype always freezes; measuring the cost on large states is on the list.</p>
+<p>State is deep-frozen on every commit. Freezing skips objects that are already frozen, so unchanged branches of the tree cost nothing. GlyphJs always freezes; measuring the cost on large states is on the list.</p>
 
 <h3 id="performance-measure"><a class="anchor" href="#performance-measure" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Measure</h3>
 <p><code>start()</code> returns <code>stats.views</code>, a run count per <code>component.ref</code>. The <a href="#views">Views</a> section shows it live. If a view runs more than you expect, it probably reads something broad (like a whole array) where a narrower path would do.</p>
@@ -1580,6 +1831,7 @@
     <li data-key="messages-naming" data-section="messages"><a data-ref="link" href="#messages-naming">Naming</a></li>
     <li data-key="tasks-declaring-a-task" data-section="tasks"><a data-ref="link" href="#tasks-declaring-a-task">Declaring a task</a></li>
     <li data-key="tasks-concurrency-modes" data-section="tasks"><a data-ref="link" href="#tasks-concurrency-modes">Concurrency modes</a></li>
+    <li data-key="tasks-debounce-and-throttle" data-section="tasks"><a data-ref="link" href="#tasks-debounce-and-throttle">Debounce and throttle</a></li>
     <li data-key="tasks-cancellation" data-section="tasks"><a data-ref="link" href="#tasks-cancellation">Cancellation</a></li>
     <li data-key="tasks-long-lived-tasks" data-section="tasks"><a data-ref="link" href="#tasks-long-lived-tasks">Long-lived tasks</a></li>
     <li data-key="tasks-failure" data-section="tasks"><a data-ref="link" href="#tasks-failure">Failure</a></li>
@@ -1595,6 +1847,18 @@
     <li data-key="middleware-approve-reject-adjust" data-section="middleware"><a data-ref="link" href="#middleware-approve-reject-adjust">Approve, reject, adjust</a></li>
     <li data-key="middleware-validation-without-blocking" data-section="middleware"><a data-ref="link" href="#middleware-validation-without-blocking">Validation without blocking</a></li>
     <li data-key="middleware-impure-hooks" data-section="middleware"><a data-ref="link" href="#middleware-impure-hooks">Impure hooks</a></li>
+    <li data-key="middleware-owned-keys" data-section="middleware"><a data-ref="link" href="#middleware-owned-keys">Owned keys</a></li>
+    <li data-key="middleware-built-in-middleware" data-section="middleware"><a data-ref="link" href="#middleware-built-in-middleware">Built-in middleware</a></li>
+    <li data-key="middleware-library-validate" data-section="middleware-library"><a data-ref="link" href="#middleware-library-validate">validate</a></li>
+    <li data-key="middleware-library-derive" data-section="middleware-library"><a data-ref="link" href="#middleware-library-derive">derive</a></li>
+    <li data-key="middleware-library-reject" data-section="middleware-library"><a data-ref="link" href="#middleware-library-reject">reject</a></li>
+    <li data-key="middleware-library-allow" data-section="middleware-library"><a data-ref="link" href="#middleware-library-allow">allow</a></li>
+    <li data-key="middleware-library-history" data-section="middleware-library"><a data-ref="link" href="#middleware-library-history">history</a></li>
+    <li data-key="middleware-library-log" data-section="middleware-library"><a data-ref="link" href="#middleware-library-log">log</a></li>
+    <li data-key="middleware-library-slice" data-section="middleware-library"><a data-ref="link" href="#middleware-library-slice">slice</a></li>
+    <li data-key="middleware-library-when" data-section="middleware-library"><a data-ref="link" href="#middleware-library-when">when</a></li>
+    <li data-key="middleware-library-only-and-except" data-section="middleware-library"><a data-ref="link" href="#middleware-library-only-and-except">only and except</a></li>
+    <li data-key="middleware-library-putting-them-together" data-section="middleware-library"><a data-ref="link" href="#middleware-library-putting-them-together">Putting them together</a></li>
     <li data-key="persistence-persist" data-section="persistence"><a data-ref="link" href="#persistence-persist">persist()</a></li>
     <li data-key="persistence-options" data-section="persistence"><a data-ref="link" href="#persistence-options">Options</a></li>
     <li data-key="persistence-backends" data-section="persistence"><a data-ref="link" href="#persistence-backends">Backends</a></li>
@@ -1638,7 +1902,8 @@
 </div>
 <footer class="foot">
   <span class="foot-mark"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg></span>
-  <p>GlyphJs prototype. Zero dependencies, no build step for the library. This site is built with GlyphJs.</p>
+  <p>GlyphJs. Zero dependencies, no build step for the library. This site is built with GlyphJs.</p>
+  <p class="foot-versions">Docs for v0.2.0 · <a href="/reference#changelog">Changelog</a> · <a href="/v/0.1.0">v0.1.0</a></p>
 </footer>
 </div>
 </div>

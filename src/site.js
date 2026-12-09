@@ -10,7 +10,10 @@ export const SITE = {
   tagline: 'Behavior for server-rendered HTML',
   image: 'social.png', // 1200×630 link preview, drawn from src/social.html by `npm run social`
   imageAlt: 'GlyphJs: behavior for server-rendered HTML. Zero dependencies, no build step, pure functions.',
-  themeColor: { light: '#f4f2ee', dark: '#0b0b0c' },
+  version: '0.2.0',
+  // Older versions, newest first. Each is a frozen copy of the site under v/<version>/, made by scripts/archive.js.
+  archives: ['0.1.0'],
+  themeColor: '#36304d', // the default Twilight palette; browser chrome before any choice
 };
 
 export const PAGES = [
@@ -39,12 +42,13 @@ export const PAGES = [
       ] },
       { title: 'Working together', sections: [
         { slug: 'messages', title: 'Messages', words: 'emit send dispatch child parent', lead: 'Components never call each other. They emit, send and dispatch.' },
-        { slug: 'tasks', title: 'Tasks', words: 'io fetch async side effects modes latest drop queue parallel', lead: 'The only place for side effects, with concurrency modes and cancellation built in.' },
+        { slug: 'tasks', title: 'Tasks', words: 'io fetch async side effects modes latest drop queue parallel debounce throttle', lead: 'The only place for side effects, with concurrency modes and cancellation built in.' },
         { slug: 'requests', title: 'Requests', words: 'fetch http post api debounce throttle retry timeout abort optimistic', lead: 'Loading and sending data from tasks: states, errors, cancellation, debouncing and retries.' },
         { slug: 'stores', title: 'Stores', words: 'shared global cart uses', lead: 'State shared by many components, with the same reducers and no DOM.' },
       ] },
       { title: 'Going further', sections: [
-        { slug: 'middleware', title: 'Middleware', words: 'validate guard reject approve adjust', lead: 'Pure hooks between the reducer and the commit: approve, reject or adjust every update.' },
+        { slug: 'middleware', title: 'Middleware', words: 'validate guard reject approve adjust history undo allow derive log slice when only except keys', lead: 'Pure hooks between the reducer and the commit: approve, reject or adjust every update.' },
+        { slug: 'middleware-library', title: 'Built-in middleware', words: 'validate derive reject allow history undo redo log slice when only except state machine', lead: 'Ten ready-made middleware, each with an example and when to use it.' },
         { slug: 'persistence', title: 'Persistence', words: 'localstorage cookie indexeddb idb save restore', lead: 'Save and restore state with localStorage, cookies or IndexedDB, as a middleware.' },
         { slug: 'loading', title: 'Loading', words: 'data-load lazy visible idle eager interaction replay mutationobserver', lead: 'Modules load when they are needed, and nothing a user does in the meantime is lost.' },
         { slug: 'lifecycle', title: 'Lifecycle', words: 'mount unmount remount phases cleanup errors', lead: 'From discovery to unmount: what happens to a component, and what you can hook into.' },
@@ -111,6 +115,7 @@ export const PAGES = [
         { slug: 'api-module', title: 'Module contract', words: 'contract exports', lead: 'Every export a component or store module may have.' },
         { slug: 'api-helpers', title: 'Helpers', words: 'set update merge push remove toggle get', lead: 'Path-based immutable updates that keep references when nothing changes.' },
         { slug: 'api-persist', title: 'persist()', words: 'local cookie idb backend', lead: 'The persistence middleware and its three backends.' },
+        { slug: 'api-middleware', title: 'Middleware library', words: 'validate reject log slice history undo redo allow derive when only except', lead: 'The built-in middleware and every option.' },
       ] },
       { title: 'Markup', sections: [
         { slug: 'attributes', title: 'Attributes', words: 'data-c data-ref data-load data-key data-template props', lead: 'The five attributes GlyphJs reads, and how props are passed.' },
@@ -124,7 +129,8 @@ export const PAGES = [
       { title: 'Behavior', sections: [
         { slug: 'operations', title: 'Order of operations', words: 'lifecycle mount dispatch render unmount order', lead: 'Exactly what happens, and in which order, from discovery to unmount.' },
         { slug: 'errors', title: 'Errors', words: 'glyph messages debugging', lead: 'What GlyphJs tells you when something is wrong, and what to do about it.' },
-        { slug: 'status', title: 'Prototype status', words: 'roadmap size budget limits scope', lead: 'What works, what does not exist yet, and how big it is.' },
+        { slug: 'changelog', title: 'Changelog', words: 'versions releases history changes upgrade 0.1 0.2', lead: 'What changed in each release, and the docs for every version.' },
+        { slug: 'status', title: 'Project status', words: 'roadmap prototype size limits scope version', lead: 'What works, what does not exist yet, and how big it is.' },
       ] },
     ],
   },

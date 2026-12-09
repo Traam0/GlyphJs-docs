@@ -8,8 +8,7 @@
 <meta name="color-scheme" content="dark light">
 <title>Why GlyphJs? Compared with htmx, Alpine and Stimulus</title>
 <link rel="canonical" href="https://glyphjs.vercel.app/why">
-<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#36304d">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="GlyphJs">
 <meta property="og:title" content="Why GlyphJs? Compared with htmx, Alpine and Stimulus">
@@ -25,6 +24,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GlyphJs","item":"https://glyphjs.vercel.app/"},{"@type":"ListItem","position":2,"name":"Why GlyphJs","item":"https://glyphjs.vercel.app/why"}]}</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="versions.css">
 <script type="module" src="main.js"></script>
 </head>
 <body class="is-doc">
@@ -35,7 +35,14 @@
 <div class="backdrop" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="/" aria-label="GlyphJs home"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg><span class="wordmark">GlyphJs</span></a>
-  <span class="version">v0.1.0 · prototype</span>
+  <details class="versions">
+    <summary class="version" aria-label="Version 0.2.0. Other versions">v0.2.0<svg class="icon icon-chevron-down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></summary>
+    <div class="versions-menu">
+      <a href="/" aria-current="true"><span>v0.2.0</span><span class="tag">latest</span></a>
+      <a href="/v/0.1.0"><span>v0.1.0</span></a>
+      <a class="versions-all" href="/reference#changelog"><span>Changelog and all versions</span></a>
+    </div>
+  </details>
   <nav class="top-links" aria-label="Site">
     <a href="/guide">Guide</a>
     <a href="/examples">Examples</a>
@@ -43,15 +50,15 @@
     <a href="/why" aria-current="page">Why<span class="nav-extra"> GlyphJs</span></a>
   </nav>
   <button class="theme-toggle" data-ref="toggle" type="button" aria-label="Theme">
-    <span class="theme-icon" aria-hidden="true"><svg class="icon icon-theme-auto" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg class="icon icon-theme-light" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.64 5.64l1.27 1.27M17.09 17.09l1.27 1.27M5.64 18.36l1.27-1.27M17.09 6.91l1.27-1.27"/></svg><svg class="icon icon-theme-dark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7z"/></svg></span>
-    <span class="theme-label"><span class="l-auto">Auto</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
+    <span class="theme-icon" aria-hidden="true"><svg class="icon icon-theme-twilight" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16.5a4.5 4.5 0 0 1 9 0z" fill="currentColor"/><path d="M12 6.5v2M5.8 10.3l1.4 1.4M18.2 10.3l-1.4 1.4M3 16.5h18M7 20h10"/></svg><svg class="icon icon-theme-light" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.64 5.64l1.27 1.27M17.09 17.09l1.27 1.27M5.64 18.36l1.27-1.27M17.09 6.91l1.27-1.27"/></svg><svg class="icon icon-theme-dark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7z"/></svg></span>
+    <span class="theme-label"><span class="l-twilight">Twilight</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
   </button>
 </header>
 <div class="layout">
 <aside class="sidebar">
 <nav data-c="toc" data-load="eager" class="toc" aria-label="Why GlyphJs sections">
   <button class="menu-toggle" data-ref="menu" type="button" aria-expanded="false"><span data-ref="menuLabel">Sections</span><svg class="icon icon-chevron-down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button>
-  <div class="toc-body" data-ref="panel">
+  <div class="toc-body collapsed" data-ref="panel">
     <label class="search">
       <span class="sr-only">Filter sections</span>
       <span class="search-field">
@@ -176,7 +183,7 @@
   <li><strong>Application shells</strong> with client-side routing, offline-first data and screens built entirely in the browser. A client framework fits better.</li>
   <li><strong>Markup created on the client</strong> from data with no server template. GlyphJs can add list items from templates, but it does not create components from scratch (yet).</li>
   <li><strong>A large ecosystem</strong> of ready-made widgets and integrations. GlyphJs is new and has none.</li>
-  <li><strong>Production today.</strong> This is a prototype; the API will change. See <a href="/reference#status">status</a>.</li>
+  <li><strong>A frozen API.</strong> GlyphJs is before 1.0, so minor versions may still change the API. See <a href="/reference#status">status</a>.</li>
 </ul>
 <div class="callout note"><p><strong>Mixing is fine.</strong> GlyphJs only touches elements with <code>data-c</code>. It can live beside htmx, a React island or plain scripts on the same page.</p></div>
 </section>
@@ -201,7 +208,8 @@
 </div>
 <footer class="foot">
   <span class="foot-mark"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg></span>
-  <p>GlyphJs prototype. Zero dependencies, no build step for the library. This site is built with GlyphJs.</p>
+  <p>GlyphJs. Zero dependencies, no build step for the library. This site is built with GlyphJs.</p>
+  <p class="foot-versions">Docs for v0.2.0 · <a href="/reference#changelog">Changelog</a> · <a href="/v/0.1.0">v0.1.0</a></p>
 </footer>
 </div>
 </div>

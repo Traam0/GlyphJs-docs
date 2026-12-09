@@ -8,8 +8,7 @@
 <meta name="color-scheme" content="dark light">
 <title>GlyphJs API Reference: modules, patches and events</title>
 <link rel="canonical" href="https://glyphjs.vercel.app/reference">
-<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#36304d">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="GlyphJs">
 <meta property="og:title" content="GlyphJs API Reference: modules, patches and events">
@@ -25,6 +24,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GlyphJs","item":"https://glyphjs.vercel.app/"},{"@type":"ListItem","position":2,"name":"Reference","item":"https://glyphjs.vercel.app/reference"}]}</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="versions.css">
 <script type="module" src="main.js"></script>
 </head>
 <body class="is-doc">
@@ -35,7 +35,14 @@
 <div class="backdrop" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="/" aria-label="GlyphJs home"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg><span class="wordmark">GlyphJs</span></a>
-  <span class="version">v0.1.0 · prototype</span>
+  <details class="versions">
+    <summary class="version" aria-label="Version 0.2.0. Other versions">v0.2.0<svg class="icon icon-chevron-down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></summary>
+    <div class="versions-menu">
+      <a href="/" aria-current="true"><span>v0.2.0</span><span class="tag">latest</span></a>
+      <a href="/v/0.1.0"><span>v0.1.0</span></a>
+      <a class="versions-all" href="/reference#changelog"><span>Changelog and all versions</span></a>
+    </div>
+  </details>
   <nav class="top-links" aria-label="Site">
     <a href="/guide">Guide</a>
     <a href="/examples">Examples</a>
@@ -43,15 +50,15 @@
     <a href="/why">Why<span class="nav-extra"> GlyphJs</span></a>
   </nav>
   <button class="theme-toggle" data-ref="toggle" type="button" aria-label="Theme">
-    <span class="theme-icon" aria-hidden="true"><svg class="icon icon-theme-auto" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg class="icon icon-theme-light" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.64 5.64l1.27 1.27M17.09 17.09l1.27 1.27M5.64 18.36l1.27-1.27M17.09 6.91l1.27-1.27"/></svg><svg class="icon icon-theme-dark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7z"/></svg></span>
-    <span class="theme-label"><span class="l-auto">Auto</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
+    <span class="theme-icon" aria-hidden="true"><svg class="icon icon-theme-twilight" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16.5a4.5 4.5 0 0 1 9 0z" fill="currentColor"/><path d="M12 6.5v2M5.8 10.3l1.4 1.4M18.2 10.3l-1.4 1.4M3 16.5h18M7 20h10"/></svg><svg class="icon icon-theme-light" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.64 5.64l1.27 1.27M17.09 17.09l1.27 1.27M5.64 18.36l1.27-1.27M17.09 6.91l1.27-1.27"/></svg><svg class="icon icon-theme-dark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7z"/></svg></span>
+    <span class="theme-label"><span class="l-twilight">Twilight</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
   </button>
 </header>
 <div class="layout">
 <aside class="sidebar">
 <nav data-c="toc" data-load="eager" class="toc" aria-label="Reference sections">
   <button class="menu-toggle" data-ref="menu" type="button" aria-expanded="false"><span data-ref="menuLabel">Sections</span><svg class="icon icon-chevron-down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button>
-  <div class="toc-body" data-ref="panel">
+  <div class="toc-body collapsed" data-ref="panel">
     <label class="search">
       <span class="sr-only">Filter sections</span>
       <span class="search-field">
@@ -70,6 +77,7 @@
           <li data-key="api-module" data-words="contract exports"><a data-ref="link" href="#api-module">Module contract</a></li>
           <li data-key="api-helpers" data-words="set update merge push remove toggle get"><a data-ref="link" href="#api-helpers">Helpers</a></li>
           <li data-key="api-persist" data-words="local cookie idb backend"><a data-ref="link" href="#api-persist">persist()</a></li>
+          <li data-key="api-middleware" data-words="validate reject log slice history undo redo allow derive when only except"><a data-ref="link" href="#api-middleware">Middleware library</a></li>
         </ul>
       </div>
       <div class="toc-group" data-ref="group" data-key="g1">
@@ -92,7 +100,8 @@
         <ul data-ref="links">
           <li data-key="operations" data-words="lifecycle mount dispatch render unmount order"><a data-ref="link" href="#operations">Order of operations</a></li>
           <li data-key="errors" data-words="glyph messages debugging"><a data-ref="link" href="#errors">Errors</a></li>
-          <li data-key="status" data-words="roadmap size budget limits scope"><a data-ref="link" href="#status">Prototype status</a></li>
+          <li data-key="changelog" data-words="versions releases history changes upgrade 0.1 0.2"><a data-ref="link" href="#changelog">Changelog</a></li>
+          <li data-key="status" data-words="roadmap prototype size limits scope version"><a data-ref="link" href="#status">Project status</a></li>
         </ul>
       </div>
     </div>
@@ -161,9 +170,9 @@ glyph.<span class="tok-fn">stop</span><span class="tok-pun">(</span><span class=
     <tr><td><code>init</code></td><td><code>({ root, refs, props }) → state</code></td></tr>
     <tr><td><code>on</code></td><td><code>{ [key]: (state, event) → state | [state, ...messages] }</code></td></tr>
     <tr><td><code>view</code></td><td><code>{ [ref]: (state, stores) → patch }</code></td></tr>
-    <tr><td><code>tasks</code></td><td><code>{ [key]: run | { mode, run } }</code>, where <code>run(state, event, io)</code></td></tr>
+    <tr><td><code>tasks</code></td><td><code>{ [key]: run | { mode, debounce, throttle, run } }</code>, where <code>run(state, event, io)</code></td></tr>
     <tr><td><code>uses</code></td><td>Array of store modules</td></tr>
-    <tr><td><code>middleware</code></td><td>Array of <code>(next, prev, event, key) → state</code> or <code>{ update, start, commit }</code></td></tr>
+    <tr><td><code>middleware</code></td><td>Array of <code>(next, prev, event, key) → state</code> or <code>{ keys, update, start, commit }</code></td></tr>
     <tr><td><code>prevent</code></td><td>Event keys or types whose DOM default is prevented</td></tr>
   </tbody>
 </table></div>
@@ -182,13 +191,13 @@ glyph.<span class="tok-fn">stop</span><span class="tok-pun">(</span><span class=
 <div class="table-wrap"><table>
   <tbody>
     <tr><td><code>{ emit, detail }</code></td><td>Bubble a public event from the scope root</td></tr>
-    <tr><td><code>{ send, event, detail }</code></td><td>Deliver to a child scope's ref</td></tr>
+    <tr><td><code>{ send, event, detail }</code></td><td>Deliver to a child scope's ref, or to each ref of an array</td></tr>
     <tr><td><code>{ dispatch, detail }</code></td><td>Deliver to a store</td></tr>
   </tbody>
 </table></div>
 
 <h3 id="api-module-types"><a class="anchor" href="#api-module-types" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Types</h3>
-<p>Full TypeScript declarations are in <code>src/index.d.ts</code> and <code>src/persist.d.ts</code>. The source itself is plain JavaScript.</p>
+<p>Full TypeScript declarations are in <code>src/index.d.ts</code>, <code>src/persist.d.ts</code> and <code>src/middleware.d.ts</code>. The source itself is plain JavaScript.</p>
 </section>
 
 <section id="api-helpers" class="doc-section" aria-labelledby="api-helpers-title">
@@ -269,6 +278,67 @@ glyph.<span class="tok-fn">stop</span><span class="tok-pun">(</span><span class=
 <span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
 </figure>
 <p>Restored values go through <code>ctl.update</code>, so the other middleware validates them like any update.</p>
+</section>
+
+<section id="api-middleware" class="doc-section" aria-labelledby="api-middleware-title">
+<header class="section-head">
+<p class="crumb">API</p>
+<h2 id="api-middleware-title"><a class="anchor" href="#api-middleware" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Middleware library</h2>
+<p class="lead">The built-in middleware and every option.</p>
+</header>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">import</span> <span class="tok-pun">{</span> validate<span class="tok-pun">,</span> reject<span class="tok-pun">,</span> log<span class="tok-pun">,</span> slice<span class="tok-pun">,</span> history<span class="tok-pun">,</span> allow<span class="tok-pun">,</span> derive<span class="tok-pun">,</span> when<span class="tok-pun">,</span> only<span class="tok-pun">,</span> except <span class="tok-pun">}</span> <span class="tok-kw">from</span> <span class="tok-str">'./glyph/middleware.js'</span><span class="tok-pun">;</span></code></pre>
+</figure>
+
+<h3 id="api-middleware-annotate"><a class="anchor" href="#api-middleware-annotate" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Annotate</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Call</th><th>Behaviour</th></tr></thead>
+  <tbody>
+    <tr><td><code>validate(rules, { into, valid })</code></td><td><code>rules</code> maps a field path to a check or an array of checks <code>(value, state) → true | undefined | string | false</code>. A string is the message, <code>false</code> means <code>'Invalid'</code>, and the first failing check of a field wins. Writes <code>{ [path]: message }</code> to <code>into</code> (default <code>'errors'</code>) and a boolean to <code>valid</code> (default <code>'valid'</code>, <code>false</code> to skip). Runs on mount too. Never rejects</td></tr>
+    <tr><td><code>derive(fields)</code></td><td><code>fields</code> maps a field name to <code>state → value</code>, computed in order; each sees the fields before it. An equal value (or a shallow-equal array or object) keeps the current one. Runs on mount too. Never rejects</td></tr>
+    <tr><td><code>log({ label, filter, logger })</code></td><td>One line per update: key, verdict (<code>changed</code>, <code>no change</code>, <code>rejected</code>) and the changed top-level fields. <code>label</code> defaults to the component name, <code>filter(key, event)</code> returning <code>false</code> skips a line, <code>logger</code> defaults to <code>console</code>. Never throws</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="api-middleware-reject"><a class="anchor" href="#api-middleware-reject" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Reject</h3>
+<div class="table-wrap"><table>
+  <tbody>
+    <tr><td><code>reject(when)</code></td><td>Rejects when <code>when(next, prev, event, key)</code> is truthy. The update's messages and task are dropped</td></tr>
+    <tr><td><code>allow(transitions, { field })</code></td><td><code>transitions</code> maps a value to the values it may change to; a value not in the map may not change. Rejects any other change of <code>field</code> (a dot path, default <code>'status'</code>)</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="api-middleware-history"><a class="anchor" href="#api-middleware-history" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>History</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>undo</code></td><td><code>'undo'</code></td><td>Event key, or array of keys, that undoes. Owned: needs no reducer</td></tr>
+    <tr><td><code>redo</code></td><td><code>'redo'</code></td><td>Event key, or array of keys, that redoes. Owned: needs no reducer</td></tr>
+    <tr><td><code>limit</code></td><td><code>50</code></td><td>Most undo steps kept</td></tr>
+    <tr><td><code>field</code></td><td><code>'history'</code></td><td>Top-level field holding <code>{ past, future }</code>; each snapshot is the state without it</td></tr>
+    <tr><td><code>skip</code></td><td><code>[]</code></td><td>Event keys whose changes apply without an undo step</td></tr>
+  </tbody>
+</table></div>
+<p>Updates from <code>ctl.update</code> (restored or external data) never become undo steps. Put <code>history</code> after hooks that may reject.</p>
+
+<h3 id="api-middleware-scope"><a class="anchor" href="#api-middleware-scope" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Scope</h3>
+<p>These wrap other middleware entries. Inner rejection rejects the whole update; inner <code>start</code> and <code>commit</code> hooks keep running; inner owned <code>keys</code> carry through.</p>
+<div class="table-wrap"><table>
+  <tbody>
+    <tr><td><code>slice(path, ...entries)</code></td><td>Inner hooks see only the branch at <code>path</code> and run only when it changed. Their <code>ctl</code> is named <code>name:path</code> and its <code>update</code> changes only the branch</td></tr>
+    <tr><td><code>when(test, ...entries)</code></td><td>Runs the entries only for updates where <code>test(next, prev, event, key)</code> is truthy</td></tr>
+    <tr><td><code>only(keys, ...entries)</code></td><td>Runs the entries only for the listed event keys</td></tr>
+    <tr><td><code>except(keys, ...entries)</code></td><td>Runs the entries for every event key but the listed ones</td></tr>
+  </tbody>
+</table></div>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span>
+  <span class="tok-fn">slice</span><span class="tok-pun">(</span><span class="tok-str">'form'</span><span class="tok-pun">,</span> <span class="tok-fn">validate</span><span class="tok-pun">(</span><span class="tok-pun">{</span> email: v <span class="tok-pun">=&gt;</span> v.<span class="tok-fn">includes</span><span class="tok-pun">(</span><span class="tok-str">'@'</span><span class="tok-pun">)</span> || <span class="tok-str">'Enter an email.'</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  <span class="tok-fn">only</span><span class="tok-pun">(</span><span class="tok-str">'click@save'</span><span class="tok-pun">,</span> <span class="tok-fn">reject</span><span class="tok-pun">(</span>s <span class="tok-pun">=&gt;</span> !s.form.valid<span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+<span class="tok-pun">]</span><span class="tok-pun">;</span></code></pre>
+</figure>
 </section>
 
 <section id="attributes" class="doc-section" aria-labelledby="attributes-title">
@@ -422,7 +492,7 @@ glyph.<span class="tok-fn">stop</span><span class="tok-pun">(</span><span class=
   <thead><tr><th>Member</th><th>Behaviour</th></tr></thead>
   <tbody>
     <tr><td><code>emit(name, detail)</code></td><td>Bubble an event from the scope root. Your own component sees it first</td></tr>
-    <tr><td><code>send(ref, event, detail)</code></td><td>Deliver to a child scope</td></tr>
+    <tr><td><code>send(ref, event, detail)</code></td><td>Deliver to a child scope; <code>ref</code> may be an array of refs</td></tr>
     <tr><td><code>dispatch('store/event', detail)</code></td><td>Deliver to a store</td></tr>
     <tr><td><code>fetch(url, init)</code></td><td><code>fetch</code> with the run's signal attached</td></tr>
     <tr><td><code>timer.delay(ms)</code></td><td>Resolves after <code>ms</code>; rejects when aborted</td></tr>
@@ -520,13 +590,49 @@ glyph.<span class="tok-fn">stop</span><span class="tok-pun">(</span><span class=
 </div>
 </section>
 
+<section id="changelog" class="doc-section" aria-labelledby="changelog-title">
+<header class="section-head">
+<p class="crumb">Behavior</p>
+<h2 id="changelog-title"><a class="anchor" href="#changelog" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Changelog</h2>
+<p class="lead">What changed in each release, and the docs for every version.</p>
+</header>
+<p>Every release is on <a href="https://www.npmjs.com/package/@traam0/glyphjs">npm</a> with provenance, and tagged on <a href="https://github.com/Traam0/GlyphJs/releases">GitHub</a>. Older docs stay online, frozen as they were for that release.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Version</th><th>Released</th><th>Docs</th></tr></thead>
+  <tbody>
+    <tr><td><code>0.2.0</code></td><td>2026-12-08</td><td>This site</td></tr>
+    <tr><td><code>0.1.0</code></td><td>2026-12-07</td><td><a href="/v/0.1.0">v0.1.0 docs</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="changelog-0-2-0"><a class="anchor" href="#changelog-0-2-0" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>0.2.0</h3>
+<p>Everything from 0.1 keeps working; nothing was removed or renamed.</p>
+<h4>Added</h4>
+<ul>
+  <li><strong>Built-in middleware</strong> in <code>glyph/middleware.js</code>: <code>validate</code>, <code>derive</code>, <code>reject</code>, <code>allow</code>, <code>history</code>, <code>log</code>, and <code>slice</code>, <code>when</code>, <code>only</code>, <code>except</code> to scope them. See <a href="/guide#middleware-library">Built-in middleware</a>.</li>
+  <li><strong>Owned keys.</strong> An object middleware may list <code>keys</code> it handles without a reducer. <a href="/guide#middleware-owned-keys">Details</a>.</li>
+  <li><strong><code>send</code> to several children.</strong> <code>{ send: ['a', 'b'], event }</code> and <code>io.send(['a', 'b'], event)</code> deliver one event to each ref; all refs are checked before any delivery.</li>
+  <li><strong>Debounce and throttle</strong> for tasks: <code>{ debounce: ms, run }</code> and <code>{ throttle: ms, run }</code>. <a href="/guide#tasks-debounce-and-throttle">Details</a>.</li>
+  <li>TypeScript declarations for all of the above, including <code>src/middleware.d.ts</code>.</li>
+</ul>
+<h4>Upgrading</h4>
+<p>Bump the dependency. If you wrote your own debounce with <code>io.timer.delay</code> in a <code>latest</code> task, or your own undo middleware, the built-ins can replace them, but both old patterns still work.</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">sh</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-sh"><span class="tok-kw">npm</span> install @traam0/glyphjs@^0.2.0</code></pre>
+</figure>
+
+<h3 id="changelog-0-1-0"><a class="anchor" href="#changelog-0-1-0" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>0.1.0</h3>
+<p>The first public release: discovery and lazy loading with event replay, reducers and tracked views, keyed lists that adopt server markup, tasks with <code>io</code> and concurrency modes, <code>emit</code>, <code>send</code> and <code>dispatch</code>, stores, middleware, and <code>persist</code> with local, cookie and IndexedDB backends. <a href="/v/0.1.0">Read the v0.1.0 docs</a>.</p>
+</section>
+
 <section id="status" class="doc-section" aria-labelledby="status-title">
 <header class="section-head">
 <p class="crumb">Behavior</p>
-<h2 id="status-title"><a class="anchor" href="#status" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Prototype status</h2>
+<h2 id="status-title"><a class="anchor" href="#status" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Project status</h2>
 <p class="lead">What works, what does not exist yet, and how big it is.</p>
 </header>
-<p>This is the first prototype. It proves the model in a real browser; it isn't a finished library, and the API may change.</p>
+<p>GlyphJs is at 0.2: past the prototype, usable on real pages, and still before 1.0, so the API may change between minor versions. Every change is listed in the <a href="#changelog">changelog</a>.</p>
 
 <h3 id="status-overview"><a class="anchor" href="#status-overview" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>Overview</h3>
 <div class="status-grid">
@@ -539,6 +645,8 @@ glyph.<span class="tok-fn">stop</span><span class="tok-pun">(</span><span class=
       <li>Tasks, io, concurrency modes</li>
       <li>Messages and stores</li>
       <li>Middleware and persistence</li>
+      <li>Built-in middleware (validate, history, allow…)</li>
+      <li>Debounce and throttle</li>
     </ul>
   </div>
   <div class="status later">
@@ -554,7 +662,7 @@ glyph.<span class="tok-fn">stop</span><span class="tok-pun">(</span><span class=
   <div class="status size">
     <h4>Size</h4>
     <p class="big-number">≈ 9 KB</p>
-    <p>Core, gzipped with comments stripped. The target is 3 KB min+gzip; there is no minifier yet. <code>npm run size</code> reports it.</p>
+    <p>Core, gzipped with comments stripped, not minified. The middleware library (≈ 3 KB) and <code>persist</code> (≈ 1 KB) load only if you import them.</p>
   </div>
 </div>
 
@@ -588,6 +696,10 @@ glyph.<span class="tok-fn">stop</span><span class="tok-pun">(</span><span class=
     <li data-key="api-persist-options" data-section="api-persist"><a data-ref="link" href="#api-persist-options">Options</a></li>
     <li data-key="api-persist-backends" data-section="api-persist"><a data-ref="link" href="#api-persist-backends">Backends</a></li>
     <li data-key="api-persist-your-own-backend" data-section="api-persist"><a data-ref="link" href="#api-persist-your-own-backend">Your own backend</a></li>
+    <li data-key="api-middleware-annotate" data-section="api-middleware"><a data-ref="link" href="#api-middleware-annotate">Annotate</a></li>
+    <li data-key="api-middleware-reject" data-section="api-middleware"><a data-ref="link" href="#api-middleware-reject">Reject</a></li>
+    <li data-key="api-middleware-history" data-section="api-middleware"><a data-ref="link" href="#api-middleware-history">History</a></li>
+    <li data-key="api-middleware-scope" data-section="api-middleware"><a data-ref="link" href="#api-middleware-scope">Scope</a></li>
     <li data-key="attributes-props" data-section="attributes"><a data-ref="link" href="#attributes-props">Props</a></li>
     <li data-key="attributes-a-child-as-a-ref" data-section="attributes"><a data-ref="link" href="#attributes-a-child-as-a-ref">A child as a ref</a></li>
     <li data-key="event-keys-listening" data-section="event-keys"><a data-ref="link" href="#event-keys-listening">Listening</a></li>
@@ -609,6 +721,8 @@ glyph.<span class="tok-fn">stop</span><span class="tok-pun">(</span><span class=
     <li data-key="operations-unmount" data-section="operations"><a data-ref="link" href="#operations-unmount">Unmount</a></li>
     <li data-key="errors-format" data-section="errors"><a data-ref="link" href="#errors-format">Format</a></li>
     <li data-key="errors-common-errors" data-section="errors"><a data-ref="link" href="#errors-common-errors">Common errors</a></li>
+    <li data-key="changelog-0-2-0" data-section="changelog"><a data-ref="link" href="#changelog-0-2-0">0.2.0</a></li>
+    <li data-key="changelog-0-1-0" data-section="changelog"><a data-ref="link" href="#changelog-0-1-0">0.1.0</a></li>
     <li data-key="status-overview" data-section="status"><a data-ref="link" href="#status-overview">Overview</a></li>
     <li data-key="status-provisional-decisions" data-section="status"><a data-ref="link" href="#status-provisional-decisions">Provisional decisions</a></li>
   </ul>
@@ -618,7 +732,8 @@ glyph.<span class="tok-fn">stop</span><span class="tok-pun">(</span><span class=
 </div>
 <footer class="foot">
   <span class="foot-mark"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg></span>
-  <p>GlyphJs prototype. Zero dependencies, no build step for the library. This site is built with GlyphJs.</p>
+  <p>GlyphJs. Zero dependencies, no build step for the library. This site is built with GlyphJs.</p>
+  <p class="foot-versions">Docs for v0.2.0 · <a href="/reference#changelog">Changelog</a> · <a href="/v/0.1.0">v0.1.0</a></p>
 </footer>
 </div>
 </div>

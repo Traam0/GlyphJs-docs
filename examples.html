@@ -8,8 +8,7 @@
 <meta name="color-scheme" content="dark light">
 <title>GlyphJs Examples: forms, middleware and requests</title>
 <link rel="canonical" href="https://glyphjs.vercel.app/examples">
-<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#36304d">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="GlyphJs">
 <meta property="og:title" content="GlyphJs Examples: forms, middleware and requests">
@@ -25,6 +24,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GlyphJs","item":"https://glyphjs.vercel.app/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://glyphjs.vercel.app/examples"}]}</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="versions.css">
 <script type="module" src="main.js"></script>
 </head>
 <body class="is-doc">
@@ -35,7 +35,14 @@
 <div class="backdrop" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="/" aria-label="GlyphJs home"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg><span class="wordmark">GlyphJs</span></a>
-  <span class="version">v0.1.0 · prototype</span>
+  <details class="versions">
+    <summary class="version" aria-label="Version 0.2.0. Other versions">v0.2.0<svg class="icon icon-chevron-down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></summary>
+    <div class="versions-menu">
+      <a href="/" aria-current="true"><span>v0.2.0</span><span class="tag">latest</span></a>
+      <a href="/v/0.1.0"><span>v0.1.0</span></a>
+      <a class="versions-all" href="/reference#changelog"><span>Changelog and all versions</span></a>
+    </div>
+  </details>
   <nav class="top-links" aria-label="Site">
     <a href="/guide">Guide</a>
     <a href="/examples" aria-current="page">Examples</a>
@@ -43,15 +50,15 @@
     <a href="/why">Why<span class="nav-extra"> GlyphJs</span></a>
   </nav>
   <button class="theme-toggle" data-ref="toggle" type="button" aria-label="Theme">
-    <span class="theme-icon" aria-hidden="true"><svg class="icon icon-theme-auto" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg class="icon icon-theme-light" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.64 5.64l1.27 1.27M17.09 17.09l1.27 1.27M5.64 18.36l1.27-1.27M17.09 6.91l1.27-1.27"/></svg><svg class="icon icon-theme-dark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7z"/></svg></span>
-    <span class="theme-label"><span class="l-auto">Auto</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
+    <span class="theme-icon" aria-hidden="true"><svg class="icon icon-theme-twilight" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16.5a4.5 4.5 0 0 1 9 0z" fill="currentColor"/><path d="M12 6.5v2M5.8 10.3l1.4 1.4M18.2 10.3l-1.4 1.4M3 16.5h18M7 20h10"/></svg><svg class="icon icon-theme-light" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.64 5.64l1.27 1.27M17.09 17.09l1.27 1.27M5.64 18.36l1.27-1.27M17.09 6.91l1.27-1.27"/></svg><svg class="icon icon-theme-dark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.7 6.7 0 0 0 10.7 10.7z"/></svg></span>
+    <span class="theme-label"><span class="l-twilight">Twilight</span><span class="l-light">Light</span><span class="l-dark">Dark</span></span>
   </button>
 </header>
 <div class="layout">
 <aside class="sidebar">
 <nav data-c="toc" data-load="eager" class="toc" aria-label="Examples sections">
   <button class="menu-toggle" data-ref="menu" type="button" aria-expanded="false"><span data-ref="menuLabel">Sections</span><svg class="icon icon-chevron-down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button>
-  <div class="toc-body" data-ref="panel">
+  <div class="toc-body collapsed" data-ref="panel">
     <label class="search">
       <span class="sr-only">Filter sections</span>
       <span class="search-field">
@@ -1006,6 +1013,15 @@
   <li>Returning <code>prev</code> rejects outright (messages and tasks are dropped too). Returning <code>{ ...prev, note }</code> rejects the change but still records why.</li>
   <li>Buttons stay clickable on purpose, to show the guard working. In a real UI you would also disable them: the <code>allowed</code> class is already computed from the same table.</li>
 </ul>
+<h3 id="ex-flow-the-built-in-version"><a class="anchor" href="#ex-flow-the-built-in-version" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>The built-in version</h3>
+<p>When a silent refusal is enough, the shipped <code>allow</code> middleware takes the same table. Reset jumps straight back to <code>cart</code>, which no transition allows, so <code>except</code> lets that one key bypass the guard:</p>
+<figure data-c="code" class="code ">
+<figcaption><span class="file">js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
+<pre data-ref="src"><code class="lang-js"><span class="tok-kw">import</span> <span class="tok-pun">{</span> allow<span class="tok-pun">,</span> except <span class="tok-pun">}</span> <span class="tok-kw">from</span> <span class="tok-str">'./glyph/middleware.js'</span><span class="tok-pun">;</span>
+
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span><span class="tok-fn">except</span><span class="tok-pun">(</span><span class="tok-str">'click@reset'</span><span class="tok-pun">,</span> <span class="tok-fn">allow</span><span class="tok-pun">(</span>FLOW<span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">]</span><span class="tok-pun">;</span></code></pre>
+</figure>
+<p>The custom <code>guard</code> above exists only to explain the refusal with a note. <code>allow</code> returns <code>prev</code>, so a refused update changes nothing and sends nothing.</p>
 </section>
 
 <section id="ex-undo" class="doc-section" aria-labelledby="ex-undo-title">
@@ -1015,7 +1031,7 @@
 <p class="lead">A whole feature reducers know nothing about.</p>
 </header>
 <p class="shows"><span>middleware</span><span>undo / redo</span><span>keyed list</span><span>templates</span></p>
-<p>Middleware can add whole features. This one keeps history: every committed change pushes the previous state onto <code>past</code>, and <code>undo</code> and <code>redo</code> are events only the middleware understands. Add tags with Enter, remove a few, then undo.</p>
+<p>Middleware can add whole features. The built-in <code>history()</code> pushes the previous state onto <code>past</code> after every committed change, and undo and redo are events only the middleware understands. Add tags with Enter, remove a few, then undo.</p>
 <figure class="example">
 <div class="example-live">
 <p class="example-tag"><span class="pulse"></span>Live</p>
@@ -1039,32 +1055,17 @@
 <div class="tab-panels" data-ref="panels">
 <div role="tabpanel" data-ref="panel" data-key="js"><figure data-c="code" class="code ">
 <figcaption><span class="file">components/ex-undo.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
-<pre data-ref="src"><code class="lang-js"><span class="tok-com">// Middleware as history: every committed change pushes the previous state</span>
-<span class="tok-com">// onto `past`. Undo and redo are events only the middleware understands;</span>
-<span class="tok-com">// reducers know nothing about history.</span>
-<span class="tok-kw">const</span> strip = <span class="tok-pun">(</span><span class="tok-pun">{</span> past<span class="tok-pun">,</span> future<span class="tok-pun">,</span> ...rest <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> rest<span class="tok-pun">;</span>
-<span class="tok-kw">const</span> LIMIT = <span class="tok-num">50</span><span class="tok-pun">;</span>
+<pre data-ref="src"><code class="lang-js"><span class="tok-com">// Middleware as history: `history()` records every committed change. Undo and</span>
+<span class="tok-com">// redo are keys the middleware owns, so they need no reducer; reducers know</span>
+<span class="tok-com">// nothing about history. Typing is skipped, so one undo step is one tag.</span>
+<span class="tok-kw">import</span> <span class="tok-pun">{</span> history <span class="tok-pun">}</span> <span class="tok-kw">from</span> <span class="tok-str">'/node_modules/@traam0/glyphjs/src/middleware.js'</span><span class="tok-pun">;</span>
 
-<span class="tok-kw">export</span> <span class="tok-kw">const</span> history = <span class="tok-pun">(</span>next<span class="tok-pun">,</span> prev<span class="tok-pun">,</span> e<span class="tok-pun">,</span> key<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">{</span>
-  <span class="tok-kw">if</span> <span class="tok-pun">(</span>key === <span class="tok-str">'click@undo'</span><span class="tok-pun">)</span> <span class="tok-pun">{</span>
-    <span class="tok-kw">if</span> <span class="tok-pun">(</span>!prev.past.length<span class="tok-pun">)</span> <span class="tok-kw">return</span> prev<span class="tok-pun">;</span>
-    <span class="tok-kw">return</span> <span class="tok-pun">{</span> ...prev.past.<span class="tok-fn">at</span><span class="tok-pun">(</span>-<span class="tok-num">1</span><span class="tok-pun">)</span><span class="tok-pun">,</span> past: prev.past.<span class="tok-fn">slice</span><span class="tok-pun">(</span><span class="tok-num">0</span><span class="tok-pun">,</span> -<span class="tok-num">1</span><span class="tok-pun">)</span><span class="tok-pun">,</span> future: <span class="tok-pun">[</span><span class="tok-fn">strip</span><span class="tok-pun">(</span>prev<span class="tok-pun">)</span><span class="tok-pun">,</span> ...prev.future<span class="tok-pun">]</span> <span class="tok-pun">}</span><span class="tok-pun">;</span>
-  <span class="tok-pun">}</span>
-  <span class="tok-kw">if</span> <span class="tok-pun">(</span>key === <span class="tok-str">'click@redo'</span><span class="tok-pun">)</span> <span class="tok-pun">{</span>
-    <span class="tok-kw">if</span> <span class="tok-pun">(</span>!prev.future.length<span class="tok-pun">)</span> <span class="tok-kw">return</span> prev<span class="tok-pun">;</span>
-    <span class="tok-kw">return</span> <span class="tok-pun">{</span> ...prev.future<span class="tok-pun">[</span><span class="tok-num">0</span><span class="tok-pun">]</span><span class="tok-pun">,</span> past: <span class="tok-pun">[</span>...prev.past<span class="tok-pun">,</span> <span class="tok-fn">strip</span><span class="tok-pun">(</span>prev<span class="tok-pun">)</span><span class="tok-pun">]</span><span class="tok-pun">,</span> future: prev.future.<span class="tok-fn">slice</span><span class="tok-pun">(</span><span class="tok-num">1</span><span class="tok-pun">)</span> <span class="tok-pun">}</span><span class="tok-pun">;</span>
-  <span class="tok-pun">}</span>
-  <span class="tok-kw">if</span> <span class="tok-pun">(</span>next === prev || key === <span class="tok-str">'input@draft'</span><span class="tok-pun">)</span> <span class="tok-kw">return</span> next<span class="tok-pun">;</span> <span class="tok-com">// typing is not an undo step</span>
-  <span class="tok-kw">return</span> <span class="tok-pun">{</span> ...next<span class="tok-pun">,</span> past: <span class="tok-pun">[</span>...prev.past<span class="tok-pun">,</span> <span class="tok-fn">strip</span><span class="tok-pun">(</span>prev<span class="tok-pun">)</span><span class="tok-pun">]</span>.<span class="tok-fn">slice</span><span class="tok-pun">(</span>-LIMIT<span class="tok-pun">)</span><span class="tok-pun">,</span> future: <span class="tok-pun">[</span><span class="tok-pun">]</span> <span class="tok-pun">}</span><span class="tok-pun">;</span>
-<span class="tok-pun">}</span><span class="tok-pun">;</span>
-
-<span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span>history<span class="tok-pun">]</span><span class="tok-pun">;</span>
+<span class="tok-kw">export</span> <span class="tok-kw">const</span> middleware = <span class="tok-pun">[</span><span class="tok-fn">history</span><span class="tok-pun">(</span><span class="tok-pun">{</span> undo: <span class="tok-str">'click@undo'</span><span class="tok-pun">,</span> redo: <span class="tok-str">'click@redo'</span><span class="tok-pun">,</span> skip: <span class="tok-pun">[</span><span class="tok-str">'input@draft'</span><span class="tok-pun">]</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">]</span><span class="tok-pun">;</span>
 
 <span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">{</span> refs <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
   tags: <span class="tok-pun">[</span>...refs.tags.<span class="tok-fn">querySelectorAll</span><span class="tok-pun">(</span><span class="tok-str">'[data-key]'</span><span class="tok-pun">)</span><span class="tok-pun">]</span>.<span class="tok-fn">map</span><span class="tok-pun">(</span>li <span class="tok-pun">=&gt;</span> li.dataset.key<span class="tok-pun">)</span><span class="tok-pun">,</span>
   draft: <span class="tok-str">''</span><span class="tok-pun">,</span>
-  past: <span class="tok-pun">[</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
-  future: <span class="tok-pun">[</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
+  history: <span class="tok-pun">{</span> past: <span class="tok-pun">[</span><span class="tok-pun">]</span><span class="tok-pun">,</span> future: <span class="tok-pun">[</span><span class="tok-pun">]</span> <span class="tok-pun">}</span><span class="tok-pun">,</span>
 <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
 
 <span class="tok-kw">export</span> <span class="tok-kw">const</span> prevent = <span class="tok-pun">[</span><span class="tok-str">'keydown@draft'</span><span class="tok-pun">]</span><span class="tok-pun">;</span>
@@ -1077,18 +1078,14 @@
     <span class="tok-kw">return</span> <span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> tags: <span class="tok-pun">[</span>...s.tags<span class="tok-pun">,</span> tag<span class="tok-pun">]</span><span class="tok-pun">,</span> draft: <span class="tok-str">''</span> <span class="tok-pun">}</span><span class="tok-pun">;</span>
   <span class="tok-pun">}</span><span class="tok-pun">,</span>
   <span class="tok-str">'click@remove'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> tags: s.tags.<span class="tok-fn">filter</span><span class="tok-pun">(</span>t <span class="tok-pun">=&gt;</span> t !== e.itemKey<span class="tok-pun">)</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
-  <span class="tok-com">// The middleware does the work. A new object, because an update that returns</span>
-  <span class="tok-com">// the same state is a no-op and skips middleware.</span>
-  <span class="tok-str">'click@undo'</span>: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> ...s <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
-  <span class="tok-str">'click@redo'</span>: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> ...s <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
 <span class="tok-pun">}</span><span class="tok-pun">;</span>
 
 <span class="tok-kw">export</span> <span class="tok-kw">const</span> view = <span class="tok-pun">{</span>
   tags: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> list: <span class="tok-pun">{</span> items: s.tags<span class="tok-pun">,</span> key: t <span class="tok-pun">=&gt;</span> t<span class="tok-pun">,</span> template: <span class="tok-str">'tag'</span><span class="tok-pun">,</span> item: t <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> label: <span class="tok-pun">{</span> text: t <span class="tok-pun">}</span><span class="tok-pun">,</span> remove: <span class="tok-pun">{</span> aria: <span class="tok-pun">{</span> label: <span class="tok-str">`Remove ${t}`</span> <span class="tok-pun">}</span> <span class="tok-pun">}</span> <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">}</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
   draft: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> value: s.draft <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
-  undo: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> disabled: !s.past.length <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
-  redo: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> disabled: !s.future.length <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
-  depth: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> text: <span class="tok-str">`${s.past.length} undo · ${s.future.length} redo`</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  undo: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> disabled: !s.history.past.length <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  redo: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> disabled: !s.history.future.length <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
+  depth: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> text: <span class="tok-str">`${s.history.past.length} undo · ${s.history.future.length} redo`</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
 <span class="tok-pun">}</span><span class="tok-pun">;</span></code></pre>
 </figure></div>
 <div role="tabpanel" data-ref="panel" data-key="html"><figure data-c="code" class="code ">
@@ -1113,9 +1110,10 @@
 </figure>
 <h3 id="ex-undo-how-it-works"><a class="anchor" href="#ex-undo-how-it-works" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>How it works</h3>
 <ul>
-  <li>Reducers know nothing about history; <code>click@undo</code> returns <code>s</code> unchanged and the middleware does the work.</li>
-  <li>Typing in the box is skipped (<code>key === 'input@draft'</code>), so one undo step is one tag, not one keystroke.</li>
-  <li>Because state is immutable, a snapshot is just a reference. Keeping 50 of them costs almost nothing.</li>
+  <li>Reducers know nothing about history. <code>history()</code> owns <code>click@undo</code> and <code>click@redo</code>, so those keys need no reducer at all.</li>
+  <li>History lives in state, under <code>history: { past, future }</code>, so views can read it: the buttons disable themselves when there is nothing to undo or redo.</li>
+  <li>Typing in the box is skipped (<code>skip: ['input@draft']</code>), so one undo step is one tag, not one keystroke.</li>
+  <li>Because state is immutable, a snapshot is just a reference. Keeping 50 of them (the default <code>limit</code>) costs almost nothing.</li>
   <li>The tags are adopted from the server’s markup by <code>data-key</code>; new ones are cloned from the <code>tag</code> template.</li>
 </ul>
 </section>
@@ -1221,8 +1219,9 @@
 <div class="tab-panels" data-ref="panels">
 <div role="tabpanel" data-ref="panel" data-key="js"><figure data-c="code" class="code ">
 <figcaption><span class="file">components/ex-search.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
-<pre data-ref="src"><code class="lang-js"><span class="tok-com">// Debounced requests: `latest` aborts the previous run, including its</span>
-<span class="tok-com">// delay, so the delay is the debounce. Counters show keystrokes vs requests.</span>
+<pre data-ref="src"><code class="lang-js"><span class="tok-com">// Debounced requests: `debounce` starts one run after a pause in typing, and</span>
+<span class="tok-com">// `latest` aborts a request still in flight when the next one starts.</span>
+<span class="tok-com">// Counters show keystrokes vs requests.</span>
 <span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">{</span> refs <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> q: refs.q.value<span class="tok-pun">,</span> results: <span class="tok-pun">[</span><span class="tok-pun">]</span><span class="tok-pun">,</span> status: <span class="tok-str">'idle'</span><span class="tok-pun">,</span> keys: <span class="tok-num">0</span><span class="tok-pun">,</span> requests: <span class="tok-num">0</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
 
 <span class="tok-kw">export</span> <span class="tok-kw">const</span> on = <span class="tok-pun">{</span>
@@ -1233,19 +1232,22 @@
 <span class="tok-pun">}</span><span class="tok-pun">;</span>
 
 <span class="tok-kw">export</span> <span class="tok-kw">const</span> tasks = <span class="tok-pun">{</span>
-  <span class="tok-str">'input@q'</span>: <span class="tok-kw">async</span> <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">,</span> io<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">{</span>
-    <span class="tok-kw">const</span> q = s.q.<span class="tok-fn">trim</span><span class="tok-pun">(</span><span class="tok-pun">)</span>.<span class="tok-fn">toLowerCase</span><span class="tok-pun">(</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
-    <span class="tok-kw">if</span> <span class="tok-pun">(</span>!q<span class="tok-pun">)</span> <span class="tok-kw">return</span><span class="tok-pun">;</span>
-    <span class="tok-kw">await</span> io.timer.<span class="tok-fn">delay</span><span class="tok-pun">(</span><span class="tok-num">300</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
-    io.<span class="tok-fn">emit</span><span class="tok-pun">(</span><span class="tok-str">'requested'</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
-    <span class="tok-kw">try</span> <span class="tok-pun">{</span>
-      <span class="tok-com">// A real search endpoint would filter on the server: `/search?q=${encodeURIComponent(q)}`.</span>
-      <span class="tok-kw">const</span> res = <span class="tok-kw">await</span> io.<span class="tok-fn">fetch</span><span class="tok-pun">(</span><span class="tok-str">'/data/fruits.json'</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
-      <span class="tok-kw">const</span> all = <span class="tok-kw">await</span> res.<span class="tok-fn">json</span><span class="tok-pun">(</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
-      io.<span class="tok-fn">emit</span><span class="tok-pun">(</span><span class="tok-str">'results'</span><span class="tok-pun">,</span> all.<span class="tok-fn">filter</span><span class="tok-pun">(</span>f <span class="tok-pun">=&gt;</span> f.name.<span class="tok-fn">toLowerCase</span><span class="tok-pun">(</span><span class="tok-pun">)</span>.<span class="tok-fn">includes</span><span class="tok-pun">(</span>q<span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
-    <span class="tok-pun">}</span> <span class="tok-kw">catch</span> <span class="tok-pun">{</span>
-      <span class="tok-kw">if</span> <span class="tok-pun">(</span>!io.signal.aborted<span class="tok-pun">)</span> io.<span class="tok-fn">emit</span><span class="tok-pun">(</span><span class="tok-str">'failed'</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
-    <span class="tok-pun">}</span>
+  <span class="tok-str">'input@q'</span>: <span class="tok-pun">{</span>
+    mode: <span class="tok-str">'latest'</span><span class="tok-pun">,</span>
+    debounce: <span class="tok-num">300</span><span class="tok-pun">,</span>
+    run: <span class="tok-kw">async</span> <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">,</span> io<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">{</span>
+      <span class="tok-kw">const</span> q = s.q.<span class="tok-fn">trim</span><span class="tok-pun">(</span><span class="tok-pun">)</span>.<span class="tok-fn">toLowerCase</span><span class="tok-pun">(</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+      <span class="tok-kw">if</span> <span class="tok-pun">(</span>!q<span class="tok-pun">)</span> <span class="tok-kw">return</span><span class="tok-pun">;</span>
+      io.<span class="tok-fn">emit</span><span class="tok-pun">(</span><span class="tok-str">'requested'</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+      <span class="tok-kw">try</span> <span class="tok-pun">{</span>
+        <span class="tok-com">// A real search endpoint would filter on the server: `/search?q=${encodeURIComponent(q)}`.</span>
+        <span class="tok-kw">const</span> res = <span class="tok-kw">await</span> io.<span class="tok-fn">fetch</span><span class="tok-pun">(</span><span class="tok-str">'/data/fruits.json'</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+        <span class="tok-kw">const</span> all = <span class="tok-kw">await</span> res.<span class="tok-fn">json</span><span class="tok-pun">(</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+        io.<span class="tok-fn">emit</span><span class="tok-pun">(</span><span class="tok-str">'results'</span><span class="tok-pun">,</span> all.<span class="tok-fn">filter</span><span class="tok-pun">(</span>f <span class="tok-pun">=&gt;</span> f.name.<span class="tok-fn">toLowerCase</span><span class="tok-pun">(</span><span class="tok-pun">)</span>.<span class="tok-fn">includes</span><span class="tok-pun">(</span>q<span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+      <span class="tok-pun">}</span> <span class="tok-kw">catch</span> <span class="tok-pun">{</span>
+        <span class="tok-kw">if</span> <span class="tok-pun">(</span>!io.signal.aborted<span class="tok-pun">)</span> io.<span class="tok-fn">emit</span><span class="tok-pun">(</span><span class="tok-str">'failed'</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
+      <span class="tok-pun">}</span>
+    <span class="tok-pun">}</span><span class="tok-pun">,</span>
   <span class="tok-pun">}</span><span class="tok-pun">,</span>
 <span class="tok-pun">}</span><span class="tok-pun">;</span>
 
@@ -1281,8 +1283,8 @@
 <h3 id="ex-search-how-it-works"><a class="anchor" href="#ex-search-how-it-works" aria-hidden="true" tabindex="-1"><svg class="icon icon-link" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.06 1.06"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.06-1.06"/></svg></a>How it works</h3>
 <ul>
   <li>The reducer runs on every keystroke and shows <em>Searching…</em> at once; the task decides when to hit the network.</li>
-  <li>Tasks default to <code>latest</code>: each keystroke aborts the previous run. If that run was still in <code>io.timer.delay(300)</code>, it never gets to fetch. That is the debounce.</li>
-  <li><code>io.fetch</code> carries the run's signal, so a superseded request is aborted, not just ignored.</li>
+  <li><code>debounce: 300</code> restarts a timer on every keystroke. One run starts after 300 ms of quiet, with the state of the last keystroke.</li>
+  <li><code>mode: 'latest'</code> covers a slow network: when a new run starts, a request still in flight is aborted. <code>io.fetch</code> carries the run's signal, so it is cancelled, not just ignored.</li>
   <li>The <code>catch</code> checks <code>io.signal.aborted</code>, so an abort isn't reported as a failure.</li>
   <li>While loading, the old results stay visible but dimmed (<code>class: { stale }</code>), so the list doesn't flicker.</li>
 </ul>
@@ -1563,7 +1565,7 @@
 <p class="lead">A reusable child reports up with emit; the parent resets each one with send.</p>
 </header>
 <p class="shows"><span>child to parent</span><span>parent to child</span><span>reusable child</span></p>
-<p>A parent and its children never call each other. Each stepper owns its value and announces changes with <code>emit</code>. The parent keeps the totals and, when you reset, <code>send</code>s an event to each child by ref. The children answer with their own change events, so the totals follow without the parent computing anything twice.</p>
+<p>A parent and its children never call each other. Each stepper owns its value and announces changes with <code>emit</code>. The parent keeps the totals and, when you reset, <code>send</code>s one event to all three children by ref. The children answer with their own change events, so the totals follow without the parent computing anything twice.</p>
 <figure class="example">
 <div class="example-live">
 <p class="example-tag"><span class="pulse"></span>Live</p>
@@ -1597,7 +1599,8 @@
 <figcaption><span class="file">components/ex-tally.js</span><button data-ref="copy" type="button" class="copy"><svg class="icon icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg><svg class="icon icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ref="copyLabel">Copy</span></button></figcaption>
 <pre data-ref="src"><code class="lang-js"><span class="tok-com">// A parent that knows its children only through events. Steppers emit</span>
 <span class="tok-com">// `stepper:change`; the parent keeps the totals, and &quot;Reset all&quot; sends `reset`</span>
-<span class="tok-com">// to each child by ref. The children answer with their own change events.</span>
+<span class="tok-com">// to all three children by ref in one message. The children answer with their</span>
+<span class="tok-com">// own change events.</span>
 <span class="tok-kw">export</span> <span class="tok-kw">const</span> init = <span class="tok-pun">(</span><span class="tok-pun">{</span> root <span class="tok-pun">}</span><span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span>
   values: Object.<span class="tok-fn">fromEntries</span><span class="tok-pun">(</span>
     <span class="tok-pun">[</span>...root.<span class="tok-fn">querySelectorAll</span><span class="tok-pun">(</span><span class="tok-str">'[data-name]'</span><span class="tok-pun">)</span><span class="tok-pun">]</span>.<span class="tok-fn">map</span><span class="tok-pun">(</span>n <span class="tok-pun">=&gt;</span> <span class="tok-pun">[</span>n.dataset.name<span class="tok-pun">,</span> <span class="tok-fn">Number</span><span class="tok-pun">(</span>n.<span class="tok-fn">querySelector</span><span class="tok-pun">(</span><span class="tok-str">'output'</span><span class="tok-pun">)</span>.textContent<span class="tok-pun">)</span><span class="tok-pun">]</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
@@ -1606,7 +1609,7 @@
 
 <span class="tok-kw">export</span> <span class="tok-kw">const</span> on = <span class="tok-pun">{</span>
   <span class="tok-str">'stepper:change'</span>: <span class="tok-pun">(</span>s<span class="tok-pun">,</span> e<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> <span class="tok-pun">(</span><span class="tok-pun">{</span> ...s<span class="tok-pun">,</span> values: <span class="tok-pun">{</span> ...s.values<span class="tok-pun">,</span> <span class="tok-pun">[</span>e.detail.name<span class="tok-pun">]</span>: e.detail.value <span class="tok-pun">}</span> <span class="tok-pun">}</span><span class="tok-pun">)</span><span class="tok-pun">,</span>
-  <span class="tok-str">'click@reset'</span>: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">[</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> send: <span class="tok-str">'adults'</span><span class="tok-pun">,</span> event: <span class="tok-str">'reset'</span> <span class="tok-pun">}</span><span class="tok-pun">,</span> <span class="tok-pun">{</span> send: <span class="tok-str">'kids'</span><span class="tok-pun">,</span> event: <span class="tok-str">'reset'</span> <span class="tok-pun">}</span><span class="tok-pun">,</span> <span class="tok-pun">{</span> send: <span class="tok-str">'infants'</span><span class="tok-pun">,</span> event: <span class="tok-str">'reset'</span> <span class="tok-pun">}</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
+  <span class="tok-str">'click@reset'</span>: s <span class="tok-pun">=&gt;</span> <span class="tok-pun">[</span>s<span class="tok-pun">,</span> <span class="tok-pun">{</span> send: <span class="tok-pun">[</span><span class="tok-str">'adults'</span><span class="tok-pun">,</span> <span class="tok-str">'kids'</span><span class="tok-pun">,</span> <span class="tok-str">'infants'</span><span class="tok-pun">]</span><span class="tok-pun">,</span> event: <span class="tok-str">'reset'</span> <span class="tok-pun">}</span><span class="tok-pun">]</span><span class="tok-pun">,</span>
 <span class="tok-pun">}</span><span class="tok-pun">;</span>
 
 <span class="tok-kw">const</span> total = s <span class="tok-pun">=&gt;</span> Object.<span class="tok-fn">values</span><span class="tok-pun">(</span>s.values<span class="tok-pun">)</span>.<span class="tok-fn">reduce</span><span class="tok-pun">(</span><span class="tok-pun">(</span>sum<span class="tok-pun">,</span> n<span class="tok-pun">)</span> <span class="tok-pun">=&gt;</span> sum + n<span class="tok-pun">,</span> <span class="tok-num">0</span><span class="tok-pun">)</span><span class="tok-pun">;</span>
@@ -1680,7 +1683,7 @@
 <ul>
   <li>Each row is an independent instance with its own state. Nothing is shared between them.</li>
   <li>The child returns <code>{ emit: 'stepper:change', detail }</code>. The event bubbles to the parent, whose <code>'stepper:change'</code> key picks it up.</li>
-  <li>The parent addresses children by ref: <code>{ send: 'kids', event: 'reset' }</code> reaches only the stepper on <code>data-ref="kids"</code>.</li>
+  <li>The parent addresses children by ref: <code>{ send: 'kids', event: 'reset' }</code> reaches only the stepper on <code>data-ref="kids"</code>. Reset uses an array, <code>{ send: ['adults', 'kids', 'infants'], event: 'reset' }</code>, to reach all three with one message.</li>
   <li>A child at its minimum returns the same state, so it emits nothing and the parent does no work.</li>
 </ul>
 </section>
@@ -2050,6 +2053,7 @@
     <li data-key="ex-delegate-how-it-works" data-section="ex-delegate"><a data-ref="link" href="#ex-delegate-how-it-works">How it works</a></li>
     <li data-key="ex-clamp-how-it-works" data-section="ex-clamp"><a data-ref="link" href="#ex-clamp-how-it-works">How it works</a></li>
     <li data-key="ex-flow-how-it-works" data-section="ex-flow"><a data-ref="link" href="#ex-flow-how-it-works">How it works</a></li>
+    <li data-key="ex-flow-the-built-in-version" data-section="ex-flow"><a data-ref="link" href="#ex-flow-the-built-in-version">The built-in version</a></li>
     <li data-key="ex-undo-how-it-works" data-section="ex-undo"><a data-ref="link" href="#ex-undo-how-it-works">How it works</a></li>
     <li data-key="ex-draft-how-it-works" data-section="ex-draft"><a data-ref="link" href="#ex-draft-how-it-works">How it works</a></li>
     <li data-key="ex-search-how-it-works" data-section="ex-search"><a data-ref="link" href="#ex-search-how-it-works">How it works</a></li>
@@ -2071,7 +2075,8 @@
 </div>
 <footer class="foot">
   <span class="foot-mark"><svg class="mark" viewBox="290 270 680 680" aria-hidden="true" focusable="false"><path class="mark-a" d="M748 291L748 370Q748 405 715 425L455 545Q410 568 410 590L410 627L568 720L453 782L330 710Q305 695 305 665L305 575Q305 505 370 475Z"/><g class="mark-b"><path d="M486 923L486 868Q486 820 530 800L826 643L826 740Q826 770 795 785Z"/><path d="M676 505L765 462Q780 455 795 463L920 538Q952 560 952 600L952 668Q952 705 915 728L870 750L870 640Q870 620 850 610Z"/></g><path class="mark-c" d="M627 528Q637 590 722 608Q637 626 627 690Q617 626 532 608Q617 590 627 528Z"/></svg></span>
-  <p>GlyphJs prototype. Zero dependencies, no build step for the library. This site is built with GlyphJs.</p>
+  <p>GlyphJs. Zero dependencies, no build step for the library. This site is built with GlyphJs.</p>
+  <p class="foot-versions">Docs for v0.2.0 · <a href="/reference#changelog">Changelog</a> · <a href="/v/0.1.0">v0.1.0</a></p>
 </footer>
 </div>
 </div>
